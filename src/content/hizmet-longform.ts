@@ -37,6 +37,14 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                     "Takvim yayıncıları, matbaalar, ajanslar ve yayınevleri bu hattın ana kullanıcılarıdır. Duvar takvimi, gemici takvim ve kurumsal yıllık takvim projelerinde kenar koruma ve asma fonksiyonu aynı parça üzerinden çözülür. Özel ebat talepleri mevcut boy listesi dışında kalıyorsa TODO(onay): özel boy kalıp uygunluğu teyit edilmeden yayınlanmaz; teklif aşamasında konuşulur.",
                 ],
             },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Sipariş sürecinde boy ve askı tipi kadar sevkiyat takvimi de konuşulur. Matbaalar sezon başına göre stok tuttuğundan, Alsancak atölyesi yazılı teklifte termin aralığını belirtir. Küçük parti numune onayı alındıktan sonra seri üretim koli bazında paketlenebilir. Bu sayfada fiyat, varış süresi veya minimum adet uydurulmaz; bu kalemler teklifte yazılır.",
+                    "Takvim tenekesi hattı, dosya teli ve rulo dilimleme ile aynı atölye adresini paylaşır: 1471 Sokak No:12/A. Ziyarette önceki parti numunesi getirilebilir; ölçü cetveli ve askı tipi üzerinden kontrol yapılır. WhatsApp veya telefonla (+90 507 165 13 15) boy / adet / askı notu iletilmesi yeterlidir. Kuruluş yılı 1986 olan işletme, metal aksesuar ve teneke işlerinde Alsancak’ta üretim yapar.",
+                ],
+            },
         ],
         orderFlow: [
             "Boy (31 / 33 / 48 cm), askılı-askısız tercih ve yaklaşık adet iletilir.",
@@ -86,6 +94,15 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "Teknik notlar",
                 paragraphs: [
                     "Kesit ve kaplama detayları ürün şartnamesine göre teklifte yazılır. Sitede genel olarak paslanmaz kaplama ifadesi kullanılır; özel nikelaj veya polimer kaplama talepleri varsa TODO(onay): kaplama tipi ve standart adı müşteri onayıyla netleştirilir. Dayanım ve esneklik test raporları talep edilirse ayrıca konuşulur; uydurma değer yazılmaz.",
+                ],
+            },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Dosya teli siparişlerinde boy listesi (14–24 cm ve akrep tel) dışında kalan talepler özel olarak değerlendirilir. Özel boy için kalıp ve minimum parti koşulları teklifte belirtilir; sitede sabit fiyat veya stok adedi yayınlanmaz. Koli içeriği standart arşiv tipi tellerde SSS’de anlatıldığı gibi toptan teslimata uygundur.",
+                    "Alsancak atölyesinde numune incelemesi yapılabilir. Referans parti kodu veya rakip numune getirildiğinde ölçü ve kaplama karşılaştırması teklif öncesi yapılır. Sevkiyat Türkiye geneline kargo veya ambar ile planlanır. İletişim hattı +90 507 165 13 15’tir; adres 1471 Sokak No:12/A, 35220 İzmir’dir.",
+                                    "Teklif onayından sonra üretim sırası atölye planına alınır; paketleme ve sevkiyat bilgisi aynı yazışma zincirinde paylaşılır. Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir.",
                 ],
             },
         ],
@@ -139,6 +156,15 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                     "Yüzey parlaklığı ve akustik tepki, malzeme ve form seçimine bağlıdır. Sitede 'kalibre edilmiş ses' ifadesi kullanılır; laboratuvar ölçümü veya dB değeri yayınlanmadığı için burada sayısal akustik iddia yazılmaz. Müşteri numune ile kendi enstrümanında deneme yapabilir.",
                 ],
             },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Tef zili hattında yayınlanan 38 mm çap ana referanstır. Farklı çap veya form için kalıp uygunluğu TODO(onay) ile netleşmeden ölçü kataloğuna eklenmez. Pirinç ve paslanmaz seçenekleri ürün kartlarında geçer; akustik sonuç müşteri numunesiyle kendi enstrümanında doğrulanır.",
+                    "Seri pres üretimi Alsancak atölyesinde yapılır. Adet, malzeme ve form netleştikten sonra yazılı teklif hazırlanır. Fiyat bu sayfada yoktur. Sevkiyat ve paketleme planı onay sonrası iletilir. Atölye NAP: 1471 Sokak No:12/A, Alsancak/Konak; telefon +90 507 165 13 15.",
+                                    "Teklif onayından sonra üretim sırası atölye planına alınır; paketleme ve sevkiyat bilgisi aynı yazışma zincirinde paylaşılır. Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir.",
+                ],
+            },
         ],
         orderFlow: [
             "Çap, form, malzeme ve adet bilgisi iletilir.",
@@ -188,6 +214,15 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "Teknik sınırlar",
                 paragraphs: [
                     "Maksimum panel boyutu ve minimum adet TODO(onay): teklif aşamasında netleştirilir; bu metinde sayısal limit yazılmaz. Dış mekan kullanımında vernik ve montaj yüzeyi müşteri şartnamesine göre seçilir. Gönderilen baskı dosyasının renk profili (CMYK / RGB) onay baskısından önce kontrol edilir.",
+                ],
+            },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Mıknatıslı magnet / magnetik aksesuar siparişlerinde ölçü, adet ve kullanım yüzeyi (buzdolabı, metal pano vb.) teklif için yeterlidir. Manyetik kuvvet sayısal değeri sitede yoksa burada uydurulmaz; TODO(onay) ile ölçüm istenirse ayrıca konuşulur. Baskı veya logo ihtiyacı varsa matbaa işi ayrı süreçtir.",
+                    "Üretim Alsancak atölyesinde planlanır. Numune onayı sonrası seri üretim ve paketleme yapılır. Fiyat adet ve ölçüye göre yazılı teklifle bildirilir. Adres 1471 Sokak No:12/A, 35220 İzmir; iletişim +90 507 165 13 15. Türkiye geneline sevkiyat kargo veya ambar ile yapılır.",
+                                    "Teklif onayından sonra üretim sırası atölye planına alınır; paketleme ve sevkiyat bilgisi aynı yazışma zincirinde paylaşılır. Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir.",
                 ],
             },
         ],
@@ -242,6 +277,15 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                     "Sac işleme atölyeleri, teneke ebatlama ihtiyacı olan matbaa tedarikçileri, tabela / metal levha üreticileri ve fason kesim arayan imalatçılar bu hizmeti kullanır. Rulo dilimleme ayrı bir hat başlığıdır; şerit açma için /hizmetler/rulo-dilimleme sayfasına bakılır. Eski alüminyum / bakır dilimleme URL'leri rulo dilimleme sayfasına yönlendirilir.",
                 ],
             },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Giyotin kesim, sac ve teneke plakaların ölçüye göre doğrusal kesimini kapsar. Atölyede işlenen malzeme ve kalınlık aralığı teklifte netleşir; bu sayfada kapasite veya makine markası uydurulmaz. Müşteri plaka getirir veya hammadde atölyeden temin edilir — hangisinin geçerli olduğu siparişte yazılır.",
+                    "Ölçü listesi, adet ve kenar toleransı talebi yazılı teklif için gereklidir. Onay sonrası kesim planı Alsancak’ta uygulanır. Fiyat bu sayfada yoktur. NAP: 1471 Sokak No:12/A, Alsancak/Konak 35220 İzmir; +90 507 165 13 15. Sevkiyat veya yerinde teslim seçenekleri teklifte belirtilir.",
+                                    "Teklif onayından sonra üretim sırası atölye planına alınır; paketleme ve sevkiyat bilgisi aynı yazışma zincirinde paylaşılır. Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir.",
+                ],
+            },
         ],
         orderFlow: [
             "Malzeme, kalınlık ve ölçü listesi iletilir.",
@@ -291,6 +335,15 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "Kullanım alanları",
                 paragraphs: [
                     "Şerit sac ile çalışan pres ve rulo form hatları, elektrik / elektronik bant üreticileri, teneke ve sac aksesuar imalatçıları tipik kullanıcılardır. Dar şerit (minimum 8 mm bandı) hassas tolerans isteyen işler için SSS'deki ±0.08 mm değeri referans alınır. Farklı tolerans talepleri teklifte yazılır.",
+                ],
+            },
+        ,
+            {
+                heading: "Teklif, atölye ve sevkiyat",
+                paragraphs: [
+                    "Rulo dilimleme (şerit ebatlama), rulo sacın istenen enlerde dilimlenmesini ifade eder. Eski /hizmetler/aluminyum-dilimleme ve /hizmetler/bakir-dilimleme adresleri kalıcı olarak bu sayfaya yönlendirilir; alüminyum veya bakır dilimleme talepleri de aynı teklif sürecinden geçer. En, kalınlık ve metraj teklifte yazılır; sitede fiyat yoktur.",
+                    "Alsancak atölyesi 1471 Sokak No:12/A adresindedir. Siparişte malzeme cinsi, en, kalınlık, metraj veya rulo adedi iletilir. TODO(onay): makine kapasitesi ve minimum metraj müşteri onayıyla yayınlanır. İletişim +90 507 165 13 15. Onay sonrası dilimleme ve sevkiyat planlanır.",
+                                    "Teklif onayından sonra üretim sırası atölye planına alınır; paketleme ve sevkiyat bilgisi aynı yazışma zincirinde paylaşılır. Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir.",
                 ],
             },
         ],
