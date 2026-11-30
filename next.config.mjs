@@ -81,6 +81,27 @@ export default {
                 destination: '/hizmetler/rulo-dilimleme',
                 permanent: true,
             },
+            // Kök eski URL'ler: tek adımda rulo (trailing slash varyantları ayrı — ara 308 olmasın)
+            {
+                source: '/aluminyum-dilimleme',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
+            {
+                source: '/aluminyum-dilimleme/',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
+            {
+                source: '/bakir-dilimleme',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
+            {
+                source: '/bakir-dilimleme/',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
         ]
     },
 };
