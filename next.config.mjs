@@ -71,6 +71,16 @@ export default {
                 destination: '/urunler/:slug',
                 permanent: true,
             },
+            {
+                source: '/hizmetler/aluminyum-dilimleme',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
+            {
+                source: '/hizmetler/bakir-dilimleme',
+                destination: '/hizmetler/rulo-dilimleme',
+                permanent: true,
+            },
         ]
     },
 };

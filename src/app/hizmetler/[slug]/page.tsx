@@ -13,6 +13,13 @@ import { DynamicLucideIcon } from '@/components/ui/DynamicLucideIcon';
 import { WorkshopZoomFrame } from '@/components/media/WorkshopZoomFrame';
 import { defaultContent } from '@/store/useContentStore';
 import { absUrl } from '@/lib/site';
+import { getHizmetLongform } from '@/content/hizmet-longform';
+import {
+    areaServedAlsancakPlace,
+    areaServedAlsancakRef,
+    veralProvider,
+} from '@/lib/schema-area';
+import { FAQSchema } from '@/components/seo/FAQSchema';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -31,11 +38,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         return { title: 'Hizmet Bulunamadı' };
     }
 
+    const title =
+        service.seoTitle ||
+        `${service.title} İzmir – Alsancak | Veral`;
+
     return {
-        title: (service.seoTitle || service.title).replace(/\s*\|\s*VERAL\b.*$/i, "").trim() || service.title,
+        title: { absolute: title },
         description: service.seoDescription || service.shortDescription,
         alternates: { canonical: absUrl(`/hizmetler/${service.slug}`) },
         openGraph: {
+            title,
+            description: service.seoDescription || service.shortDescription,
             url: absUrl(`/hizmetler/${service.slug}`),
         },
     };
@@ -63,9 +76,30 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
     const imageSrc = normalizeImagePath(resolveServiceStockImage(service));
     const imageAlt = serviceImageAlt(imageSrc, service.title);
+    const longform = getHizmetLongform(slug);
+
+    const serviceSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            areaServedAlsancakPlace,
+            {
+                "@type": "Service",
+                name: service.title,
+                description: service.seoDescription || service.shortDescription,
+                url: absUrl(`/hizmetler/${service.slug}`),
+                areaServed: areaServedAlsancakRef,
+                provider: veralProvider,
+            },
+        ],
+    };
 
     return (
         <PageShell variant="light" padded={false}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+            />
+            {longform && <FAQSchema items={longform.faqs} />}
             {/* Hero */}
             <section className="relative bg-atl-bg border-b border-atl-line pt-28 lg:pt-32 pb-12 lg:pb-16 overflow-hidden">
                 <div className="absolute inset-0 z-0">
@@ -127,6 +161,67 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                             <p className="text-xl text-atl-text leading-relaxed font-medium">
                                 {service.fullDescription}
                             </p>
+
+                            {longform && (
+                                <div className="space-y-10">
+                                    {longform.sections.map((section) => (
+                                        <div key={section.heading} className="space-y-4">
+                                            <h2 className="font-display text-2xl text-atl-text">
+                                                {section.heading}
+                                            </h2>
+                                            {section.paragraphs.map((para, i) => (
+                                                <p
+                                                    key={i}
+                                                    className="text-base leading-relaxed text-atl-muted"
+                                                >
+                                                    {para}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    ))}
+
+                                    <div>
+                                        <h2 className="mb-4 font-display text-2xl text-atl-text">
+                                            Sipariş akışı
+                                        </h2>
+                                        <ol className="list-decimal space-y-2 pl-5 text-atl-muted">
+                                            {longform.orderFlow.map((step) => (
+                                                <li key={step}>{step}</li>
+                                            ))}
+                                        </ol>
+                                    </div>
+
+                                    <div>
+                                        <h2 className="mb-4 font-display text-2xl text-atl-text">
+                                            Kullanım alanları
+                                        </h2>
+                                        <ul className="list-disc space-y-2 pl-5 text-atl-muted">
+                                            {longform.useCases.map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h2 className="mb-4 font-display text-2xl text-atl-text">
+                                            Sık sorulanlar
+                                        </h2>
+                                        <dl className="space-y-4">
+                                            {longform.faqs.map((faq) => (
+                                                <div
+                                                    key={faq.question}
+                                                    className="border-b border-atl-line pb-4"
+                                                >
+                                                    <dt className="mb-1 font-semibold text-atl-text">
+                                                        {faq.question}
+                                                    </dt>
+                                                    <dd className="text-atl-muted">{faq.answer}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="bg-atl-bg border border-atl-line p-8 md:p-10">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
