@@ -454,11 +454,12 @@ export const defaultContent: SiteContent = {
             icon: 'Calendar',
             image: '/images/services/takvim-tenekeleri-detay.webp',
             images: ['/images/services/takvim-tenekeleri.webp'],
-            seoTitle: 'Takvim Tenekesi İmalatı | VERAL Teneke',
-            seoDescription: 'Duvar takvimlerinin üst veya alt kısmına geçirilen, takvimi dik ve düzgün tutan, kenarlarını koruyan ve asma deliği barındıran metal çıta / profil parçası.',
+            seoTitle: 'Takvim Tenekesi İmalatı İzmir – Alsancak | Veral',
+            seoDescription: 'Takvim tenekesi imalatı İzmir Alsancak: 31, 33, 48 cm; askılı/askısız; 0.22–0.30 mm teneke. Matbaaya toptan teklif. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
                 { key: 'Kapasite', value: 'Günlük 50.000+ Adet' },
-                { key: 'Malzeme', value: '0.22 - 0.30mm Teneke' }
+                { key: 'Malzeme', value: '0.22 - 0.30mm Teneke' },
+                { key: 'Boylar', value: '31 / 33 / 48 cm' }
             ],
             applicationAreas: ['Matbaalar', 'Ajanslar', 'Yayınevleri'],
             slaText: 'Hızlı Termin Süresi',
@@ -476,11 +477,11 @@ export const defaultContent: SiteContent = {
             icon: 'FileText',
             image: '/images/services/dosya-teli-plastik-takim.webp',
             images: [],
-            seoTitle: 'Dosya Teli İmalatı ve Toptan Satış | VERAL',
-            seoDescription: 'İzmir dosya teli üreticisi. Kırtasiye ve arşiv sistemleri için yüksek kaliteli, dayanıklı metal dosya telleri.',
+            seoTitle: 'Dosya Teli İmalatı İzmir – Alsancak | Veral',
+            seoDescription: 'Dosya teli imalatı İzmir Alsancak: 14–24 cm ve akrep tel. Kırtasiye ile arşiv için toptan üretim; yazılı teklif alın. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
                 { key: 'Dayanıklılık', value: 'Paslanmaz Kaplama' },
-                { key: 'Ölçü', value: 'Standart ve Özel Boy' }
+                { key: 'Ölçü', value: '14–24 cm ve akrep tel' }
             ],
             applicationAreas: ['Kırtasiye Sektörü', 'Arşiv Merkezleri', 'Dosya İmalatçıları'],
             slaText: 'Stoktan Teslimat',
@@ -498,11 +499,11 @@ export const defaultContent: SiteContent = {
             icon: 'Music',
             image: '/images/services/tef-zili-38mm.webp',
             images: [],
-            seoTitle: 'Tef Zili İmalatı | VERAL Metal',
-            seoDescription: 'Müzik aletleri için profesyonel tef zili üretimi. Pirinç ve metal yüzey seçenekleriyle en iyi akustik performans.',
+            seoTitle: 'Tef Zili İmalatı İzmir – Alsancak | Veral',
+            seoDescription: 'Tef zili imalatı İzmir Alsancak: görünen çap 38 mm. Pirinç/metal alaşım; enstrüman üreticilerine seri pres tedariki. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
                 { key: 'Malzeme', value: 'Pirinç / Paslanmaz Metal' },
-                { key: 'Akustik', value: 'Kalibre Edilmiş Ses' }
+                { key: 'Çap', value: '38 mm (yayınlanan)' }
             ],
             applicationAreas: ['Enstrüman Üreticileri', 'Darbuka Atölyeleri', 'Müzik Marketler'],
             slaText: 'Yüksek Parlaklık Garantisi',
@@ -520,11 +521,11 @@ export const defaultContent: SiteContent = {
             icon: 'Zap',
             image: '/images/services/metal-tabelalar.webp',
             images: [],
-            seoTitle: 'Metal Poster & Magnet Üretimi | VERAL',
-            seoDescription: 'Özel tasarım metal posterler ve mıknatıslı magnet imalatı. UV baskı kalitesiyle İzmir dekorasyon çözümleri.',
+            seoTitle: 'Mıknatıslı Magnet ve Metal Poster İzmir – Alsancak | Veral',
+            seoDescription: 'UV metal poster ve mıknatıslı magnet İzmir Alsancak. 1200 DPI UV baskı, neodimyum montaj; ölçüye göre yazılı teklif. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
-                { key: 'Baskı', value: '4K UV Digital' },
-                { key: 'Sistem', value: 'Kolay Manyetik Montaj' }
+                { key: 'Baskı', value: '1200 DPI UV' },
+                { key: 'Sistem', value: 'Mıknatıslı montaj' }
             ],
             applicationAreas: ['Ev Dekorasyonu', 'Promosyon', 'Hediyelik Eşya'],
             slaText: 'Ömür Boyu Renk Garantisi',
@@ -542,11 +543,11 @@ export const defaultContent: SiteContent = {
             icon: 'Scissors',
             image: '/images/services/giyotin-kesim.webp',
             images: [],
-            seoTitle: 'Giyotin Sac Kesim',
-            seoDescription: 'Giyotin sac ve teneke ebatlama. Ölçüye göre fason kesim ve teklif.',
+            seoTitle: 'Giyotin Sac Kesim İzmir – Alsancak | Veral',
+            seoDescription: 'Giyotin sac kesim İzmir Alsancak: fason ebatlama, 3.000 mm boya kadar. Ölçü listesi sonrası teklif ve termin planı. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
                 { key: 'Hizmet', value: 'Fason ebatlama' },
-                { key: 'Teslim', value: 'Ölçüye göre termin' }
+                { key: 'Boy', value: '3.000 mm’ye kadar' }
             ],
             applicationAreas: ['Sac işleme', 'Teneke ebatlama', 'Fason kesim'],
             slaText: 'Ölçüye göre teklif',
@@ -564,11 +565,11 @@ export const defaultContent: SiteContent = {
             icon: 'Disc',
             image: '/images/services/rulo-dilimleme.webp',
             images: [],
-            seoTitle: 'Rulo Sac Dilimleme',
-            seoDescription: 'Rulo sac dilimleme ve şerit açma. En ve boy teklifle netleşir.',
+            seoTitle: 'Rulo Sac Dilimleme İzmir – Alsancak | Veral',
+            seoDescription: 'Rulo sac dilimleme İzmir Alsancak: şerit açma, min. 8 mm en. Alüminyum/bakır dilme talepleri bu hat üzerinden alınır. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
                 { key: 'Hizmet', value: 'Dilme ve sarım' },
-                { key: 'Sipariş', value: 'Teklif usulü' }
+                { key: 'Min. şerit', value: '8 mm' }
             ],
             applicationAreas: ['Şerit sac', 'Rulo dilme', 'Fason üretim'],
             slaText: 'Teklif usulü termin',

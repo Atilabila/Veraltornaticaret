@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "Çerez Politikası",
+  description:
+    "Veral çerez politikası: zorunlu, analitik ve işlevsel çerez türleri, amaçları ve tarayıcıdan yönetim seçenekleri özeti. Tel: 0507 165 13 15.",
   alternates: { canonical: absUrl("/cerez") },
 };
 

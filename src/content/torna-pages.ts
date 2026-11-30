@@ -22,7 +22,7 @@ export const TORNA_HUB = {
     h1: "Torna Atölyesi Alsancak, İzmir",
     title: "Torna Atölyesi Alsancak, İzmir | Veral",
     description:
-        "Alsancak torna atölyesinde yedek parça, tamir, kalıp, bakım, Heli-Coil, jant ve rulman işleri. 1986'dan beri İzmir.",
+        "Alsancak torna atölyesinde yedek parça, tamir, kalıp, bakım, Heli-Coil, jant ve rulman işleri. 1986'dan beri İzmir Alsancak. Tel: 0507 165 13 15.",
     intro:
         "Veral Torna & Teneke Ticaret, 1986'dan beri İzmir Alsancak'ta seri üretim ve tek parça tornacılık yapan bir atölyedir. Aşağıdaki başlıklar aynı adreste, aynı tezgâh düzeninde ele alınır.",
 };
@@ -33,7 +33,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Yedek parça imalatı",
         title: "Torna Yedek Parça İmalatı Alsancak, İzmir | Veral",
         description:
-            "Alsancak torna atölyesinde mil, burç, pul ve pim yedek parça imalatı. Ölçü veya numune ile teklif; fiyat ayrıca yazılır.",
+            "Alsancak torna atölyesinde mil, burç, pul ve pim yedek parça imalatı. Ölçü veya numune ile teklif; fiyat atölyeden yazılır. Tel: 0507 165 13 15.",
         intro: `Yedek parça imalatı, makinede eksilen veya bozulan parçanın tornada yeniden yapılmasıdır. ${SHARED_NOTE}`,
         body: [
             "Mil, burç, pul, pim ve benzeri dönen parçalar bu işin içine girer. Parça, verilen ölçüye veya getirilen numuneye göre işlenir. Seri tekrar da, tek parça da aynı Alsancak atölyesinde ele alınır.",
@@ -72,7 +72,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Tamir",
         title: "Torna Tamir Atölyesi Alsancak, İzmir | Veral",
         description:
-            "Alsancak torna tamir atölyesinde kırık, aşınmış veya dişi bozulmuş metal parça onarımı. Uygunluk parça görüldükten sonra.",
+            "Alsancak torna tamir atölyesinde kırık, aşınmış veya dişi bozulmuş metal parça onarımı. Uygunluk görüldükten sonra netleşir. Tel: 0507 165 13 15.",
         intro: `Tamir, bozulan metal parçanın yeniden kullanılabilir hale getirilmesidir. ${SHARED_NOTE}`,
         body: [
             "Kırık, aşınmış veya dişleri bozulmuş parçalar atölyeye getirilir. İş, parçanın durumuna göre düzeltme, diş yenileme veya eksik bölümün işlenmesi olabilir. Yeni parça imalatı ayrı bir iştir; tamirde mevcut parça ele alınır.",
@@ -112,7 +112,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "İmalat",
         title: "Torna İmalat Atölyesi Alsancak, İzmir | Veral",
         description:
-            "Alsancak torna imalat atölyesinde ölçü, resim veya numuneden sıfırdan parça üretimi. Tek parça ve seri tekrar aynı tezgâhta.",
+            "Alsancak torna imalat atölyesinde ölçü, resim veya numuneden sıfırdan parça üretimi. Tek parça ve seri tekrar aynı tezgâhta. Tel: 0507 165 13 15.",
         intro: `İmalat, istenen parçanın tornada sıfırdan yapılmasıdır. ${SHARED_NOTE}`,
         body: [
             "Eldeki teknik resim, yazılı ölçü veya numune başlangıç bilgisidir. Tek parça deneme de, aynı parçadan seri üretim de bu başlığın içindedir. Yedek parça imalatı, makinede eksilen parçaya yönelik olanıdır; buradaki imalat daha genel bir tornacılık işidir.",
@@ -151,7 +151,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Kalıp imalatı",
         title: "Torna Kalıp İmalatı Alsancak, İzmir | Veral",
         description:
-            "Alsancak'ta torna kalıp imalatı: tekrar üretim için kalıp hazırlama ve yenileme. Ölçü veya numune sonrası fiyat yazılır.",
+            "Alsancak'ta torna kalıp imalatı: tekrar üretim için kalıp hazırlama ve yenileme. Ölçü veya numune sonrası fiyat yazılır. Tel: 0507 165 13 15.",
         intro: `Kalıp imalatı, bir parçanın tekrar üretilebilmesi için kalıbın tornada ve atölyede hazırlanmasıdır. ${SHARED_NOTE}`,
         body: [
             "Kalıp, verilen parça ölçüsüne veya numuneye göre düşünülür. İşin kapsamı, kalıbın hangi parçayı basacağı veya şekillendireceği bilinince netleşir. Kalıp imalatı, parça imalatından ayrı bir başlıktır.",
@@ -191,7 +191,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Makine bakım ve onarımı",
         title: "Torna Makine Bakım Onarım Alsancak, İzmir | Veral",
         description:
-            "Alsancak torna atölyesinde tezgâh bakımı ve arıza onarımı. Eksik parça ve rulman işleri ayrı başlıklarda ele alınır.",
+            "Alsancak torna atölyesinde tezgâh bakımı ve arıza onarımı. Eksik parça ile rulman işleri ilgili başlıklarda planlanır. Tel: 0507 165 13 15 Alsancak/Konak.",
         intro: `Makine bakım ve onarımı, çalışan tezgahın düzenli bakımı ve arıza halinde onarımıdır. ${SHARED_NOTE}`,
         body: [
             "Gevşeyen bağlantı, aşınan parça ve duran hareket bu işin konusudur. Eksik parça varsa yedek parça imalatı ayrıca ele alınır. Rulman ve burç takılması da ayrı bir başlıktadır. Bakımda amaç, makinenin işine devam edebilmesidir.",
@@ -231,7 +231,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Heli-Coil ve baga uygulamaları",
         title: "Torna Heli-Coil ve Baga Alsancak, İzmir | Veral",
         description:
-            "Alsancak'ta Heli-Coil ve baga ile hasarlı vida dişi yenileme. Uygunluk parça görüldükten sonra; fiyat ayrıca yazılır.",
+            "Alsancak'ta Heli-Coil ve baga ile hasarlı vida dişi yenileme. Uygunluk parça görüldükten sonra; fiyat ayrıca yazılır. Tel: 0507 165 13 15 Alsancak/Konak.",
         intro: `Heli-Coil ve baga uygulamaları, hasarlı vida dişinin yenilenmesi işidir. ${SHARED_NOTE}`,
         body: [
             "Heli-Coil, vida dişine takılan bir tel burçtur. Bozulan diş temizlenir, yuva hazırlanır ve tel burç yerine oturtulur. Böylece aynı vida ölçüsü yeniden kullanılabilir. Baga, atölyenin kendi kullandığı addır; ayrı bir marka veya ayrı bir ölçü iddiası olarak yazılmaz. İş, getirilen parçanın dişine bakılarak yapılır.",
@@ -271,7 +271,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Motosiklet jant tamiri",
         title: "Torna Motosiklet Jant Tamiri Alsancak, İzmir | Veral",
         description:
-            "Alsancak torna atölyesinde motosiklet jant tamiri. Çarpan veya eğilen jant yerinde incelenir; uygunluk ve fiyat sonrası.",
+            "Alsancak torna atölyesinde motosiklet jant tamiri. Çarpan veya eğilen jant incelenir; uygunluk ve fiyat sonra yazılır. Tel: 0507 165 13 15 Alsancak/Konak.",
         intro: `Motosiklet jant tamiri, çarpan, eğilen veya bağlantısı bozulan jantın atölyede ele alınmasıdır. ${SHARED_NOTE}`,
         body: [
             "Jant getirilir, neresinin bozuk olduğu bakılır. İş, düzeltme veya ilgili metal bölümün tamiri olabilir. Her jantın kurtarılacağı önceden söylenmez. Uygun değilse bu, jant görüldükten sonra belirtilir. İş, İzmir Alsancak'taki atölyede yapılır.",
@@ -310,7 +310,7 @@ export const TORNA_PAGES: TornaPage[] = [
         h1: "Hidrolik pres ile rulman ve burç çakma",
         title: "Torna Rulman Burç Çakma Alsancak, İzmir | Veral",
         description:
-            "Alsancak'ta hidrolik pres ile rulman ve burç çakma. Yuva ve parça atölyede ele alınır; fiyat bilgisi ayrıca yazılır.",
+            "Alsancak'ta hidrolik pres ile rulman ve burç çakma. Yuva ve parça atölyede ele alınır; fiyat yazılı olarak iletilir. Tel: 0507 165 13 15 Alsancak/Konak.",
         intro: `Hidrolik pres ile rulman ve burç çakma, rulman veya burcun yuvasına presle oturtulmasıdır. ${SHARED_NOTE}`,
         body: [
             "Parça ve yuva atölyeye gelir. Rulman veya burç, yuvasına zarar vermeden yerine takılır. Bu iş, makine bakımının içinde geçen bir adımdır. Yuvası bozulmuşsa tamir veya yedek parça imalatı ayrıca bakılır. Presin markası veya gücü bu sayfada yazılmaz.",

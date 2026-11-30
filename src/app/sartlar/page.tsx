@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
     title: "Kullanım Şartları",
+    description:
+        "Veral Torna & Teneke kullanım şartları: sipariş-ödeme kuralları, fikri mülkiyet, sorumluluk sınırları ve İzmir mahkemeleri. Tel: 0507 165 13 15.",
     alternates: { canonical: absUrl("/sartlar") },
 };
 

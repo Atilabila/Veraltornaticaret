@@ -8,13 +8,17 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { ServiceCard } from "@/components/atolye/ServiceCard";
 import { WorkshopZoomFrame } from "@/components/media/WorkshopZoomFrame";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import {
+    areaServedAlsancakPlace,
+    areaServedAlsancakRef,
+} from "@/lib/schema-area";
 
 export const metadata: Metadata = {
     title: {
-        absolute: "İzmir Dosya Teli, Takvim Tenekesi ve Metal İmalat Hizmetleri | Veral Alsancak",
+        absolute: "Metal İmalat Hizmetleri İzmir – Alsancak | Veral",
     },
     description:
-        "İzmir Alsancak'ta toptan dosya teli imalatı, takvim tenekesi üretimi, giyotin sac kesim, rulo dilimleme, tef zili ve UV baskılı metal poster. Teklif ve numune için hemen iletişime geçin.",
+        "İzmir Alsancak metal imalat: dosya teli, takvim tenekesi, giyotin, rulo dilimleme, tef zili, UV poster ve torna teklifleri. Tel: 0507 165 13 15.",
     keywords: [
         "izmir dosya teli",
         "toptan dosya teli imalatı",
@@ -170,30 +174,34 @@ export default function HizmetlerPage() {
 
     const serviceSchema = {
         "@context": "https://schema.org",
-        "@type": "Service",
-        name: "İzmir Alsancak Metal İmalat Hizmetleri",
-        provider: {
-            "@type": "LocalBusiness",
-            name: "Veral Torna & Teneke Ticaret",
-            address: {
-                "@type": "PostalAddress",
-                streetAddress: "1471 Sokak No:12/A",
-                addressLocality: "Alsancak / Konak",
-                addressRegion: "İzmir",
-                addressCountry: "TR",
+        "@graph": [
+            areaServedAlsancakPlace,
+            {
+                "@type": "Service",
+                name: "İzmir Alsancak Metal İmalat Hizmetleri",
+                provider: {
+                    "@type": "LocalBusiness",
+                    name: "Veral Torna & Teneke Ticaret",
+                    address: {
+                        "@type": "PostalAddress",
+                        streetAddress: "1471 Sokak No:12/A",
+                        addressLocality: "Alsancak / Konak",
+                        addressRegion: "İzmir",
+                        postalCode: "35220",
+                        addressCountry: "TR",
+                    },
+                },
+                areaServed: areaServedAlsancakRef,
+                serviceType: [
+                    "Dosya teli imalatı",
+                    "Takvim tenekesi üretimi",
+                    "Giyotin sac kesim",
+                    "UV metal poster baskı",
+                    "Torna",
+                ],
+                url: absUrl("/hizmetler"),
             },
-        },
-        areaServed: {
-            "@type": "Country",
-            name: "Türkiye",
-        },
-        serviceType: [
-            "Dosya teli imalatı",
-            "Takvim tenekesi üretimi",
-            "Giyotin sac kesim",
-            "UV metal poster baskı",
         ],
-        url: absUrl("/hizmetler"),
     };
 
     return (

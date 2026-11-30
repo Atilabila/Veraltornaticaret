@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
     title: "KVKK Aydınlatma Metni",
+    description:
+        "Veral KVKK aydınlatma metni: veri sorumlusu, işleme amaçları, aktarım koşulları ve 6698 sayılı kanun başvuru haklarınız. Tel: 0507 165 13 15.",
     alternates: { canonical: absUrl("/kvkk") },
 };
 

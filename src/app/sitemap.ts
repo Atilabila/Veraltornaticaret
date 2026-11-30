@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from '@/lib/site'
 import { MetadataRoute } from 'next'
 import { ContentService } from '@/lib/supabase/content.service'
 import type { SiteContent } from '@/store/useContentStore'
+import { getAllTornaSlugs } from '@/content/torna-pages'
 
 // Blog gönderileri
 const blogSlugs = [
@@ -134,6 +135,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.8,
         }))
 
+    // 2b. Torna hub + alt sayfalar
+    const tornaPages: MetadataRoute.Sitemap = [
+        {
+            url: `${baseUrl}/hizmetler/torna`,
+            lastModified: lastMod,
+            changeFrequency: 'weekly' as const,
+            priority: 0.85,
+        },
+        ...getAllTornaSlugs().map((slug) => ({
+            url: `${baseUrl}/hizmetler/torna/${slug}`,
+            lastModified: lastMod,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+        })),
+    ]
+
     // 3. Blog Yazıları (E-E-A-T içerikleri)
     const blogPostPages: MetadataRoute.Sitemap = blogSlugs.map(slug => ({
         url: `${baseUrl}/blog/${slug}`,
@@ -142,5 +159,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
     }))
 
-    return [...staticPages, ...servicePages, ...blogPostPages]
+    return [...staticPages, ...servicePages, ...tornaPages, ...blogPostPages]
 }

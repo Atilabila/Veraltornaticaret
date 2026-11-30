@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
+  description:
+    "Veral gizlilik politikası: Alsancak atölyesinde kişisel veri işleme amacı, saklama, haklarınız ve iletişim kanalları özeti. Tel: 0507 165 13 15.",
   alternates: { canonical: absUrl("/gizlilik") },
 };
 
