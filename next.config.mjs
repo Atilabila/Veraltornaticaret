@@ -7,6 +7,9 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 export default {
     // Force tracing to this repo so a parent lockfile cannot steal the root.
     outputFileTracingRoot: projectRoot,
+    // Kök /bakir-dilimleme/ gibi URL'lerde otomatik slash-strip ara 308 yapmasın;
+    // redirects() kuralları tek adımda /hizmetler/rulo-dilimleme'ye gitsin.
+    skipTrailingSlashRedirect: true,
     typescript: {
         ignoreBuildErrors: true,
     },
