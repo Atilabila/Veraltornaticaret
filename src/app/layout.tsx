@@ -8,6 +8,7 @@ import { DynamicMetadata } from "@/components/seo/DynamicMetadata";
 import { SITE_ORIGIN } from "@/lib/site";
 import { GlobalGrid } from "@/components/layout/GlobalGrid";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Analytics } from "@/components/analytics/Analytics";
 import { AnalyticsProvider } from "@/components/providers/AnalyticsProvider";
 import dynamic from "next/dynamic";
 import { CART_ENABLED } from "@/lib/commerce";
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </MotionProvider>
         <WhatsAppButton />
         <ScrollToTop />
+        <Analytics />
         <AnalyticsProvider><span /></AnalyticsProvider>
         <Toaster />
       </body>

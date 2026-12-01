@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, X } from 'lucide-react';
+import { updateConsent } from '@/lib/gtag';
 
 export const CookieConsent = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -17,11 +18,13 @@ export const CookieConsent = () => {
 
     const handleAccept = () => {
         localStorage.setItem('veral_cookie_consent', 'accepted');
+        updateConsent(true);
         setIsVisible(false);
     };
 
     const handleDecline = () => {
         localStorage.setItem('veral_cookie_consent', 'declined');
+        updateConsent(false);
         setIsVisible(false);
     };
 
@@ -41,7 +44,7 @@ export const CookieConsent = () => {
                             <div className="flex items-center gap-3 text-center md:text-left flex-1">
                                 <ShieldCheck className="w-5 h-5 text-[var(--color-brand-accent)] flex-shrink-0 hidden md:block" />
                                 <p className="text-sm text-white/80 leading-snug">
-                                    Çerezler siteyi çalıştırmak ve ziyareti hatırlamak için kullanılır.{" "}
+                                    Çerezler siteyi çalıştırmak, ziyareti hatırlamak ve istatistik ölçümü için kullanılır.{" "}
                                     <a href="/cerez" className="underline underline-offset-2 hover:text-white">Çerez politikası</a>
                                 </p>
                             </div>
