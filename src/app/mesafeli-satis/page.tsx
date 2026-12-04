@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+  "Mesafeli satış: satıcı Veral Torna & Teneke Ticaret. Elektronik sipariş ve teslim, teslimden 14 gün cayma, uyuşmazlıkta İzmir tüketici mahkemeleri.";
+
 export const metadata: Metadata = {
   title: "Mesafeli Satış Sözleşmesi",
+  description,
   alternates: { canonical: absUrl("/mesafeli-satis") },
+  openGraph: { url: absUrl("/mesafeli-satis"), description },
+  twitter: { description },
 };
 
 export default function MesafeliSatisPage() {

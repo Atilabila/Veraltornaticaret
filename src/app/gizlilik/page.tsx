@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+  "Veral gizlilik politikası: Alsancak atölyesinde kişisel veri işleme amacı, saklama, haklarınız ve iletişim kanalları özeti. Tel: 0507 165 13 15.";
+
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
-  description:
-    "Veral gizlilik politikası: Alsancak atölyesinde kişisel veri işleme amacı, saklama, haklarınız ve iletişim kanalları özeti. Tel: 0507 165 13 15.",
+  description,
   alternates: { canonical: absUrl("/gizlilik") },
+  openGraph: { url: absUrl("/gizlilik"), description },
+  twitter: { description },
 };
 
 export default function PrivacyPolicyPage() {
