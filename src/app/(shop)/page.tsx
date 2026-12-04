@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         absolute: "İzmir Dosya Teli ve Takvim Tenekesi İmalatı | Veral Alsancak",
     },
     description:
-        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, sac kesim ve UV metal levha. Teklif için yazın.",
+        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, giyotin kesim ve UV metal levha. Türkiye geneline toptan sevkiyat; ölçü veya numuneyle teklif.",
     keywords: [
         "izmir dosya teli",
         "toptan dosya teli imalatı",
@@ -143,7 +143,7 @@ const webPageSchema = {
     url: SITE_ORIGIN,
     name: "İzmir Dosya Teli ve Takvim Tenekesi İmalatı | Veral Alsancak",
     description:
-        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, sac kesim ve UV metal levha. Teklif için yazın.",
+        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, giyotin kesim ve UV metal levha. Türkiye geneline toptan sevkiyat; ölçü veya numuneyle teklif.",
     inLanguage: "tr-TR",
     dateModified: "2026-11-25",
     isPartOf: {

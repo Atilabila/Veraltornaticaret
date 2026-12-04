@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "İptal ve İade Koşulları",
+  description:
+    "İptal ve iade: 14 gün cayma, ürün kullanılmamış olmalı. Kişiye özel üretim ve ambalajı açılmış hijyen ürünleri istisna. Talep: veraltornatic@hotmail.com.",
   alternates: { canonical: absUrl("/iade-iptal") },
 };
 

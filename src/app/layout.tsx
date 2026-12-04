@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | Veral Teneke Ticaret İzmir",
   },
   description:
-    "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, sac kesim ve UV metal levha. Teklif için yazın.",
+    "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, giyotin kesim ve UV metal levha. Türkiye geneline toptan sevkiyat; ölçü veya numuneyle teklif.",
   authors: [
     {
       name: "Oğuzcan Veral",
