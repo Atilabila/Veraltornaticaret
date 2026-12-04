@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+    "Veral KVKK aydınlatma metni: veri sorumlusu, işleme amaçları, aktarım koşulları ve 6698 sayılı kanun başvuru haklarınız. Tel: 0507 165 13 15.";
+
 export const metadata: Metadata = {
     title: "KVKK Aydınlatma Metni",
-    description:
-        "Veral KVKK aydınlatma metni: veri sorumlusu, işleme amaçları, aktarım koşulları ve 6698 sayılı kanun başvuru haklarınız. Tel: 0507 165 13 15.",
+    description,
     alternates: { canonical: absUrl("/kvkk") },
+    openGraph: { url: absUrl("/kvkk"), description },
+    twitter: { description },
 };
 
 export default function KvkkPage() {

@@ -2,9 +2,15 @@
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+  "İptal ve iade: teslimden itibaren 14 gün cayma. Kişiye özel üretim ve ambalajı açılmış hijyen ürünleri istisna. Talep: veraltornatic@hotmail.com.";
+
 export const metadata: Metadata = {
   title: "İptal ve İade Koşulları",
+  description,
   alternates: { canonical: absUrl("/iade-iptal") },
+  openGraph: { url: absUrl("/iade-iptal"), description },
+  twitter: { description },
 };
 
 export default function IadeIptalPage() {

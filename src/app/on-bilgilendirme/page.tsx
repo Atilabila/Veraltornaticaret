@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+  "Ön bilgilendirme: satıcı Veral Torna & Teneke Ticaret, Alsancak. Fiyat ve teslimat sipariş ekranında. Teslimden 14 gün cayma; kişiye özel üretim istisna.";
+
 export const metadata: Metadata = {
   title: "Ön Bilgilendirme Formu",
+  description,
   alternates: { canonical: absUrl("/on-bilgilendirme") },
+  openGraph: { url: absUrl("/on-bilgilendirme"), description },
+  twitter: { description },
 };
 
 export default function OnBilgilendirmePage() {
