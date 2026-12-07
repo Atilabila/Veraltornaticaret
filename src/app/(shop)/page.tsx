@@ -74,7 +74,7 @@ const homeProductionRows = [
     {
         area: "Dosya Teli İmalatı",
         href: "/hizmetler/dosya-teli",
-        scope: "Kırtasiye, arşiv ve dosya üreticileri için toptan dosya teli üretimi",
+        scope: "Plastik takım ve metal takım: 14, 15, 17, 21 ve 24 cm. Her takımın ve her boyun ayrı sayfası var.",
         orderModel: "Toptan / seri — Türkiye geneline sevkiyat",
     },
     {

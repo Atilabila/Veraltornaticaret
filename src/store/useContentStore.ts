@@ -480,8 +480,9 @@ export const defaultContent: SiteContent = {
             seoTitle: 'Dosya Teli İmalatı İzmir – Alsancak | Veral',
             seoDescription: 'Dosya teli imalatı İzmir Alsancak: 14–24 cm ve akrep tel. Kırtasiye ile arşiv için toptan üretim; yazılı teklif alın. Tel: 0507 165 13 15 Alsancak/Konak.',
             features: [
-                { key: 'Dayanıklılık', value: 'Paslanmaz Kaplama' },
-                { key: 'Ölçü', value: '14–24 cm ve akrep tel' }
+                { key: 'Plastik takım', value: 'Beyaz plastik şerit' },
+                { key: 'Metal takım', value: 'Fırçalanmış metal, 0.30 mm' },
+                { key: 'Boylar', value: '14, 15, 17, 21, 24 cm' }
             ],
             applicationAreas: ['Kırtasiye Sektörü', 'Arşiv Merkezleri', 'Dosya İmalatçıları'],
             slaText: 'Stoktan Teslimat',

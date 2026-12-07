@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { useContentStore } from "@/store/useContentStore";
 import { useAdminStore } from "@/store/useAdminStore";
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
@@ -16,8 +16,75 @@ import {
     headerCtaLabel,
     PRODUCTION_LINES,
     isNavHrefActive,
+    type ProductionLine,
 } from "@/lib/production-lines";
 import { publicWhatsappNumber } from "@/lib/contact";
+
+function DesktopNavLink({ link, pathname }: { link: ProductionLine; pathname: string | null }) {
+    const [open, setOpen] = useState(false);
+    const itemRef = useRef<HTMLDivElement>(null);
+    const active = isNavHrefActive(pathname, link.href);
+    const className = cn(
+        "relative inline-flex min-h-11 items-center gap-1 px-1.5 font-sans text-sm font-semibold tracking-tight transition-colors xl:px-2",
+        active ? "text-atl-brass-light" : "text-atl-muted hover:text-atl-text"
+    );
+
+    if (!link.children?.length) {
+        return (
+            <Link href={link.href} className={className}>
+                {link.label}
+                <span
+                    aria-hidden
+                    className={cn(
+                        "absolute inset-x-1.5 -bottom-0.5 h-px bg-atl-brass transition-opacity",
+                        active ? "opacity-100" : "opacity-0"
+                    )}
+                />
+            </Link>
+        );
+    }
+
+    return (
+        <div
+            ref={itemRef}
+            className="relative"
+            onMouseEnter={() => setOpen(true)}
+            onMouseLeave={() => setOpen(false)}
+            onFocus={() => setOpen(true)}
+            onBlur={(event) => {
+                if (!itemRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+            }}
+            onKeyDown={(event) => {
+                if (event.key === "Escape") setOpen(false);
+            }}
+        >
+            <Link href={link.href} className={className} aria-haspopup="true" aria-expanded={open}>
+                {link.label}
+                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} aria-hidden />
+                <span
+                    aria-hidden
+                    className={cn(
+                        "absolute inset-x-1.5 -bottom-0.5 h-px bg-atl-brass transition-opacity",
+                        active ? "opacity-100" : "opacity-0"
+                    )}
+                />
+            </Link>
+            <div className={cn("absolute left-0 top-full z-50 pt-2", open ? "visible" : "hidden")}>
+                <div className="min-w-[196px] border border-atl-line bg-atl-bg py-1 shadow-lg" role="group" aria-label="Dosya teli takımları">
+                    {link.children.map((child) => (
+                        <Link
+                            key={child.href}
+                            href={child.href}
+                            className="flex min-h-11 items-center px-4 font-sans text-sm font-semibold text-atl-text hover:bg-atl-surface hover:text-atl-brass-light"
+                        >
+                            {child.label}
+                        </Link>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export const Navigation = () => {
     const { content } = useContentStore();
@@ -109,28 +176,9 @@ export const Navigation = () => {
                     </Link>
 
                     <nav aria-label="Ana menü" className="hidden items-center gap-1 xl:gap-2 2xl:gap-3 lg:flex">
-                        {PRODUCTION_LINES.map((link) => {
-                            const active = isNavHrefActive(pathname, link.href);
-                            return (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    className={cn(
-                                        "relative inline-flex min-h-11 items-center px-1.5 font-sans text-sm font-semibold tracking-tight transition-colors xl:px-2",
-                                        active ? "text-atl-brass-light" : "text-atl-muted hover:text-atl-text"
-                                    )}
-                                >
-                                    {link.label}
-                                    <span
-                                        aria-hidden
-                                        className={cn(
-                                            "absolute inset-x-1.5 -bottom-0.5 h-px bg-atl-brass transition-opacity",
-                                            active ? "opacity-100" : "opacity-0"
-                                        )}
-                                    />
-                                </Link>
-                            );
-                        })}
+                        {PRODUCTION_LINES.map((link) => (
+                            <DesktopNavLink key={link.href} link={link} pathname={pathname} />
+                        ))}
                         <span aria-hidden className="mx-1 h-4 w-px bg-atl-line" />
                         {COMPANY_LINKS.map((link) => {
                             const active = isNavHrefActive(pathname, link.href);

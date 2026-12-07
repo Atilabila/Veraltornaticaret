@@ -23,6 +23,8 @@ const KURUMSAL = [
 
 const URUN_GRUPLARI = [
     { label: 'Dosya Teli', href: '/hizmetler/dosya-teli' },
+    { label: 'Plastik Takım', href: '/hizmetler/dosya-teli/plastik-takim' },
+    { label: 'Metal Takım', href: '/hizmetler/dosya-teli/metal-takim' },
     { label: 'Takvim Tenekesi', href: '/hizmetler/takvim-tenekesi' },
     { label: 'Sac Kesim & Dilimleme', href: '/hizmetler' },
     { label: 'Özel / UV Metal Baskı', href: '/hizmetler/miknatisli-magnet' },

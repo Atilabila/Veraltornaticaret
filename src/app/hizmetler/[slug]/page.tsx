@@ -20,6 +20,8 @@ import {
     veralProvider,
 } from '@/lib/schema-area';
 import { FAQSchema } from '@/components/seo/FAQSchema';
+import { DosyaTeliCatalog } from '@/components/dosya-teli/DosyaTeliCatalog';
+import { DOSYA_TELI_HUB } from '@/content/dosya-teli';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -41,16 +43,41 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const title =
         service.seoTitle ||
         `${service.title} İzmir – Alsancak | Veral`;
+    const description = service.seoDescription || service.shortDescription;
+    const isDosyaTeli = slug === 'dosya-teli';
 
     return {
         title: { absolute: title },
-        description: service.seoDescription || service.shortDescription,
+        description,
         alternates: { canonical: absUrl(`/hizmetler/${service.slug}`) },
+        ...(isDosyaTeli ? { robots: { index: true, follow: true } } : {}),
         openGraph: {
             title,
-            description: service.seoDescription || service.shortDescription,
+            description,
             url: absUrl(`/hizmetler/${service.slug}`),
+            ...(isDosyaTeli
+                ? {
+                    locale: 'tr_TR',
+                    type: 'website' as const,
+                    images: [
+                        {
+                            url: '/images/services/dosya-teli-plastik-takim.webp',
+                            alt: 'Dosya teli plastik takım: 14, 15, 17, 21 ve 24 cm',
+                        },
+                    ],
+                }
+                : {}),
         },
+        ...(isDosyaTeli
+            ? {
+                twitter: {
+                    card: 'summary_large_image' as const,
+                    title,
+                    description,
+                    images: ['/images/services/dosya-teli-plastik-takim.webp'],
+                },
+            }
+            : {}),
     };
 }
 
@@ -118,7 +145,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         items={[
                             { name: "Ana Sayfa", url: "/" },
                             { name: "Üretim", url: "/hizmetler" },
-                            { name: service.title, url: `/hizmetler/${service.slug}` },
+                            { name: slug === 'dosya-teli' ? 'Dosya Teli' : service.title, url: `/hizmetler/${service.slug}` },
                         ]}
                     />
 
@@ -142,6 +169,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                             <p className="text-lg text-atl-muted leading-relaxed max-w-2xl">
                                 {service.shortDescription}
                             </p>
+                            {slug === 'dosya-teli' && (
+                                <p className="mt-4 text-base text-atl-text leading-relaxed max-w-2xl">
+                                    {DOSYA_TELI_HUB.summary}
+                                </p>
+                            )}
                         </div>
                         <Link
                             href={`/teklif-al?hizmet=${service.slug}`}
@@ -152,6 +184,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </div>
                 </PageContainer>
             </section>
+
+            {slug === 'dosya-teli' && <DosyaTeliCatalog />}
 
             {/* Content */}
             <section className="py-16 lg:py-20 bg-atl-surface">
@@ -276,7 +310,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                     <DynamicLucideIcon name="cpu" className="w-4 h-4" /> Teknik parametreler
                                 </h3>
                                 <div className="space-y-4">
-                                    {service.features?.map((feat: { key: string; value: string }, i: number) => (
+                                    {(slug === 'dosya-teli'
+                                        ? [
+                                            { key: 'Plastik takım', value: 'Beyaz plastik şerit' },
+                                            { key: 'Metal takım', value: 'Fırçalanmış metal, 0.30 mm' },
+                                            { key: 'Boylar', value: '14, 15, 17, 21, 24 cm' },
+                                        ]
+                                        : service.features
+                                    )?.map((feat: { key: string; value: string }, i: number) => (
                                         <div key={i} className="border-b border-atl-line pb-3 last:border-0">
                                             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-atl-muted mb-1">{feat.key}</div>
                                             <div className="text-base font-semibold text-atl-text">{feat.value}</div>
