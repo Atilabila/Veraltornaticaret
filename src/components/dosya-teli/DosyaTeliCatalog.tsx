@@ -17,8 +17,8 @@ export function DosyaTeliCatalog() {
                 <h2 className="mb-3 font-display text-3xl text-atl-text">Dosya teli takımları ve boylar</h2>
                 <p className="mb-10 max-w-3xl text-base leading-relaxed text-atl-muted">
                     Önce takım seçilir, sonra boy. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit
-                    fırçalanmış metaldir. İkisinde de iki paslanmaz çelik bacak vardır. Her takımın ve her boyun
-                    kendi sayfası vardır. Fiyat, adet ve bacak boyu yazılı teklifte netleşir.
+                    fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Her takımın ve her boyun kendi sayfası vardır.
+                    Fiyat ve adet yazılı teklifte netleşir.
                 </p>
                 <div className="space-y-14">
                     {DOSYA_TELI_VARIANTS.map((variant) => (

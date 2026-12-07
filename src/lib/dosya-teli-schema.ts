@@ -34,8 +34,38 @@ export function veralManufacturerNode() {
     };
 }
 
-function materialLabel(record: { variant: DosyaTeliVariant }): string {
-    return `${record.variant.stripMaterial} şerit, ${record.variant.prongMaterial.toLocaleLowerCase("tr-TR")} bacak`;
+function materialLabel(variant: DosyaTeliVariant): string {
+    if (variant.thickness) return `${variant.stripDetail} şerit, ${variant.thickness}`;
+    return `${variant.stripDetail} şerit`;
+}
+
+function additionalProperties(variant: DosyaTeliVariant, cm: number) {
+    const props: Record<string, unknown>[] = [
+        {
+            "@type": "PropertyValue",
+            name: "Uzunluk",
+            value: cm,
+            unitText: "cm",
+        },
+        {
+            "@type": "PropertyValue",
+            name: "Şerit malzemesi",
+            value: variant.stripMaterial,
+        },
+    ];
+    if (variant.thickness) {
+        props.push({
+            "@type": "PropertyValue",
+            name: "Mikron",
+            value: variant.thickness,
+        });
+    }
+    props.push({
+        "@type": "PropertyValue",
+        name: "Varyant",
+        value: variant.name,
+    });
+    return props;
 }
 
 export function buildDosyaTeliProductNode(record: DosyaTeliSizeRecord) {
@@ -48,41 +78,14 @@ export function buildDosyaTeliProductNode(record: DosyaTeliSizeRecord) {
         description: record.summary,
         url: absUrl(path),
         size: `${record.cm} cm`,
-        material: materialLabel(record),
+        material: materialLabel(record.variant),
         brand: {
             "@type": "Brand",
             name: "Veral Torna & Teneke Ticaret",
         },
         manufacturer: { "@id": VERAL_ORG_ID },
         isVariantOf: { "@id": variantGroupId(record.variant.id) },
-        additionalProperty: [
-            {
-                "@type": "PropertyValue",
-                name: "Uzunluk",
-                value: record.cm,
-                unitText: "cm",
-            },
-            {
-                "@type": "PropertyValue",
-                name: "Şerit malzemesi",
-                value: record.variant.stripMaterial,
-            },
-            {
-                "@type": "PropertyValue",
-                name: "Bacak malzemesi",
-                value: record.variant.prongMaterial,
-            },
-            {
-                "@type": "PropertyValue",
-                name: "Bacak sayısı",
-                value: record.variant.prongCount,
-            },
-            {
-                "@type": "PropertyValue",
-                name: "Varyant",
-                value: record.variant.name,
-            },
-        ],
+        additionalProperty: additionalProperties(record.variant, record.cm),
     };
 }
 
@@ -118,7 +121,8 @@ export function buildDosyaTeliVariantGraph(variant: DosyaTeliVariant) {
                     image: [absUrl(size.image)],
                     description: size.summary,
                     size: `${size.cm} cm`,
-                    material: `${variant.stripMaterial} şerit, ${variant.prongMaterial.toLocaleLowerCase("tr-TR")} bacak`,
+                    material: materialLabel(variant),
+                    additionalProperty: additionalProperties(variant, size.cm),
                     brand: {
                         "@type": "Brand",
                         name: "Veral Torna & Teneke Ticaret",
@@ -271,6 +275,23 @@ export function validateDosyaTeliJsonLd(): string[] {
         const crumb = buildDosyaTeliSizeBreadcrumb(record);
         if (crumb.itemListElement.length !== 5) {
             errors.push(`${record.slug} breadcrumb 5 öğe değil`);
+        }
+        const props = product.additionalProperty as { name: string; value?: unknown }[];
+        if (!props.some((prop) => prop.name === "Uzunluk")) {
+            errors.push(`${record.slug} Uzunluk additionalProperty yok`);
+        }
+        if (props.some((prop) => /bacak/i.test(prop.name))) {
+            errors.push(`${record.slug} bacak property duruyor`);
+        }
+        const hasMikron = props.some((prop) => prop.name === "Mikron" && prop.value === "0.30 mm kalınlık");
+        if (record.variant.id === "metal-takim" && !hasMikron) {
+            errors.push(`${record.slug} Mikron yok`);
+        }
+        if (record.variant.id === "plastik-takim" && props.some((prop) => prop.name === "Mikron")) {
+            errors.push(`${record.slug} plastik sayfada Mikron var`);
+        }
+        if (/paslanmaz/i.test(JSON.stringify(product))) {
+            errors.push(`${record.slug} paslanmaz iddiası duruyor`);
         }
         if (record.faqs.length < 3) {
             errors.push(`${record.slug} FAQ 3'ten az`);

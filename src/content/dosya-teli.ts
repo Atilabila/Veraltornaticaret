@@ -45,32 +45,40 @@ export type DosyaTeliVariant = {
     stripMaterial: string;
     /** Özellik tablosundaki şerit tarifi */
     stripDetail: string;
-    prongMaterial: string;
-    prongCount: number;
+    /** Metal takım özellik hücresi, ör. "0.30 mm kalınlık" */
+    thickness?: string;
     sizes: DosyaTeliSizePage[];
 };
 
 export const DOSYA_TELI_HUB = {
     path: "/hizmetler/dosya-teli",
     summary:
-        "Dosya teli, klasör ve dosyada delinmiş evrakı bir arada tutan bağlantı parçasıdır. İki takım vardır. Plastik takımda evrakın üzerindeki şerit beyaz plastiktir. Metal takımda bu şerit fırçalanmış metaldir. İkisinde de iki paslanmaz çelik bacak vardır. Şerit boyları 14, 15, 17, 21 ve 24 cm'dir; her takımın ve her boyun ayrı sayfası vardır. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır. Fiyat, adet ve bacak boyu yazılı teklifte netleşir.",
+        "Dosya teli, klasör ve dosyada delinmiş evrakı bir arada tutan bağlantı parçasıdır. İki takım vardır. Plastik takımda evrakın üzerindeki şerit beyaz plastiktir. Metal takımda bu şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Şerit boyları 14, 15, 17, 21 ve 24 cm'dir; her takımın ve her boyun ayrı sayfası vardır. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır. Fiyat ve adet yazılı teklifte netleşir.",
 };
 
 const WORKSHOP =
     "Üretim İzmir Alsancak atölyesindedir: 1471 Sokak No:12/A, Alsancak/Konak 35220. Telefon 0507 165 13 15. Atölye 1986'dan beri aynı adrestedir.";
 
-function specs(cm: number, usage: string, variant = "Plastik takım", strip = "Beyaz plastik"): DosyaTeliSpec[] {
-    return [
+function specs(
+    cm: number,
+    usage: string,
+    variant = "Plastik takım",
+    strip = "Beyaz plastik",
+    thickness?: string,
+): DosyaTeliSpec[] {
+    const rows: DosyaTeliSpec[] = [
         { label: "Ürün", value: "Dosya teli" },
         { label: "Varyant", value: variant },
         { label: "Şerit uzunluğu", value: `${cm} cm` },
         { label: "Şerit", value: strip },
-        { label: "Bacak", value: "İki adet paslanmaz çelik" },
-        { label: "Bacak boyu", value: "Bu sayfada yok; teklifte sorulur" },
+    ];
+    if (thickness) rows.push({ label: "Mikron", value: thickness });
+    rows.push(
         { label: "Bu boyun yeri", value: usage },
         { label: "Sipariş", value: "Toptan, yazılı teklif" },
         { label: "Üretici", value: "Veral Torna & Teneke Ticaret, Alsancak / İzmir" },
-    ];
+    );
+    return rows;
 }
 
 function sizeImage(
@@ -83,7 +91,7 @@ function sizeImage(
     const strip = kind === "plastik-takim" ? "beyaz plastik şerit" : "fırçalanmış metal şerit";
     return {
         image: `/images/urunler/dosya-teli-${cm}-cm-${kind}.webp`,
-        imageAlt: `${cm} cm dosya teli ${label}: koyu zemin üzerinde ${strip} ve iki paslanmaz çelik bacak, altın ${cm} cm rozeti`,
+        imageAlt: `${cm} cm dosya teli ${label}: koyu zemin üzerinde ${strip}, altın ${cm} cm rozeti`,
         imageWidth: width,
         imageHeight: height,
     };
@@ -97,15 +105,15 @@ const plastikSizes: DosyaTeliSizePage[] = [
         h1: "14 cm Dosya Teli Plastik Takım",
         title: "14 cm Dosya Teli Plastik Takım | Veral İzmir",
         description:
-            "14 cm plastik takım dosya teli: beyaz plastik şerit ve iki paslanmaz çelik bacak. Dar dosya ve ince evrak. İzmir Alsancak toptan teklif. Tel: 0507 165 13 15.",
+            "14 cm plastik takım dosya teli: beyaz plastik şerit. Dar dosya ve ince evrak. İzmir Alsancak toptan teklif. Tel: 0507 165 13 15.",
         summary:
-            "14 cm dosya teli plastik takım, beyaz plastik şerit ile iki paslanmaz çelik bacaktan oluşan bir dosya bağlantısıdır. Şerit uzunluğu 14 cm'dir; bu, yayımlanan plastik takım boylarının en kısasıdır. Dar klasör ve ince evrak destesi için sorulur. Üreten atölye İzmir Alsancak'taki Veral Torna & Teneke Ticaret'tir.",
+            "14 cm dosya teli plastik takım, beyaz plastik şeritli bir dosya bağlantısıdır. Şerit uzunluğu 14 cm'dir; bu, yayımlanan plastik takım boylarının en kısasıdır. Dar klasör ve ince evrak destesi için sorulur. Üreten atölye İzmir Alsancak'taki Veral Torna & Teneke Ticaret'tir.",
         cardText: "Serinin en kısa plastik şeridi. Dar dosya ve ince evrak destesi için.",
         body: [
-            "Plastik takımda evrakın üzerine oturan parça beyaz plastik şerittir. İki paslanmaz çelik bacak, şeridin uçlarındaki deliklerden geçer. Dosyaya takılırken bacaklar evrak deliklerinden geçirilir ve şeridin üzerinde kapanır. 14 cm, bu şeridin boyudur. Bacakların kaç yaprak aldığı fotoğraftaki rozetten okunmaz; rozet yalnızca şerit boyunu yazar.",
+            "Plastik takımda evrakın üzerine oturan parça beyaz plastik şerittir. 14 cm, bu şeridin boyudur. Rozet yalnızca şerit boyunu yazar. Yaprak sayısı bu sayfada yoktur.",
             "A4 kâğıdın kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. 14 cm şerit ikisinin de altındadır ve A4 yaprağı kenardan kenara örtmez. Delik aralığı kısa olan dosyada, küçük formlu arşiv dosyasında ve az sayfalı ince destede bu boy seçilir. Mekanizma A4 kısa kenarı boyunca gidecekse 21 cm sayfasına bakılır.",
-            "Bir üst boy 15 cm'dir; aradaki fark 1 cm'dir. Delikler 14 cm şeride oturmuyorsa 15 cm sayfası doğru adrestir. 17, 21 ve 24 cm daha geniş klasörler içindir. Aynı 14 cm boyun metal takımında şerit fırçalanmış metaldir; bacaklar yine paslanmaz çeliktir. Akrep tel bu iki takımın dışında ayrı bir addır.",
-            `${WORKSHOP} Toptan teklifte 14 cm ayrı satırdır. Adet ve bacak boyu aynı yazışmada sorulur. Fiyat, stok rakamı ve belge bu sayfada yoktur.`,
+            "Bir üst boy 15 cm'dir; aradaki fark 1 cm'dir. Delikler 14 cm şeride oturmuyorsa 15 cm sayfası doğru adrestir. 17, 21 ve 24 cm daha geniş klasörler içindir. Aynı 14 cm boyun metal takımında şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Akrep tel bu iki takımın dışında ayrı bir addır.",
+            `${WORKSHOP} Toptan teklifte 14 cm ayrı satırdır. Adet aynı yazışmada sorulur. Fiyat, stok rakamı ve belge bu sayfada yoktur.`,
         ],
         fits: [
             "Dar klasör ve kısa delik aralığı",
@@ -117,7 +125,7 @@ const plastikSizes: DosyaTeliSizePage[] = [
         faqs: [
             {
                 question: "14 cm neyin ölçüsüdür?",
-                answer: "Plastik şeridin uzunluğudur. Bacak boyu bu sayfada yazılmaz; teklifte sorulur.",
+                answer: "Plastik şeridin uzunluğudur. Adet yazılı teklifte sorulur.",
             },
             {
                 question: "14 cm dosya teli A4 kısa kenarını kaplar mı?",
@@ -125,7 +133,7 @@ const plastikSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "Plastik takımda metal var mı?",
-                answer: "Evet. Şerit beyaz plastiktir. İki bacak paslanmaz çeliktir.",
+                answer: "Şerit beyaz plastiktir. Boy 14 cm'dir.",
             },
             {
                 question: "14 cm ile 15 cm arasındaki fark nedir?",
@@ -140,15 +148,15 @@ const plastikSizes: DosyaTeliSizePage[] = [
         h1: "15 cm Dosya Teli Plastik Takım",
         title: "15 cm Dosya Teli Plastik Takım | Veral İzmir",
         description:
-            "15 cm plastik takım dosya teli, 14 ile 17 cm arasındaki boydur. Beyaz plastik şerit, iki paslanmaz çelik bacak. İzmir Alsancak toptan. Tel: 0507 165 13 15.",
+            "15 cm plastik takım dosya teli, 14 ile 17 cm arasındaki boydur. Beyaz plastik şerit. İzmir Alsancak toptan. Tel: 0507 165 13 15.",
         summary:
-            "15 cm dosya teli plastik takım, 14 cm ile 17 cm arasında duran plastik şerit boyudur. Parça beyaz plastik şerit ve iki paslanmaz çelik bacaktan oluşur. 14 cm kısa, 17 cm uzun kaldığında bu ara boy sorulur. Üreten atölye Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+            "15 cm dosya teli plastik takım, 14 cm ile 17 cm arasında duran plastik şerit boyudur. Parça beyaz plastik şerittir. 14 cm kısa, 17 cm uzun kaldığında bu ara boy sorulur. Üreten atölye Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
         cardText: "14 ile 17 cm arasında ara boy. Günlük ofis dosyası için.",
         body: [
             "15 cm şerit, 14 cm şeritten 1 cm uzun, 17 cm şeritten 2 cm kısadır. Dosya telinde boy, klasördeki delik aralığına ve şeridin evrak üzerinde ne kadar yol kat edeceğine göre seçilir. 15 cm, dar dosyaya yetmeyen ama 17 cm şeridi taşımayan klasör için ara ölçüdür.",
-            "A4 kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. 15 cm ikisinin de altında kalır; A4 yaprağı kenardan kenara örten bir çıta değildir. Orta incelikte ofis dosyası ve 14 cm'nin deliklere oturmadığı iş bu sayfanın konusudur. Kaç yaprak tutulacağı bacak boyuna bağlıdır. Bacak boyu burada yayımlanmaz.",
-            "Aynı plastik takım ailesindeki diğer boylar 14, 17, 21 ve 24 cm'dir. Hepsinde şerit beyaz plastik, bacaklar iki paslanmaz çeliktir. Değişen, şerit uzunluğudur. 15 cm metal takımda şerit fırçalanmış metaldir; bu sayfadaki şerit beyaz plastiktir. İki sayfa aynı santimi, farklı şerit malzemesini anlatır. Akrep tel ayrı bir addır.",
-            `${WORKSHOP} Teklifte bu boy, adet ve gerekiyorsa bacak boyu yazılır. Fiyat, stok adedi ve sertifika bu sayfaya konmaz.`,
+            "A4 kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. 15 cm ikisinin de altında kalır; A4 yaprağı kenardan kenara örten bir çıta değildir. Orta incelikte ofis dosyası ve 14 cm'nin deliklere oturmadığı iş bu sayfanın konusudur. Yaprak sayısı bu sayfada yayımlanmaz.",
+            "Aynı plastik takım ailesindeki diğer boylar 14, 17, 21 ve 24 cm'dir. Hepsinde şerit beyaz plastiktir. Değişen, şerit uzunluğudur. 15 cm metal takımda şerit fırçalanmış metaldir; bu sayfadaki şerit beyaz plastiktir. İki sayfa aynı santimi, farklı şerit malzemesini anlatır. Akrep tel ayrı bir addır.",
+            `${WORKSHOP} Teklifte bu boy ve adet yazılır. Fiyat, stok adedi ve sertifika bu sayfaya konmaz.`,
         ],
         fits: [
             "14 cm'nin kısa kaldığı ofis dosyası",
@@ -168,7 +176,7 @@ const plastikSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "Bu boy kaç yaprak alır?",
-                answer: "Yaprak sayısı bacak boyuna bağlıdır. Bacak boyu bu sayfada ölçülmez; teklifte netleşir.",
+                answer: "Yaprak sayısı bu sayfada yazılmaz. Adet teklifte netleşir.",
             },
             {
                 question: "15 cm dosya telini kim üretiyor?",
@@ -183,9 +191,9 @@ const plastikSizes: DosyaTeliSizePage[] = [
         h1: "17 cm Dosya Teli Plastik Takım",
         title: "17 cm Dosya Teli Plastik Takım | Veral İzmir",
         description:
-            "17 cm plastik takım dosya teli, 15 cm'den uzun ve 21 cm'den kısadır. Beyaz plastik şerit, paslanmaz çelik bacak. Alsancak toptan teklif. Tel: 0507 165 13 15.",
+            "17 cm plastik takım dosya teli, 15 cm'den uzun ve 21 cm'den kısadır. Beyaz plastik şerit. Alsancak toptan teklif. Tel: 0507 165 13 15.",
         summary:
-            "17 cm dosya teli plastik takım, şerit boyu 17 cm olan dosya bağlantısıdır. Şerit beyaz plastiktir; iki bacak paslanmaz çeliktir. 15 cm şeridin örtmediği daha geniş delik aralığında ve kalınlaşmaya başlayan dosyada kullanılır. A4 kısa kenarı olan 21 cm'den 4 cm kısadır. Üretici Veral Torna & Teneke Ticaret'tir.",
+            "17 cm dosya teli plastik takım, şerit boyu 17 cm olan dosya bağlantısıdır. Şerit beyaz plastiktir. 15 cm şeridin örtmediği daha geniş delik aralığında ve kalınlaşmaya başlayan dosyada kullanılır. A4 kısa kenarı olan 21 cm'den 4 cm kısadır. Üretici Veral Torna & Teneke Ticaret'tir.",
         cardText: "15 cm'den uzun, 21 cm'den kısa. Kalınlaşmaya başlayan dosya.",
         body: [
             "17 cm, yayımlanan plastik takım sırasında ortadan bir uzunluktur: 14 ve 15 cm'den uzun, 21 ve 24 cm'den kısadır. Şerit uzadıkça evrakın üzerinde kapladığı yol artar. Bu, destenin kaç yaprak olduğunu söylemez. Yaprak payı metal bacağın boyuna bağlıdır ve o ölçü rozette yazmaz.",
@@ -207,7 +215,7 @@ const plastikSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "17 cm plastik takımın malzemesi nedir?",
-                answer: "Beyaz plastik şerit ve iki paslanmaz çelik bacak. Şerit boyu 17 cm'dir.",
+                answer: "Beyaz plastik şerit. Şerit boyu 17 cm'dir.",
             },
             {
                 question: "21 cm'ye ne zaman geçilir?",
@@ -215,7 +223,7 @@ const plastikSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "17 cm dosya telinin fiyatı bu sayfada mı?",
-                answer: "Hayır. 17 cm boy, adet ve bacak boyu yazılı teklifte sorulur. Fiyat burada yazılmaz.",
+                answer: "Hayır. 17 cm boy ve adet yazılı teklifte sorulur. Fiyat burada yazılmaz.",
             },
         ],
     },
@@ -226,14 +234,14 @@ const plastikSizes: DosyaTeliSizePage[] = [
         h1: "21 cm Dosya Teli Plastik Takım",
         title: "21 cm Dosya Teli Plastik Takım | Veral İzmir",
         description:
-            "21 cm plastik takım dosya teli, A4 kısa kenarı ile aynı uzunlukta şerittir. Beyaz plastik, iki paslanmaz çelik bacak. İzmir Alsancak. Tel: 0507 165 13 15.",
+            "21 cm plastik takım dosya teli, A4 kısa kenarı ile aynı uzunlukta şerittir. Beyaz plastik şerit. İzmir Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "21 cm dosya teli plastik takım, şerit uzunluğu A4 kâğıdın kısa kenarı ile aynı olan plastik takımdır. A4 210 mm × 297 mm'dir; kısa kenar 21 cm'dir. Şerit beyaz plastik, bacaklar iki adet paslanmaz çeliktir. Evrakın kısa kenarı boyunca uzanan dosya mekanizmasında bu boy aranır. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
+            "21 cm dosya teli plastik takım, şerit uzunluğu A4 kâğıdın kısa kenarı ile aynı olan plastik takımdır. A4 210 mm × 297 mm'dir; kısa kenar 21 cm'dir. Şerit beyaz plastiktir. Evrakın kısa kenarı boyunca uzanan dosya mekanizmasında bu boy aranır. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
         cardText: "A4 kısa kenarı ile aynı uzunluk. Kısa kenar boyunca mekanizma.",
         body: [
             "21 cm, bu seride A4 kısa kenarıyla aynı uzunluktaki plastik şerittir. 14, 15 ve 17 cm şeritler bu kenarın altında kalır. Dosya mekanizması A4 yaprağın kısa kenarı boyunca gidecekse şerit boyu olarak 21 cm konuşulur. Uzun kenar 29,7 cm'dir; 21 cm şerit uzun kenarı baştan sona örtmez.",
             "24 cm şerit bundan 3 cm daha uzundur. Klasör, 21 cm şeridin delik aralığına yetmediği kadar genişse 24 cm sayfasına geçilir. 17 cm ise 4 cm daha kısadır ve kısa kenarın tamamını hedeflemez. Kağıt ölçüsü yalnızca karşılaştırma için yazılır; asıl seçim klasördeki deliklere göredir. Aynı 21 cm boy metal şerit istiyorsa metal takım sayfasına geçilir. Kalınlık bu sayfada yazılmaz.",
-            "Beyaz plastik şerit evrakın üzerinde durur. İki paslanmaz çelik bacak şeridin uçlarındaki deliklerden geçer. Kaç yaprak tutulacağı bacak boyuna bağlıdır. Rozet yalnızca 21 cm yazar. Bacak boyu ve koli adedi teklifte sorulur.",
+            "Beyaz plastik şerit evrakın üzerinde durur. Rozet yalnızca 21 cm yazar. Yaprak sayısı ve adet bu sayfada yoktur; adet teklifte sorulur.",
             `${WORKSHOP} Karışık boy siparişinde 21 cm kendi satırında durur. Fiyat, puan ve sertifika bu sayfada yoktur.`,
         ],
         fits: [
@@ -253,12 +261,12 @@ const plastikSizes: DosyaTeliSizePage[] = [
                 answer: "İkisi de plastik takımdır. 24 cm şerit 3 cm daha uzundur. Delik aralığı 21 cm'yi aşıyorsa 24 cm sayfasına bakılır.",
             },
             {
-                question: "Paslanmaz olan parça hangisi?",
-                answer: "İki metal bacak paslanmaz çeliktir. Üzerindeki şerit plastiktir.",
+                question: "21 cm plastik takımın şeridi nedir?",
+                answer: "Beyaz plastiktir. Boy 21 cm'dir. Kalınlık bu sayfada yazılmaz.",
             },
             {
                 question: "21 cm dosya telinde yaprak kapasitesi yazar mı?",
-                answer: "Hayır. Yaprak payı bacak boyuna bağlıdır ve burada yayımlanmaz. Belge ve fiyat da yoktur.",
+                answer: "Hayır. Yaprak sayısı burada yayımlanmaz. Belge ve fiyat da yoktur.",
             },
         ],
     },
@@ -269,14 +277,14 @@ const plastikSizes: DosyaTeliSizePage[] = [
         h1: "24 cm Dosya Teli Plastik Takım",
         title: "24 cm Dosya Teli Plastik Takım | Veral İzmir",
         description:
-            "24 cm plastik takım dosya teli, serinin en uzun şerididir. 21 cm'den 3 cm uzundur. Beyaz plastik, paslanmaz çelik bacak. Alsancak. Tel: 0507 165 13 15.",
+            "24 cm plastik takım dosya teli, serinin en uzun şerididir. 21 cm'den 3 cm uzundur. Beyaz plastik şerit. Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "24 cm dosya teli plastik takım, yayımlanan plastik takım boylarının en uzunudur. Şerit 24 cm beyaz plastiktir; iki bacak paslanmaz çeliktir. 21 cm şeridin yetmediği geniş klasör ve arşiv dosyasında sorulur. A4 uzun kenarı 29,7 cm olduğu için bu şerit uzun kenarı da baştan sona örtmez. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+            "24 cm dosya teli plastik takım, yayımlanan plastik takım boylarının en uzunudur. Şerit 24 cm beyaz plastiktir. 21 cm şeridin yetmediği geniş klasör ve arşiv dosyasında sorulur. A4 uzun kenarı 29,7 cm olduğu için bu şerit uzun kenarı da baştan sona örtmez. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
         cardText: "Serinin en uzun plastik şeridi. 21 cm'nin yetmediği geniş klasör.",
         body: [
             "24 cm, 21 cm şeritten 3 cm, 17 cm şeritten 7 cm uzundur. Yayımlanan plastik şeritlerde 14 cm en kısa, 24 cm en uzun boydur. Geniş klasörde delikler birbirinden uzaksa kısa şerit deliklere oturmaz. Bu boy o açıklık için tutulur. Aralık daha kısaysa 24 cm şerit klasöre uzun gelir; o zaman 21 cm veya 17 cm sayfasına inilir.",
-            "A4 uzun kenarı 29,7 cm, kısa kenarı 21 cm'dir. 24 cm ikisinin arasında kalır: kısa kenardan 3 cm uzun, uzun kenardan 5,7 cm kısadır. Geniş arşiv dosyası ve 21 cm şeridin örtmediği klasör bu boyun yeridir. Yaprak kapasitesi şerit boyundan okunmaz. Kalın desteyi tutan parça metal bacaktır; boyu teklifte sorulur.",
-            "Malzeme diğer plastik takım boylarıyla aynı ailedendir: beyaz plastik şerit, iki paslanmaz çelik bacak. Ayrım yalnızca şerit uzunluğundadır. 24 cm metal takımın şeridi fırçalanmış metaldir ve kendi sayfasındadır. Bu sayfa beyaz plastik şeridi anlatır. Akrep tel ikisinin de yerine geçmez.",
+            "A4 uzun kenarı 29,7 cm, kısa kenarı 21 cm'dir. 24 cm ikisinin arasında kalır: kısa kenardan 3 cm uzun, uzun kenardan 5,7 cm kısadır. Geniş arşiv dosyası ve 21 cm şeridin örtmediği klasör bu boyun yeridir. Yaprak kapasitesi şerit boyundan okunmaz.",
+            "Malzeme diğer plastik takım boylarıyla aynı ailedendir: beyaz plastik şerit. Ayrım yalnızca şerit uzunluğundadır. 24 cm metal takımın şeridi fırçalanmış metaldir ve kendi sayfasındadır. Bu sayfa beyaz plastik şeridi anlatır. Akrep tel ikisinin de yerine geçmez.",
             `${WORKSHOP} Toptan teklifte 24 cm ayrı satırdır. Fiyat, stok rakamı, puan ve sertifika bu sayfada yoktur.`,
         ],
         fits: [
@@ -300,15 +308,17 @@ const plastikSizes: DosyaTeliSizePage[] = [
                 answer: "Delik aralığı 21 cm şeridi aşıyorsa 24 cm bakılır. Aralık daha kısaysa 21 cm sayfası durur.",
             },
             {
-                question: "24 cm dosya telinde bacak boyu kaç cm?",
-                answer: "Bu sayfada yazılmaz. Şerit 24 cm'dir. Bacak boyu ve adet yazılı teklifte netleşir.",
+                question: "24 cm plastik şerit ne kadar?",
+                answer: "Şerit 24 cm beyaz plastiktir. Adet yazılı teklifte netleşir.",
             },
         ],
     },
 ];
 
+const METAL_THICKNESS = "0.30 mm kalınlık";
+
 const metalSpecs = (cm: number, usage: string) =>
-    specs(cm, usage, "Metal takım", "Fırçalanmış metal");
+    specs(cm, usage, "Metal takım", "Fırçalanmış metal", METAL_THICKNESS);
 
 const metalSizes: DosyaTeliSizePage[] = [
     {
@@ -318,12 +328,12 @@ const metalSizes: DosyaTeliSizePage[] = [
         h1: "14 cm Dosya Teli Metal Takım",
         title: "14 cm Dosya Teli Metal Takım | Veral İzmir",
         description:
-            "14 cm metal takım dosya teli: fırçalanmış metal şerit ve iki paslanmaz çelik bacak. En kısa metal şerit. İzmir Alsancak toptan teklif. Tel: 0507 165 13 15.",
+            "14 cm metal takım dosya teli: fırçalanmış metal şerit, 0.30 mm kalınlık. En kısa metal şerit. İzmir Alsancak toptan teklif. Tel: 0507 165 13 15.",
         summary:
-            "14 cm dosya teli metal takım, evrakın üzerine oturan şeridi fırçalanmış metal olan dosya bağlantısıdır. Şerit 14 cm'dir; bu, metal takım boylarının en kısasıdır. İki bacak paslanmaz çeliktir. Aynı santimin plastik takımında şerit beyaz plastiktir. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+            "14 cm dosya teli metal takım, evrakın üzerine oturan şeridi fırçalanmış metal olan dosya bağlantısıdır. Şerit 14 cm'dir; bu, metal takım boylarının en kısasıdır. Kalınlık 0.30 mm'dir. Aynı santimin plastik takımında şerit beyaz plastiktir. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
         cardText: "En kısa metal şerit. Dar dosyada fırçalanmış metal çıta.",
         body: [
-            "Metal takımda klasörün görünen parçası fırçalanmış metal şerittir. İki paslanmaz çelik bacak, şeridin uç deliklerinden geçer. 14 cm bu metal şeridin boyudur. Rozet bacak boyunu yazmaz. Kaç yaprak tutulacağı burada ölçülmez.",
+            "Metal takımda klasörün görünen parçası fırçalanmış metal şerittir. Kalınlık 0.30 mm'dir. 14 cm bu metal şeridin boyudur. Rozet yalnızca santimi yazar. Yaprak sayısı burada ölçülmez.",
             "Plastik takımın 14 cm sayfası aynı uzunluğu beyaz plastik şeritle anlatır. İki sayfa aynı santimi paylaşır; ayrım, evrakın üzerindeki şeridin plastik ya da metal olmasıdır. Klasörde hangi şeridin durduğu, alıcının elindeki dosyaya bakılarak seçilir. Milimetre kalınlık ve sağlamlık puanı yayımlanmaz.",
             "14 cm metal şerit, A4 kısa kenarı olan 21 cm'den kısadır ve yaprağı kenardan kenara örtmez. Dar klasör, kısa delik aralığı ve ince evrak destesi bu boyun yeridir. Metal takımda bir üst şerit 15 cm'dir; fark 1 cm'dir. 17, 21 ve 24 cm daha geniş klasörlere gider.",
             `${WORKSHOP} Toptan teklifte satır "14 cm metal takım" diye ayrılır. Aynı siparişteki plastik takım başka satırdır. Fiyat ve stok rakamı bu sayfada yoktur.`,
@@ -338,19 +348,19 @@ const metalSizes: DosyaTeliSizePage[] = [
         faqs: [
             {
                 question: "14 cm metal takımda metal olan parça hangisi?",
-                answer: "Evrakın üzerindeki şerit fırçalanmış metaldir. İki bacak paslanmaz çeliktir. Şerit boyu 14 cm'dir.",
+                answer: "Evrakın üzerindeki şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Şerit boyu 14 cm'dir.",
             },
             {
                 question: "14 cm plastik takımla farkı nedir?",
-                answer: "Santim aynıdır. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit fırçalanmış metaldir. Bacaklar ikisinde de paslanmaz çeliktir.",
+                answer: "Santim aynıdır. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır.",
             },
             {
                 question: "14 cm metal şerit A4'ü kaplar mı?",
                 answer: "Hayır. A4 kısa kenarı 21 cm'dir. 14 cm metal şerit daha dar dosyalar içindir.",
             },
             {
-                question: "Bacak boyu ve fiyat yazıyor mu?",
-                answer: "Hayır. Şerit 14 cm'dir. Bacak boyu, adet ve fiyat yazılı teklifte sorulur.",
+                question: "Kalınlık ve fiyat yazıyor mu?",
+                answer: "Kalınlık 0.30 mm olarak yazılır. Şerit 14 cm'dir. Adet ve fiyat yazılı teklifte sorulur.",
             },
         ],
     },
@@ -361,13 +371,13 @@ const metalSizes: DosyaTeliSizePage[] = [
         h1: "15 cm Dosya Teli Metal Takım",
         title: "15 cm Dosya Teli Metal Takım | Veral İzmir",
         description:
-            "15 cm metal takım dosya teli, 14 ile 17 cm arasındaki metal şerittir. Fırçalanmış metal, iki paslanmaz çelik bacak. Alsancak toptan. Tel: 0507 165 13 15.",
+            "15 cm metal takım dosya teli, 14 ile 17 cm arasındaki metal şerittir. Fırçalanmış metal, 0.30 mm kalınlık. Alsancak toptan. Tel: 0507 165 13 15.",
         summary:
-            "15 cm dosya teli metal takım, 14 cm ile 17 cm arasında duran fırçalanmış metal şerittir. İki bacak paslanmaz çeliktir. 14 cm metal şerit kısa, 17 cm metal şerit uzun kaldığında bu ara boy sorulur. Aynı santimin plastik karşılığında şerit beyaz plastiktir. Üreten atölye Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+            "15 cm dosya teli metal takım, 14 cm ile 17 cm arasında duran fırçalanmış metal şerittir. Kalınlık 0.30 mm'dir. 14 cm metal şerit kısa, 17 cm metal şerit uzun kaldığında bu ara boy sorulur. Aynı santimin plastik karşılığında şerit beyaz plastiktir. Üreten atölye Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
         cardText: "14 ile 17 cm arasında metal şerit. Ara boy ofis dosyası.",
         body: [
-            "15 cm, metal takım sırasında 14 cm şeritten 1 cm uzun, 17 cm şeritten 2 cm kısa olan ara ölçüdür. Şerit fırçalanmış metaldir. Dosyada görünen parça bu metal çıtadır; plastik bir kapak yoktur. Bacaklar paslanmaz çeliktir ve şeridin iki ucundan çıkar.",
-            "15 cm plastik takım da ara boydur, fakat orada çıta beyaz plastiktir. Malzeme kararı santim kararından ayrıdır. Önce delik aralığı 15 cm'ye uyuyor mu diye bakılır, sonra şeridin plastik mi metal mi olacağı seçilir. Yaprak adedi bacak boyuna bağlıdır ve bu fotoğrafta yazmaz.",
+            "15 cm, metal takım sırasında 14 cm şeritten 1 cm uzun, 17 cm şeritten 2 cm kısa olan ara ölçüdür. Şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Dosyada görünen parça bu metal çıtadır; plastik bir kapak yoktur.",
+            "15 cm plastik takım da ara boydur, fakat orada çıta beyaz plastiktir. Malzeme kararı santim kararından ayrıdır. Önce delik aralığı 15 cm'ye uyuyor mu diye bakılır, sonra şeridin plastik mi metal mi olacağı seçilir. Yaprak sayısı bu fotoğrafta yazmaz.",
             "A4 kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. 15 cm metal şerit ikisinin de altında kalır. Orta incelikte ofis dosyası ve 14 cm metal şeridin deliklere yetmediği klasör bu sayfanın konusudur. Daha geniş delik için 17 cm metal takıma geçilir.",
             `${WORKSHOP} Teklif satırı boyu ve takımı birlikte söyler: 15 cm metal takım. Fiyat, stok adedi ve sertifika konmaz.`,
         ],
@@ -381,7 +391,7 @@ const metalSizes: DosyaTeliSizePage[] = [
         faqs: [
             {
                 question: "15 cm metal ile 14 cm metal arasındaki fark nedir?",
-                answer: "İkisi de metal takımdır. Şerit 15 cm'de 1 cm daha uzundur. İkisi de fırçalanmış metal şerit ve paslanmaz çelik bacak kullanır.",
+                answer: "İkisi de metal takımdır ve 0.30 mm kalınlıktadır. Şerit 15 cm'de 1 cm daha uzundur.",
             },
             {
                 question: "15 cm plastik takım dururken bu sayfa neden var?",
@@ -389,7 +399,7 @@ const metalSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "15 cm metal takım kaç yaprak alır?",
-                answer: "Yaprak payı bacak boyuna bağlıdır. Bacak boyu bu sayfada yoktur; teklifte sorulur.",
+                answer: "Yaprak sayısı bu sayfada yoktur. Kalınlık 0.30 mm'dir. Adet teklifte sorulur.",
             },
             {
                 question: "15 cm metal takımı kim üretir?",
@@ -404,12 +414,12 @@ const metalSizes: DosyaTeliSizePage[] = [
         h1: "17 cm Dosya Teli Metal Takım",
         title: "17 cm Dosya Teli Metal Takım | Veral İzmir",
         description:
-            "17 cm metal takım dosya teli, 15 cm'den uzun ve 21 cm'den kısa metal şerittir. Fırçalanmış metal, paslanmaz bacak. Alsancak. Tel: 0507 165 13 15.",
+            "17 cm metal takım dosya teli, 15 cm'den uzun ve 21 cm'den kısa metal şerittir. Fırçalanmış metal, 0.30 mm kalınlık. Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "17 cm dosya teli metal takım, şerit boyu 17 cm olan fırçalanmış metal bağlantıdır. İki bacak paslanmaz çeliktir. 15 cm metal şeridin örtmediği delik aralığında ve kalınlaşmaya başlayan dosyada kullanılır. A4 kısa kenarından 4 cm kısadır. Üretici Veral Torna & Teneke Ticaret'tir.",
+            "17 cm dosya teli metal takım, şerit boyu 17 cm olan fırçalanmış metal bağlantıdır. Kalınlık 0.30 mm'dir. 15 cm metal şeridin örtmediği delik aralığında ve kalınlaşmaya başlayan dosyada kullanılır. A4 kısa kenarından 4 cm kısadır. Üretici Veral Torna & Teneke Ticaret'tir.",
         cardText: "15 cm'den uzun, 21 cm'den kısa metal şerit.",
         body: [
-            "17 cm metal şerit, metal takım boylarının ortasında durur. 14 ve 15 cm'den uzun, 21 ve 24 cm'den kısadır. Evrakın üzerinde yürüyen parça fırçalanmış metaldir. Şerit uzadıkça kapladığı yol artar; bu, destenin kalınlığını anlatmaz. Kalınlığı tutan parça bacaktır.",
+            "17 cm metal şerit, metal takım boylarının ortasında durur. 14 ve 15 cm'den uzun, 21 ve 24 cm'den kısadır. Evrakın üzerinde yürüyen parça fırçalanmış metaldir. Şerit uzadıkça kapladığı yol artar. Metal şeridin kendi kalınlığı 0.30 mm'dir. Yaprak sayısı bu boydan okunmaz.",
             "A4 kısa kenarı 21 cm'dir. 17 cm metal şerit bu kenarı 4 cm eksik bırakır. Kısa kenar boyunca tam boy metal çıta isteyen dosya 21 cm metal takıma bakar. 17 cm, 15 cm metal şeride göre 2 cm daha uzun bir metal baskı yüzeyi isteyen klasör içindir.",
             "Plastik takımın 17 cm sayfası aynı santimi beyaz plastik şeritle anlatır. Dosyada plastik çıta varsa plastik sayfa, metal çıta varsa bu sayfa seçilir. İkisi birden aynı klasöre 'daha sağlam' diye sıralanmaz; böyle bir ölçüm burada yoktur.",
             `${WORKSHOP} Yazılı teklifte 17 cm metal takım, 17 cm plastik takımdan ayrı satırdır.`,
@@ -428,7 +438,7 @@ const metalSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "17 cm metal takımın şeridi plastik mi?",
-                answer: "Hayır. Şerit fırçalanmış metaldir. Plastik olan 17 cm, plastik takım sayfasındadır. Bacaklar iki sayfada da paslanmaz çeliktir.",
+                answer: "Hayır. Şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Plastik olan 17 cm, plastik takım sayfasındadır.",
             },
             {
                 question: "21 cm metal takıma ne zaman geçilir?",
@@ -447,14 +457,14 @@ const metalSizes: DosyaTeliSizePage[] = [
         h1: "21 cm Dosya Teli Metal Takım",
         title: "21 cm Dosya Teli Metal Takım | Veral İzmir",
         description:
-            "21 cm metal takım dosya teli, A4 kısa kenarı kadar fırçalanmış metal şerittir. İki paslanmaz çelik bacak. İzmir Alsancak. Tel: 0507 165 13 15.",
+            "21 cm metal takım dosya teli, A4 kısa kenarı kadar fırçalanmış metal şerittir. Kalınlık 0.30 mm. İzmir Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "21 cm dosya teli metal takım, şerit uzunluğu A4 kâğıdın kısa kenarı ile aynı olan metal takımdır. A4 kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. Şerit fırçalanmış metaldir; iki bacak paslanmaz çeliktir. Kısa kenar boyunca metal çıta isteyen dosya bu boya bakar. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
+            "21 cm dosya teli metal takım, şerit uzunluğu A4 kâğıdın kısa kenarı ile aynı olan metal takımdır. A4 kısa kenarı 21 cm, uzun kenarı 29,7 cm'dir. Şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Kısa kenar boyunca metal çıta isteyen dosya bu boya bakar. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
         cardText: "A4 kısa kenarı kadar metal şerit. Kısa kenar boyunca çıta.",
         body: [
             "21 cm, metal takımda A4 kısa kenarıyla aynı uzunluktaki tek şerittir. 14, 15 ve 17 cm metal şeritler bu kenarın altında kalır. Mekanizma A4 yaprağın kısa kenarı boyunca metal çıta ile gidecekse boy olarak 21 cm konuşulur. Uzun kenar 29,7 cm'dir; 21 cm metal şerit onu baştan sona örtmez.",
             "Plastik takımın 21 cm sayfası da A4 kısa kenarını anlatır, fakat çıta orada beyaz plastiktir. Bu sayfada çıta fırçalanmış metaldir. Aynı klasörde iki malzemeyi birden 'standart' diye yazmayız. Dosyadaki mevcut şerit hangisiyse o sayfa açılır.",
-            "24 cm metal şerit bundan 3 cm uzundur. Delik aralığı 21 cm metal şeridi aşıyorsa 24 cm metal takıma geçilir. 17 cm metal şerit 4 cm daha kısadır. Kağıt ölçüsü karşılaştırma içindir; delik aralığı asıl ölçüdür. Bacak boyu rozette yoktur.",
+            "24 cm metal şerit bundan 3 cm uzundur. Delik aralığı 21 cm metal şeridi aşıyorsa 24 cm metal takıma geçilir. 17 cm metal şerit 4 cm daha kısadır. Kağıt ölçüsü karşılaştırma içindir; delik aralığı asıl ölçüdür. Kalınlık 0.30 mm'dir; rozet yalnızca 21 cm yazar.",
             `${WORKSHOP} Karışık siparişte 21 cm metal takım kendi satırındadır. Fiyat, puan ve belge yazılmaz.`,
         ],
         fits: [
@@ -471,7 +481,7 @@ const metalSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "21 cm plastik takımla malzeme farkı nedir?",
-                answer: "İkisinde de şerit 21 cm, bacaklar iki paslanmaz çeliktir. Plastik takımda şerit beyaz plastiktir. Burada şerit fırçalanmış metaldir.",
+                answer: "İkisinde de şerit 21 cm'dir. Plastik takımda şerit beyaz plastiktir. Burada şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır.",
             },
             {
                 question: "21 cm yetmezse hangi metal boya bakılır?",
@@ -479,7 +489,7 @@ const metalSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "21 cm metal takımda yaprak kapasitesi var mı?",
-                answer: "Yok. Yaprak payı bacak boyuna bağlıdır ve burada yayımlanmaz.",
+                answer: "Yok. Yaprak sayısı burada yayımlanmaz. Kalınlık 0.30 mm'dir.",
             },
         ],
     },
@@ -492,7 +502,7 @@ const metalSizes: DosyaTeliSizePage[] = [
         description:
             "24 cm metal takım dosya teli, metal şerit boylarının en uzunudur. 21 cm'den 3 cm uzundur. Fırçalanmış metal. Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "24 cm dosya teli metal takım, yayımlanan metal şerit boylarının en uzunudur. Şerit 24 cm fırçalanmış metaldir; iki bacak paslanmaz çeliktir. 21 cm metal şeridin yetmediği geniş klasörde sorulur. A4 uzun kenarı 29,7 cm olduğu için bu şerit uzun kenarı da örtmez. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+            "24 cm dosya teli metal takım, yayımlanan metal şerit boylarının en uzunudur. Şerit 24 cm fırçalanmış metaldir ve 0.30 mm kalınlıktadır. 21 cm metal şeridin yetmediği geniş klasörde sorulur. A4 uzun kenarı 29,7 cm olduğu için bu şerit uzun kenarı da örtmez. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
         cardText: "En uzun metal şerit. 21 cm'nin yetmediği geniş klasör.",
         body: [
             "24 cm, metal takımda 21 cm şeritten 3 cm, 17 cm şeritten 7 cm uzundur. Yayımlanan metal şeritlerde en uzun boy budur. Geniş klasörde delikler birbirinden uzaksa kısa metal şerit deliklere oturmaz. Aralık daha kısaysa 24 cm metal şerit klasöre uzun gelir; o zaman 21 cm metal takıma inilir.",
@@ -518,11 +528,11 @@ const metalSizes: DosyaTeliSizePage[] = [
             },
             {
                 question: "24 cm plastik takımla ne değişir?",
-                answer: "Şerit boyu ikisinde de 24 cm'dir. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit fırçalanmış metaldir. Bacaklar paslanmaz çeliktir.",
+                answer: "Şerit boyu ikisinde de 24 cm'dir. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır.",
             },
             {
-                question: "24 cm metal takımda bacak boyu kaç cm?",
-                answer: "Yazılmaz. Şerit 24 cm'dir. Bacak boyu ve adet yazılı teklifte netleşir.",
+                question: "24 cm metal şeridin kalınlığı nedir?",
+                answer: "Kalınlık 0.30 mm'dir. Şerit 24 cm'dir. Adet yazılı teklifte netleşir.",
             },
         ],
     },
@@ -535,24 +545,24 @@ export const DOSYA_TELI_VARIANTS: DosyaTeliVariant[] = [
         h1: "Plastik Takım Dosya Teli",
         title: "Plastik Takım Dosya Teli | Veral İzmir",
         description:
-            "Plastik takım dosya teli: beyaz plastik şerit, iki paslanmaz çelik bacak. Boylar 14, 15, 17, 21 ve 24 cm. Alsancak toptan. Tel: 0507 165 13 15.",
+            "Plastik takım dosya teli: beyaz plastik şerit. Boylar 14, 15, 17, 21 ve 24 cm. Alsancak toptan. Tel: 0507 165 13 15.",
         summary:
-            "Plastik takım dosya teli, evrakın üzerindeki şeridi beyaz plastik olan bağlantı parçasıdır. İki bacak paslanmaz çeliktir. Şerit boyları 14, 15, 17, 21 ve 24 cm'dir. Metal takımda aynı boylar fırçalanmış metal şeritle durur. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
-        cardText: "Beyaz plastik şerit ve iki paslanmaz çelik bacak. Beş ayrı boy.",
+            "Plastik takım dosya teli, evrakın üzerindeki şeridi beyaz plastik olan bağlantı parçasıdır. Şerit boyları 14, 15, 17, 21 ve 24 cm'dir. Metal takımda aynı boylar fırçalanmış metal şeritle durur. Üretici İzmir Alsancak'ta Veral Torna & Teneke Ticaret'tir.",
+        cardText: "Beyaz plastik şerit. Beş ayrı boy.",
         body: [
-            "Plastik takımda dosyanın üstünde görünen parça beyaz plastik şerittir. Bacaklar metaldir ve paslanmaz çeliktir. Şerit, delinmiş evrakın üzerinde durur; bacaklar evrakın deliklerinden geçip şeridin üzerinde kapanır. Boy, şeridin santimidir. Bacak boyu bu sayfada yazılmaz.",
-            "Metal takım aynı işi fırçalanmış metal şeritle görür. Bacak sayısı ve bacak malzemesi değişmez: iki paslanmaz çelik bacak. Değişen, evrakın üzerindeki şeridin plastik ya da metal olmasıdır. Kalınlık, sertlik derecesi ve yaprak kapasitesi iki takım sayfasında da yazılmaz; teklifte sorulur.",
+            "Plastik takımda dosyanın üstünde görünen parça beyaz plastik şerittir. Boy, şeridin santimidir. Kalınlık bu takım sayfasında yazılmaz.",
+            "Metal takım aynı işi fırçalanmış metal şeritle görür. O şerit 0.30 mm kalınlıktadır. Değişen, evrakın üzerindeki şeridin plastik ya da metal olmasıdır. Yaprak sayısı teklifte sorulur.",
             "Beş boyun ayrı sayfası vardır. 14 cm en kısa plastik şerittir. 15 cm onun 1 cm uzunu, 17 cm ise 15 cm'den 2 cm uzundur. 21 cm, A4 kısa kenarı ile aynı uzunluktadır. 24 cm yayımlanan plastik şeritlerin en uzunudur ve A4 uzun kenarı olan 29,7 cm'yi örtmez.",
             `${WORKSHOP} Karışık boyda her santim ayrı satırdır. Metal takım da aynı teklifte ayrı satır olur. Fiyat bu sayfada yoktur.`,
         ],
         faqs: [
             {
                 question: "Plastik takım dosya teli nedir?",
-                answer: "Evrakın üzerindeki şeridi beyaz plastik, bacakları iki paslanmaz çelik olan dosya bağlantısıdır.",
+                answer: "Evrakın üzerindeki şeridi beyaz plastik olan dosya bağlantısıdır.",
             },
             {
                 question: "Metal takımdan farkı nedir?",
-                answer: "Metal takımda evrakın üzerindeki şerit fırçalanmış metaldir. Plastik takımda bu şerit beyaz plastiktir. Bacaklar ikisinde de paslanmaz çeliktir. Kalınlık ve yaprak sayısı yazılmaz.",
+                answer: "Metal takımda evrakın üzerindeki şerit fırçalanmış metaldir ve 0.30 mm kalınlıktadır. Plastik takımda şerit beyaz plastiktir; kalınlık yazılmaz.",
             },
             {
                 question: "Plastik takımda hangi boylar var?",
@@ -560,13 +570,11 @@ export const DOSYA_TELI_VARIANTS: DosyaTeliVariant[] = [
             },
             {
                 question: "Fiyat bu sayfada mı?",
-                answer: "Hayır. Boy, adet ve bacak boyu yazılı teklifte netleşir.",
+                answer: "Hayır. Boy ve adet yazılı teklifte netleşir.",
             },
         ],
         stripMaterial: "Plastik",
         stripDetail: "Beyaz plastik",
-        prongMaterial: "Paslanmaz çelik",
-        prongCount: 2,
         sizes: plastikSizes,
     },
     {
@@ -575,20 +583,20 @@ export const DOSYA_TELI_VARIANTS: DosyaTeliVariant[] = [
         h1: "Metal Takım Dosya Teli",
         title: "Metal Takım Dosya Teli | Veral İzmir",
         description:
-            "Metal takım dosya teli: fırçalanmış metal şerit, iki paslanmaz çelik bacak. 14, 15, 17, 21 ve 24 cm. Her boy ayrı sayfada. İzmir Alsancak. Tel: 0507 165 13 15.",
+            "Metal takım dosya teli: fırçalanmış metal şerit, 0.30 mm kalınlık. 14, 15, 17, 21 ve 24 cm. Her boy ayrı sayfada. İzmir Alsancak. Tel: 0507 165 13 15.",
         summary:
-            "Metal takım dosya teli, evrakın üzerindeki şeridi fırçalanmış metal olan bağlantı parçasıdır. İki bacak paslanmaz çeliktir. Şerit boyları plastik takımla aynı listedir: 14, 15, 17, 21 ve 24 cm. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
-        cardText: "Fırçalanmış metal şerit ve iki paslanmaz çelik bacak. Beş ayrı boy.",
+            "Metal takım dosya teli, evrakın üzerindeki şeridi fırçalanmış metal olan bağlantı parçasıdır. Kalınlık 0.30 mm'dir. Şerit boyları plastik takımla aynı listedir: 14, 15, 17, 21 ve 24 cm. Üretici Veral Torna & Teneke Ticaret, İzmir Alsancak'tır.",
+        cardText: "Fırçalanmış metal şerit, 0.30 mm kalınlık. Beş ayrı boy.",
         body: [
-            "Metal takımda dosyanın üstünde görünen parça fırçalanmış metal şerittir. Şeridin iki ucundaki deliklerden paslanmaz çelik bacaklar çıkar. Evrak deliklerinden geçen bacaklar, metal şeridin üzerinde kapanır. Boy, bu metal şeridin santimidir.",
-            "Plastik takımda aynı yerde beyaz plastik şerit durur. Bacaklar orada da iki adet paslanmaz çeliktir. Yani takım adı, bacakları değil şeridi ayırır. Hangisinin daha kalın veya daha sert olduğu bu sayfada iddia edilmez; böyle bir ölçü yayımlanmaz.",
+            "Metal takımda dosyanın üstünde görünen parça fırçalanmış metal şerittir. Kalınlık 0.30 mm'dir. Boy, bu metal şeridin santimidir.",
+            "Plastik takımda aynı yerde beyaz plastik şerit durur. Takım adı şeridi ayırır. Metal şeridin kalınlığı 0.30 mm'dir. Plastik takım sayfasında kalınlık yazılmaz.",
             "Metal şerit boyları 14, 15, 17, 21 ve 24 cm'dir. 14 cm en kısa, 24 cm en uzundur. 21 cm, A4 kısa kenarı ile aynı uzunluktadır. 24 cm, A4 uzun kenarı olan 29,7 cm'den 5,7 cm kısadır. Her boy kendi sayfasında, plastik takımdaki aynı santimden ayrı anlatılır.",
             `${WORKSHOP} Teklifte "metal takım" ve santim birlikte yazılır. Plastik takım siparişi bu sayfanın satırı değildir. Fiyat yoktur.`,
         ],
         faqs: [
             {
                 question: "Metal takımda metal olan parça hangisi?",
-                answer: "Evrakın üzerindeki şerit fırçalanmış metaldir. İki bacak paslanmaz çeliktir.",
+                answer: "Evrakın üzerindeki şerit fırçalanmış metaldir. Kalınlığı 0.30 mm'dir.",
             },
             {
                 question: "Plastik takımla aynı boylar mı?",
@@ -596,7 +604,7 @@ export const DOSYA_TELI_VARIANTS: DosyaTeliVariant[] = [
             },
             {
                 question: "Metal şeridin kalınlığı nedir?",
-                answer: "Bu sayfada ölçülmez. Kalınlık, bacak boyu ve adet yazılı teklifte sorulur.",
+                answer: "0.30 mm. Bu kalınlık metal takımın 14, 15, 17, 21 ve 24 cm boylarının hepsi için yazılır.",
             },
             {
                 question: "Metal takım siparişi nasıl ayrılır?",
@@ -605,8 +613,7 @@ export const DOSYA_TELI_VARIANTS: DosyaTeliVariant[] = [
         ],
         stripMaterial: "Metal",
         stripDetail: "Fırçalanmış metal",
-        prongMaterial: "Paslanmaz çelik",
-        prongCount: 2,
+        thickness: "0.30 mm kalınlık",
         sizes: metalSizes,
     },
 ];

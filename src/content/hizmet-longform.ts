@@ -72,7 +72,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "Dosya teli imalatı",
                 paragraphs: [
                     "Dosya teli, kırtasiye, arşiv ve dosya üreticilerinin klasör ve dosya mekanizmalarında kullandığı metal bağlantı parçasıdır. Veral, İzmir Alsancak atölyesinde toptan dosya teli imalatı yapar. Yayınlanan boy listesi: 14 cm, 15 cm, 17 cm, 21 cm ve 24 cm; bunlara ek olarak akrep tel üretilir. Ölçü ve adet teklifte netleşir; bu sayfada fiyat yoktur. Atölye adresi 1471 Sokak No:12/A, Alsancak/Konak 35220 İzmir’dir; telefon +90 507 165 13 15, kuruluş 1986.",
-                    "Üretim, paslanmaz kaplama ve yüksek esneklik dayanımı vurgusuyla anlatılır. Standart ve özel boy talepleri aynı teklif sürecinden geçer. Koli bazlı toptan teslimat SSS’de standart arşiv tipi teller için belirtilir; özel ebat veya özel kaplamada minimum parti koşulları teklifte yazılır. Yerinde numune incelemesi veya WhatsApp / teklif formu üzerinden yazışma mümkündür.",
+                    "İki takım yayımlanır. Plastik takımda şerit beyaz plastiktir. Metal takımda şerit fırçalanmış metaldir ve kalınlığı 0.30 mm'dir. Boylar 14, 15, 17, 21 ve 24 cm'dir; her takımın ve her boyun ayrı sayfası vardır. Standart ve özel boy talepleri aynı teklif sürecinden geçer. Yerinde numune incelemesi veya WhatsApp / teklif formu üzerinden yazışma mümkündür.",
                 ],
             },
             {
@@ -85,7 +85,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
             {
                 heading: "Teknik notlar",
                 paragraphs: [
-                    "Kesit ve kaplama detayları ürün şartnamesine göre teklifte yazılır. Sitede genel olarak paslanmaz kaplama ifadesi kullanılır; özel nikelaj veya polimer kaplama talepleri varsa TODO(onay): kaplama tipi ve standart adı müşteri onayıyla netleştirilir. Dayanım ve esneklik test raporları talep edilirse ayrıca konuşulur; uydurma değer yazılmaz.",
+                    "Metal takım şeridinin kalınlığı 0.30 mm'dir. Plastik takım sayfalarında kalınlık yazılmaz. Başka bir kaplama veya kesit ölçüsü bu sayfada yoktur; teklifte sorulur. Uydurma değer yazılmaz.",
                     "Bu sayfa bilgilendirme amaçlıdır; bağlayıcı fiyat, stok veya termin yalnızca yazılı teklifte geçerlidir. Takvim tenekesi, giyotin kesim ve rulo dilimleme ayrı hizmet sayfalarındadır. Torna yedek parça işleri /hizmetler/torna altında toplanır.",
                     "Koli ve paket etiketi üzerine boy ve adet yazılır; karışık boy siparişlerinde her boy ayrı satır olarak teklife işlenir. Sevkiyat adresi fatura unvanından farklıysa sipariş notunda açıkça belirtilir. İzmir içi elden teslim için Alsancak atölye randevusu alınabilir.",
                 ],

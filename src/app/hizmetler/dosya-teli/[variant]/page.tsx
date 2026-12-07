@@ -164,9 +164,8 @@ export default async function DosyaTeliVariantPage({ params }: PageProps) {
                                         {[
                                             ["Takım", variant.name],
                                             ["Şerit", variant.stripDetail],
-                                            ["Bacak", `${variant.prongCount} adet ${variant.prongMaterial.toLocaleLowerCase("tr-TR")}`],
+                                            ...(variant.thickness ? [["Mikron", variant.thickness] as const] : []),
                                             ["Boylar", variant.sizes.map((size) => `${size.cm} cm`).join(", ")],
-                                            ["Bacak boyu", "Teklifte sorulur"],
                                             ["Üretici", "Veral Torna & Teneke Ticaret, Alsancak / İzmir"],
                                         ].map(([label, value]) => (
                                             <tr key={label} className="border-b border-atl-line last:border-0">

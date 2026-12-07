@@ -1,11 +1,19 @@
 export type ProductionLine = {
     label: string;
     href: string;
+    children?: { label: string; href: string }[];
 };
 
-/** Primary production lines shown as flat nav tabs (no accordion). */
+/** Primary production lines. Dosya Teli opens a takım menu. */
 export const PRODUCTION_LINES: ProductionLine[] = [
-    { label: "Dosya Teli", href: "/hizmetler/dosya-teli" },
+    {
+        label: "Dosya Teli",
+        href: "/hizmetler/dosya-teli",
+        children: [
+            { label: "Metal Takım", href: "/hizmetler/dosya-teli/metal-takim" },
+            { label: "Plastik Takım", href: "/hizmetler/dosya-teli/plastik-takim" },
+        ],
+    },
     { label: "Takvim Tenekesi", href: "/hizmetler/takvim-tenekesi" },
     { label: "Sac Kesim", href: "/hizmetler/giyotin-kesim" },
     { label: "UV Baskı", href: "/hizmetler/miknatisli-magnet" },

@@ -310,7 +310,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                     <DynamicLucideIcon name="cpu" className="w-4 h-4" /> Teknik parametreler
                                 </h3>
                                 <div className="space-y-4">
-                                    {service.features?.map((feat: { key: string; value: string }, i: number) => (
+                                    {(slug === 'dosya-teli'
+                                        ? [
+                                            { key: 'Plastik takım', value: 'Beyaz plastik şerit' },
+                                            { key: 'Metal takım', value: 'Fırçalanmış metal, 0.30 mm' },
+                                            { key: 'Boylar', value: '14, 15, 17, 21, 24 cm' },
+                                        ]
+                                        : service.features
+                                    )?.map((feat: { key: string; value: string }, i: number) => (
                                         <div key={i} className="border-b border-atl-line pb-3 last:border-0">
                                             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-atl-muted mb-1">{feat.key}</div>
                                             <div className="text-base font-semibold text-atl-text">{feat.value}</div>
