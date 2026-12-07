@@ -50,10 +50,10 @@ const serviceCards = [
         capacity: "Toptan sevkiyat",
         image: "/images/services/dosya-teli-plastik-takim.webp",
         description:
-            "Kırtasiye, arşiv ve dosya üreticileri için İzmir merkezli toptan dosya teli üretimi. Ölçü ve adede göre teklif hazırlanır.",
+            "Plastik takım ve metal takım dosya teli. Şerit boyları 14, 15, 17, 21 ve 24 cm; her takımın ve her boyun ayrı sayfası var.",
         specs: [
-            { label: "Kullanım", val: "Dosya & arşiv" },
-            { label: "Sipariş", val: "Toptan / seri" },
+            { label: "Takım", val: "Plastik / metal" },
+            { label: "Boylar", val: "14–24 cm" },
         ],
         iconName: "file-text",
     },

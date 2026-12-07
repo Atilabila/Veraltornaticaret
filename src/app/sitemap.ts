@@ -3,6 +3,7 @@ import { MetadataRoute } from 'next'
 import { ContentService } from '@/lib/supabase/content.service'
 import type { SiteContent } from '@/store/useContentStore'
 import { getAllTornaSlugs } from '@/content/torna-pages'
+import { DOSYA_TELI_HUB, DOSYA_TELI_VARIANTS, dosyaTeliSizePath, dosyaTeliVariantPath } from '@/content/dosya-teli'
 
 // Blog gönderileri
 const blogSlugs = [
@@ -151,6 +152,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
     ]
 
+    // 2c. Dosya teli hub, takım sayfaları ve boy sayfaları
+    const dosyaTeliPages: MetadataRoute.Sitemap = [
+        {
+            url: `${baseUrl}${DOSYA_TELI_HUB.path}`,
+            lastModified: lastMod,
+            changeFrequency: 'weekly' as const,
+            priority: 0.85,
+        },
+        ...DOSYA_TELI_VARIANTS.map((variant) => ({
+            url: `${baseUrl}${dosyaTeliVariantPath(variant.id)}`,
+            lastModified: lastMod,
+            changeFrequency: 'weekly' as const,
+            priority: 0.82,
+        })),
+        ...DOSYA_TELI_VARIANTS.flatMap((variant) =>
+            variant.sizes.map((size) => ({
+                url: `${baseUrl}${dosyaTeliSizePath(variant.id, size.slug)}`,
+                lastModified: lastMod,
+                changeFrequency: 'weekly' as const,
+                priority: 0.8,
+            }))
+        ),
+    ]
+
+    const servicePagesWithoutDosyaHub = servicePages.filter(
+        (page) => page.url !== `${baseUrl}${DOSYA_TELI_HUB.path}`
+    )
+
     // 3. Blog Yazıları (E-E-A-T içerikleri)
     const blogPostPages: MetadataRoute.Sitemap = blogSlugs.map(slug => ({
         url: `${baseUrl}/blog/${slug}`,
@@ -159,5 +188,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
     }))
 
-    return [...staticPages, ...servicePages, ...tornaPages, ...blogPostPages]
+    return [...staticPages, ...servicePagesWithoutDosyaHub, ...dosyaTeliPages, ...tornaPages, ...blogPostPages]
 }
