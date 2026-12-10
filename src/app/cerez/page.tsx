@@ -2,11 +2,15 @@
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+  "Veral çerez politikası: zorunlu, analitik ve işlevsel çerez türleri, amaçları ve tarayıcıdan yönetim seçenekleri özeti. Tel: 0507 165 13 15.";
+
 export const metadata: Metadata = {
   title: "Çerez Politikası",
-  description:
-    "Veral çerez politikası: zorunlu, analitik ve işlevsel çerez türleri, amaçları ve tarayıcıdan yönetim seçenekleri özeti. Tel: 0507 165 13 15.",
+  description,
   alternates: { canonical: absUrl("/cerez") },
+  openGraph: { url: absUrl("/cerez"), description },
+  twitter: { description },
 };
 
 export default function CerezPolitikasiPage() {

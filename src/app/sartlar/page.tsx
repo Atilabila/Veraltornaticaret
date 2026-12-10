@@ -2,11 +2,15 @@
 import { absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
+const description =
+    "Veral Torna & Teneke kullanım şartları: sipariş-ödeme kuralları, fikri mülkiyet, sorumluluk sınırları ve İzmir mahkemeleri. Tel: 0507 165 13 15.";
+
 export const metadata: Metadata = {
     title: "Kullanım Şartları",
-    description:
-        "Veral Torna & Teneke kullanım şartları: sipariş-ödeme kuralları, fikri mülkiyet, sorumluluk sınırları ve İzmir mahkemeleri. Tel: 0507 165 13 15.",
+    description,
     alternates: { canonical: absUrl("/sartlar") },
+    openGraph: { url: absUrl("/sartlar"), description },
+    twitter: { description },
 };
 
 export default function SartlarPage() {

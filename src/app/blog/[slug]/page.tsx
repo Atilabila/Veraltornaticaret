@@ -1,4 +1,6 @@
 import { Metadata } from "next"
+import { blogPosts as blogSummaries } from "@/lib/blog-posts";
+import { blogDocumentTitle, blogMetaDescription } from "@/lib/blog-meta";
 import { absUrl } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Navigation } from "@/components/layout/Navigation";
@@ -165,18 +167,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     if (!post) return { title: "Rapor bulunamadı" };
 
+    const summary = blogSummaries.find((item) => item.id === slug);
+    const documentTitle = blogDocumentTitle(post.title);
+    const description = blogMetaDescription({
+        excerpt: summary?.excerpt,
+        content: post.content,
+    });
+    const canonical = absUrl(`/blog/${slug}`);
+
     return {
-        title: post.title,
-        description: post.content.substring(0, 155).replace(/[#*]/g, '').trim(),
+        title: { absolute: documentTitle },
+        description,
         alternates: {
-            canonical: absUrl(`/blog/${slug}`),
+            canonical,
         },
         openGraph: {
-            title: post.title,
-            description: post.content.substring(0, 155).replace(/[#*]/g, '').trim(),
+            title: documentTitle,
+            description,
             images: [post.image],
-            url: absUrl(`/blog/${slug}`),
+            url: canonical,
             type: "article",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: documentTitle,
+            description,
         },
     };
 }
