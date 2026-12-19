@@ -30,16 +30,37 @@ export function useInView(options: UseInViewOptions = {}): UseInViewReturn {
     } = options
 
     const ref = useRef<HTMLDivElement | null>(null)
-    const [isInView, setIsInView] = useState(false)
+    const [isInView, setIsInView] = useState(true)
     const [hasAnimated, setHasAnimated] = useState(false)
 
     useEffect(() => {
         const element = ref.current
         if (!element) return
 
+        // Always keep visible for reduced motion or missing IntersectionObserver
+        if (
+            typeof IntersectionObserver === "undefined" ||
+            window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ) {
+            setIsInView(true)
+            setHasAnimated(true)
+            return
+        }
+
         // Skip if already animated and triggerOnce is true
         if (triggerOnce && hasAnimated) return
 
+        // Immediately visible if already in or above the viewport
+        const rect = element.getBoundingClientRect()
+        if (rect.top <= window.innerHeight * 1.05) {
+            setIsInView(true)
+            if (triggerOnce) {
+                setHasAnimated(true)
+                return
+            }
+        }
+
+        const safeThreshold = Math.min(threshold, 0.05)
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -53,7 +74,7 @@ export function useInView(options: UseInViewOptions = {}): UseInViewReturn {
                 }
             },
             {
-                threshold,
+                threshold: safeThreshold,
                 rootMargin
             }
         )

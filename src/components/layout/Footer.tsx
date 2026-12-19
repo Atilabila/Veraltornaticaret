@@ -17,15 +17,19 @@ const KURUMSAL = [
     { label: 'İletişim', href: '/iletisim' },
     { label: 'Teklif Al', href: '/teklif-al' },
     { label: 'Blog', href: '/blog' },
+    { label: 'SSS', href: '/sss' },
     { label: 'KVKK', href: '/kvkk' },
     { label: 'Çerez Politikası', href: '/cerez' },
 ];
 
 const URUN_GRUPLARI = [
     { label: 'Dosya Teli', href: '/hizmetler/dosya-teli' },
+    { label: 'Metal Poster (UV Baskı)', href: '/hizmetler/metal-poster' },
     { label: 'Takvim Tenekesi', href: '/hizmetler/takvim-tenekesi' },
-    { label: 'Sac Kesim & Dilimleme', href: '/hizmetler' },
-    { label: 'Özel / UV Metal Baskı', href: '/hizmetler/miknatisli-magnet' },
+    { label: 'Sac Kesim & Dilimleme', href: '/hizmetler/giyotin-kesim' },
+    { label: 'Torna Atölyesi', href: '/hizmetler/torna' },
+    { label: 'Mıknatıslı Magnet', href: '/hizmetler/miknatisli-magnet' },
+    { label: 'Tüm Üretim Hatları', href: '/hizmetler' },
 ];
 
 const LEGAL = [
@@ -37,6 +41,8 @@ const LEGAL = [
 export const Footer = () => {
     const { content } = useContentStore();
     const siteName = content.siteName || "VERAL";
+    const companyName = (content.footerCompanyName || "Veral Torna & Teneke Ticaret").replace(/1980|1986/g, "1983");
+    const footerEmail = content.footerEmail || "veraltornatic@hotmail.com";
     const instagramHandle = (content.footerInstagram || "").replace('@', '').trim();
     const socialLinks = [
         instagramHandle ? { icon: Instagram, href: `https://instagram.com/${instagramHandle}`, label: "Instagram" } : null,
@@ -46,7 +52,7 @@ export const Footer = () => {
 
     return (
         <DirectEdit tab="contact">
-            <footer className="atl-grain border-t border-atl-line bg-atl-bg pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-10 text-atl-text lg:pb-10">
+            <footer className="atl-grain border-t border-atl-line bg-atl-bg pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-10 text-atl-text lg:pb-24">
                 <PageContainer>
                     <div className="mb-8 grid grid-cols-1 gap-6 sm:mb-10 sm:gap-8 md:grid-cols-2 lg:grid-cols-12">
                         <div className="flex flex-col gap-3 self-start lg:col-span-4">
@@ -60,7 +66,7 @@ export const Footer = () => {
                                 </span>
                             </Link>
                             <p className="max-w-sm text-sm leading-relaxed text-atl-muted">
-                                İzmir merkezli toptan dosya teli imalatı, takvim tenekesi seri üretimi ve özel metal imalat.
+                                1983&apos;ten beri İzmir Alsancak merkezli toptan seri ve özel üretim dosya teli, UV metal poster, takvim tenekesi ve metal imalat.
                             </p>
                             <div className="flex gap-2">
                                 {socialLinks.filter((item) => item.href.trim() !== "" && item.href.trim() !== "#").map((item, i) => (
@@ -102,18 +108,21 @@ export const Footer = () => {
                         </div>
                         </div>
 
-                        <div className="flex flex-col gap-3 lg:col-span-3">
+                        <div className="flex min-w-0 flex-col gap-3 lg:col-span-3">
                             <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] text-atl-brass">İletişim Bilgilerimiz</h4>
-                            <div className="space-y-1">
+                            <div className="flex min-w-0 flex-col gap-2">
                                 <p className="font-sans text-sm font-semibold text-atl-text">Oğuzcan Veral</p>
-                                <a href={toTelHref(publicPhone(content.footerPhone))} className="font-display text-2xl text-atl-text">
+                                <a
+                                    href={toTelHref(publicPhone(content.footerPhone))}
+                                    className="block w-fit whitespace-nowrap font-display text-xl leading-tight text-atl-text transition-colors hover:text-atl-brass-light sm:text-2xl"
+                                >
                                     {publicPhone(content.footerPhone)}
                                 </a>
                                 <a
-                                    href={`mailto:${content.footerEmail || "veraltornatic@hotmail.com"}`}
-                                    className="text-sm text-atl-muted transition-colors hover:text-atl-brass-light"
+                                    href={`mailto:${footerEmail}`}
+                                    className="block max-w-full break-words text-sm leading-snug text-atl-muted transition-colors hover:text-atl-brass-light"
                                 >
-                                    {content.footerEmail || "veraltornatic@hotmail.com"}
+                                    {footerEmail}
                                 </a>
                             </div>
                             <div className="flex flex-col gap-1">
@@ -128,11 +137,11 @@ export const Footer = () => {
                         </div>
                     </div>
                     <BrassRule className="mb-8" />
-                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <p className="text-xs text-atl-muted">© {new Date().getFullYear()} {content.footerCompanyName} — Tüm hakları saklıdır.</p>
+                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row lg:pr-24">
+                        <p className="text-center text-xs text-atl-muted md:text-left">© 1983–{new Date().getFullYear()} {companyName} — Tüm hakları saklıdır.</p>
                         <div className="flex flex-wrap justify-center gap-4">
                             {LEGAL.map((item) => (
-                                <Link key={item.label} href={item.href} className="inline-flex min-h-11 items-center px-1 text-xs text-atl-muted hover:text-atl-brass-light">{item.label}</Link>
+                                <Link key={item.label} href={item.href} className="inline-flex min-h-11 items-center whitespace-nowrap px-1 text-xs text-atl-muted hover:text-atl-brass-light">{item.label}</Link>
                             ))}
                         </div>
                     </div>

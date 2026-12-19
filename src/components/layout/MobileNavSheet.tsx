@@ -128,16 +128,17 @@ export function MobileNavSheet({
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-service="mobile-menu"
                         onClick={close}
-                        className="flex min-h-12 items-center justify-center gap-2 border border-atl-line font-sans text-sm font-semibold tracking-normal text-atl-text"
+                        className="flex min-h-12 items-center justify-center gap-2 whitespace-nowrap border border-atl-line font-sans text-sm font-semibold tracking-normal text-atl-text"
                     >
-                        <MessageCircle className="h-4 w-4" />
+                        <MessageCircle className="h-4 w-4 shrink-0" />
                         WhatsApp
                     </a>
                     <Link
                         href={ctaLink}
                         onClick={close}
-                        className="flex min-h-12 items-center justify-center bg-atl-brass font-sans text-sm font-semibold tracking-normal text-atl-bg"
+                        className="flex min-h-12 items-center justify-center whitespace-nowrap bg-atl-brass font-sans text-sm font-semibold tracking-normal text-atl-bg"
                     >
                         {ctaText}
                     </Link>

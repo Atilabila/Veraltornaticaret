@@ -3,26 +3,40 @@
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Cookie, X, Shield } from "lucide-react";
+import { CONSENT_KEY, COOKIE_BANNER_EVENT, updateConsent } from "@/lib/gtag";
 
 export const CookieConsent = () => {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        const consent = localStorage.getItem("veral_cookie_consent");
+        const consent = localStorage.getItem(CONSENT_KEY) || localStorage.getItem("cookie-consent");
         if (!consent) {
             const timer = setTimeout(() => setIsVisible(true), 2000);
             return () => clearTimeout(timer);
         }
     }, []);
 
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        document.documentElement.dataset.cookieBanner = isVisible ? "open" : "closed";
+        window.dispatchEvent(new CustomEvent(COOKIE_BANNER_EVENT, { detail: { visible: isVisible } }));
+        return () => {
+            if (isVisible) {
+                document.documentElement.dataset.cookieBanner = "closed";
+                window.dispatchEvent(new CustomEvent(COOKIE_BANNER_EVENT, { detail: { visible: false } }));
+            }
+        };
+    }, [isVisible]);
+
     const handleAccept = () => {
-        localStorage.setItem("veral_cookie_consent", "accepted");
+        localStorage.setItem(CONSENT_KEY, "accepted");
+        updateConsent(true);
         setIsVisible(false);
-        window.location.reload();
     };
 
     const handleDecline = () => {
-        localStorage.setItem("veral_cookie_consent", "declined");
+        localStorage.setItem(CONSENT_KEY, "declined");
+        updateConsent(false);
         setIsVisible(false);
     };
 
