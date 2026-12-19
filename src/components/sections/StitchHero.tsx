@@ -23,7 +23,7 @@ export function StitchHero() {
             {/* Heritage Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-600/30 bg-amber-50 text-amber-900 text-xs font-mono font-semibold tracking-wider uppercase shadow-sm">
               <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
-              1980'den Beri İzmir Alsancak Üretimi • 35.000+ Sevkiyat
+              1983&apos;ten Beri İzmir Alsancak Üretimi • Toptan Seri &amp; Özel Üretim
             </div>
 
             {/* Single H1 for the page - SEO & GEO Gold Standard */}
@@ -82,8 +82,8 @@ export function StitchHero() {
             <div className="relative z-10 w-full max-w-[540px] aspect-[880/734] rounded-2xl p-2 sm:p-3 bg-white border border-zinc-200 shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
               <div className="relative w-full h-full rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200">
                 <Image
-                  src="/hero-izmir-metal-poster.jpg"
-                  alt="İzmir Saat Kulesi Mıknatıslı Metal Poster - Veral Teneke İmalatı"
+                  src="/images/services/metal-tabelalar.webp"
+                  alt="Veral İzmir Alsancak 1200x1200 DPI UV baskılı mıknatıslı metal poster üretimi"
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 540px"

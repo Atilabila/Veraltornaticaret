@@ -8,24 +8,29 @@ import { BlogListClient } from "@/components/blog/BlogListClient";
 import { blogPosts } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
-    title: "Teknik Raporlar",
-    description: "Toptan dosya teli, takvim tenekesi, DIN EN 10202 normları, mikron toleranslı giyotin kesim ve 4K UV metal baskı üzerine teknik incelemeler ve Alsancak atölye raporları.",
+    title: "Teknik Raporlar ve Üretim Rehberleri",
+    description:
+        "1983'ten beri İzmir Alsancak'ta toptan dosya teli (plastik & metal takım, 14–24 cm), özel üretim UV metal poster, takvim tenekesi ve sac kesim teknik rehberleri.",
     alternates: {
         canonical: absUrl("/blog"),
     },
     openGraph: {
-        title: "Teknik Raporlar | Veral Teneke Ticaret İzmir",
-        description: "Metal imalatı, 1200 DPI UV baskı, takvim çıtası ve dosya teli üretim standartları teknik veri tabanı.",
+        title: "Teknik Raporlar ve Üretim Rehberleri | Veral Torna & Teneke Ticaret",
+        description:
+            "Toptan dosya teli seçim rehberi, 1200 DPI UV metal poster üretimi, DIN EN 10202 takvim tenekesi ve CNC giyotin sac kesim teknik bilgi bankası.",
         url: absUrl("/blog"),
+        siteName: "Veral Torna & Teneke Ticaret",
+        locale: "tr_TR",
+        type: "website",
     },
 };
 
 const categories = [
     "TÜM KAYITLAR",
-    "ENDÜSTRİYEL İMALAT",
     "KIRTASİYE EKİPMANLARI",
     "DEKORASYON & SANAT",
-    "ENDÜSTRİYEL BASKI"
+    "ENDÜSTRİYEL İMALAT",
+    "ENDÜSTRİYEL BASKI",
 ];
 
 export default function BlogPage() {
@@ -39,7 +44,7 @@ export default function BlogPage() {
             <Navigation />
 
             {/* Breadcrumb Bar */}
-            <div className="pt-28 pb-4 px-4 md:px-8 max-w-7xl mx-auto">
+            <div className="mx-auto max-w-7xl px-4 pb-4 pt-28 md:px-8">
                 <Breadcrumb items={breadcrumbs} className="text-atl-muted" />
             </div>
 

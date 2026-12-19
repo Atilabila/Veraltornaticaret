@@ -101,7 +101,11 @@ export const ProductConfigurator = () => {
                         >
                             <AnimatePresence mode="wait">
                                 <m.div key={`${product.id}-${orientation}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="w-full h-full">
-                                    <img src={product.image} alt="" className="w-full h-full object-cover" />
+                                    <img
+                                        src={product.image || "/images/services/metal-tabelalar.webp"}
+                                        alt={product.name || "Veral UV baskılı metal poster önizlemesi"}
+                                        className="w-full h-full object-cover"
+                                    />
                                     <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10" />
                                 </m.div>
                             </AnimatePresence>

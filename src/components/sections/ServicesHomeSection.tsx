@@ -59,14 +59,14 @@ const serviceCards = [
         metric: "Ø38 mm Çap",
     },
     {
-        id: "miknatisli-magnet",
-        slug: "miknatisli-magnet",
-        title: "Mıknatıslı UV Baskılı Metal Levha",
-        badge: "1.5 mm Sac • 4K UV",
-        capacity: "SERİ & ÖZEL BASKI",
+        id: "metal-poster",
+        slug: "metal-poster",
+        title: "Toptan & Özel Üretim UV Metal Poster",
+        badge: "1,5 mm Sac • 1200 DPI UV",
+        capacity: "TOPTAN SERİ & ÖZEL",
         image: "/images/services/metal-tabelalar.webp",
-        description: "Endüstriyel 1200 DPI piezoelektrik UV baskı ve çizilmeye dayanıklı çift kat mat vernik. Mıknatıslı montaj sistemi ile seri kurumsal üretim.",
-        metric: "10 Yıl Renk Canlılığı",
+        description: "Endüstriyel 1200×1200 DPI piezoelektrik UV baskı ve çizilmez çift kat mat vernik. N35 neodyum + 3M VHB deliksiz montaj ile bayi ve kurumsal üretim.",
+        metric: "N35 Neodyum + 3M VHB",
     },
 ];
 
