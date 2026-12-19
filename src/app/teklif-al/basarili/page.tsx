@@ -8,6 +8,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { useContentStore } from '@/store/useContentStore';
 import { publicPhone, publicWhatsappNumber, toTelHref } from '@/lib/contact';
+import { trackGenerateLead } from '@/lib/gtag';
 
 function TeklifBasariliContent() {
     const searchParams = useSearchParams();
@@ -18,9 +19,16 @@ function TeklifBasariliContent() {
     useEffect(() => {
         const ref = searchParams.get('ref');
         const upload = searchParams.get('upload');
+        const service = searchParams.get('hizmet') || searchParams.get('service') || undefined;
         if (ref) setReferenceNumber(ref);
         if (upload === 'ok') setUploadStatus('ok');
         else if (upload === 'fail') setUploadStatus('fail');
+
+        trackGenerateLead({
+            quoteNumber: ref || undefined,
+            service,
+            source: 'quote_success_page',
+        });
     }, [searchParams]);
 
     const phone = toTelHref(publicPhone(content.footerPhone));

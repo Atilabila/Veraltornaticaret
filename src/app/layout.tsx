@@ -10,6 +10,7 @@ import { GlobalGrid } from "@/components/layout/GlobalGrid";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Analytics } from "@/components/analytics/Analytics";
 import { AnalyticsProvider } from "@/components/providers/AnalyticsProvider";
+import { getGtagInitScript } from "@/lib/gtag";
 import dynamic from "next/dynamic";
 import { CART_ENABLED } from "@/lib/commerce";
 
@@ -98,7 +99,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap"
         />
-
+        <script
+          id="gtag-consent-init"
+          dangerouslySetInnerHTML={{ __html: getGtagInitScript() }}
+        />
       </head>
       <body className="antialiased bg-atl-bg text-atl-text font-sans selection:bg-atl-brass selection:text-atl-bg" style={{ backgroundColor: "#121110", color: "#ece6da" }}>
         <MotionProvider>

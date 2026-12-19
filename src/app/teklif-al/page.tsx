@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { absUrl } from '@/lib/site';
 import { QuoteForm } from '@/components/contact/QuoteForm';
@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/seo/Breadcrumb';
 import { ContentProvider } from '@/components/layout/ContentProvider';
 import { ContentService } from '@/lib/supabase/content.service';
-import { ShieldCheck, Clock, FileText, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Clock, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
     title: "Teklif Al",
@@ -68,7 +68,9 @@ export default async function QuotePage() {
                         </div>
                     </div>
 
-                    <QuoteForm />
+                    <Suspense fallback={<div className="py-12 text-center text-atl-muted">Teklif formu yükleniyor...</div>}>
+                        <QuoteForm />
+                    </Suspense>
                 </section>
 
                 <Footer />

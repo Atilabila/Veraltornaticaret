@@ -27,14 +27,15 @@ export const MobileStickyBar = () => {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-[#25D366]/50 bg-[#25D366]/10 px-3 text-sm font-semibold text-[#d8ffe8] active:bg-[#25D366]/20"
+                    data-service="mobile-sticky"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap border border-[#25D366]/50 bg-[#25D366]/10 px-3 text-sm font-semibold text-[#d8ffe8] active:bg-[#25D366]/20"
                 >
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
                     WhatsApp
                 </a>
                 <Link
                     href="/teklif-al"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 bg-atl-brass px-3 text-sm font-semibold text-atl-bg active:bg-atl-brass-light"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap bg-atl-brass px-3 text-sm font-semibold text-atl-bg active:bg-atl-brass-light"
                 >
                     <FileText className="h-4 w-4 shrink-0" aria-hidden />
                     {ctaText}

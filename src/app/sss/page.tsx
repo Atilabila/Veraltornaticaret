@@ -11,57 +11,62 @@ import { SssAccordion } from "@/components/atolye/SssAccordion";
 
 export const metadata: Metadata = {
     title: "Sıkça Sorulan Sorular",
-    description: "Toptan dosya teli, takvim tenekesi, giyotin sac kesim ve 4K UV mıknatıslı metal poster imalatı hakkında merak edilen tüm teknik ve ticari sorular: MOQ, termin süreleri, DIN EN 10202 hammadde normları.",
+    description: "1983'ten beri İzmir Alsancak'ta toptan dosya teli, özel üretim UV metal poster, takvim tenekesi ve fason giyotin sac kesim imalatı hakkında teknik ve ticari sorular.",
     alternates: {
         canonical: absUrl("/sss"),
     },
     openGraph: {
-        title: "Sıkça Sorulan Sorular | Veral Teneke Ticaret İzmir",
-        description: "Metal imalat, toptan üretim ve teknik toleranslar hakkında merak edilen tüm soruların yanıtları.",
+        title: "Sıkça Sorulan Sorular | Veral Torna & Teneke Ticaret (1983)",
+        description: "Toptan seri ve özel üretim dosya teli, UV metal poster, takvim tenekesi ve teknik toleranslar hakkında merak edilen soruların yanıtları.",
         url: absUrl("/sss"),
     },
 };
 
 const faqData = [
     {
-        category: "Toptan İmalat & Sipariş",
-        question: "Toptan dosya teli siparişlerinde minimum sipariş miktarı (MOQ) nedir?",
-        answer: "Standart üretim arşiv tipi dosya tellerinde koli bazlı toptan teslimat yapmaktayız (genellikle 1.000 adetlik paketler ve katları). Özel ebat veya özel nikelaj/polimer kaplama taleplerinde ise makine kalıp ayarları gereği minimum üretim partimiz 10.000 adettir.",
+        category: "Dosya Teli — Toptan Seri & Özel Üretim",
+        question: "Toptan dosya teli siparişlerinde minimum sipariş miktarı (MOQ) ve ölçü seçenekleri nelerdir?",
+        answer: "1983'ten beri İzmir Alsancak'taki üretim tesisimizde Plastik Takım, Metal Takım ve Akrep Tel dosya teli imalatı yapıyoruz. 14 cm ile 24 cm arası standart 80 mm A4 delik aralığına uygun toptan seri siparişlerde koli bazlı (1.000 adet ve katları) teslimat sağlıyoruz. Özel ölçü, özel kaplama veya markalı ambalajlı özel üretim taleplerinde minimum üretim partisi 10.000 adettir; tüm siparişler yazılı teklifle planlanır.",
+    },
+    {
+        category: "Metal Poster — Toptan Seri & Özel Üretim",
+        question: "Toptan seri ve özel üretim UV metal poster imalatı nasıl yapılır? Bayi ve kurumsal sipariş alıyor musunuz?",
+        answer: "Bayiler, mağazalar, kurumsal promosyon ajansları, kafe, otel ve ofis projeleri için toptan seri ve özel ölçülü UV metal poster üretiyoruz. 1,5 mm metal levha üzerine 1200x1200 DPI endüstriyel UV baskı ve çizilmez mat vernik uyguluyoruz. Tüm toptan ve özel üretim talepleri ölçü, adet ve görsel sayısına göre doğrudan üretici teklifi ile planlanır.",
+    },
+    {
+        category: "Metal Poster — Toptan Seri & Özel Üretim",
+        question: "Mıknatıslı metal posterler duvara nasıl asılır? Duvarı delmek gerekir mi?",
+        answer: "Kesinlikle matkap, vida veya çivi gerektirmez. Posterlerle birlikte gönderilen özel 3M VHB yapışkanlı manyetik koruyucu pedi duvara yapıştırmanız yeterlidir. Yüksek çekim gücüne sahip N35 sınıfı Neodimyum mıknatıs sistemi, 1,5 mm kalınlığındaki metal posteri sarsıntısız ve milimetrik olarak tutar; istediğiniz zaman farklı bir metal posterle saniyeler içinde değiştirebilirsiniz.",
+    },
+    {
+        category: "Metal Poster — Toptan Seri & Özel Üretim",
+        question: "Metal posterlerde UV baskı kalitesi nasıldır? Renkler solar mı veya çizilir mi?",
+        answer: "Üretim hattımızda 1200x1200 DPI çözünürlüğünde endüstriyel piezoelektrik UV baskı teknolojisi kullanılmaktadır. Baskı anında ultraviyole ışıkla kürlenen özel pigment mürekkepler ve ardından uygulanan koruyucu mat vernik tabakası sayesinde metal posterler güneş ışığına, neme ve çizilmelere karşı yüksek dayanım gösterir.",
     },
     {
         category: "Toptan İmalat & Sipariş",
         question: "Takvim tenekesi imalatında hangi hammadde ve ebatlar kullanılmaktadır?",
-        answer: "0.22 mm ile 0.30 mm arasında değişen yüksek korozyon direncine sahip birinci kalite elektrolitik teneke (ETP) plakalar kullanıyoruz. Özel çift kanallı büküm kalıplarımız sayesinde kağıt veya kuşe takvim kenarlarını kesinlikle yırtmaz veya kesmez. 20 cm'den 100 cm'ye kadar matbaalar için standart askılı/askısız boy kesim yapıyoruz.",
+        answer: "0,22 mm ile 0,30 mm arasında değişen yüksek korozyon direncine sahip birinci kalite elektrolitik teneke (ETP) plakalar kullanıyoruz. Özel çift kanallı büküm kalıplarımız sayesinde kağıt veya kuşe takvim kenarlarını yırtmaz veya kesmez. Matbaalar için 31 cm, 33 cm, 48 cm başta olmak üzere 20 cm'den 100 cm'ye kadar askılı veya askısız seri boy kesim yapıyoruz.",
     },
     {
         category: "Teknik Normlar & Malzeme",
         question: "Üretimleriniz hangi metalurji standartlarına (DIN/ISO) uygundur?",
-        answer: "Tesislerimizde işlenen tüm elektrolitik teneke (ETP) ve TFS saclar, DIN EN 10202 normlarına tam uyumludur. Rockwell HR 30T sertlik skalasında TH-415 (T-52), TH-520 (T-61) ve TH-550 (T-65) temper derecelerinde hammadde işliyoruz. Her sevkiyat partisi için spektrometrik ve mikrometre ölçüm raporu sunulabilmektedir.",
+        answer: "1983'ten bu yana faaliyet gösteren Veral Torna & Teneke Ticaret tesislerinde işlenen tüm elektrolitik teneke (ETP) ve TFS saclar DIN EN 10202 normlarına uygundur. Rockwell HR 30T sertlik skalasında TH-415 (T-52), TH-520 (T-61) ve TH-550 (T-65) temper derecelerinde hammadde işliyoruz. Her sevkiyat partisi için talep halinde ölçüm ve kalite raporu sunulabilmektedir.",
     },
     {
         category: "Teknik Normlar & Malzeme",
         question: "Fason giyotin kesim ve rulo dilimlemede tolerans aralığınız nedir?",
-        answer: "CNC dijital arka dayamalı giyotin makas hatlarımızda 3.000 mm boya ve 0.15 - 3.00 mm kalınlığa kadar ±0.05 mm hassasiyetle çapaksız dik gönyede kesim yapıyoruz. Dairesel bıçaklı rulo sac dilme (slitting) hattımızda ise minimum 8 mm şerit genişliğinde ±0.08 mm toleransla çalışılmaktadır.",
-    },
-    {
-        category: "UV Metal Poster & Baskı",
-        question: "Mıknatıslı metal posterler duvara nasıl asılır? Duvarı delmek gerekir mi?",
-        answer: "Kesinlikle matkap, vida veya çivi gerektirmez. Posterlerimizle birlikte gönderilen özel 3M VHB yapışkanlı manyetik koruyucu pedi duvara yapıştırmanız yeterlidir. Yüksek çekim gücüne sahip N35 sınıfı Neodimyum mıknatıs sistemi, 1.5 mm kalınlığındaki metal posterinizi sarsıntısız ve milimetrik olarak tutar. İstediğiniz zaman farklı bir metal posterle saniyeler içinde değiştirebilirsiniz.",
-    },
-    {
-        category: "UV Metal Poster & Baskı",
-        question: "Metal posterlerde UV baskı kalitesi nasıldır? Renkler solar mı veya çizilir mi?",
-        answer: "Üretim hattımızda 1200x1200 DPI çözünürlüğünde endüstriyel piezoelektrik UV baskı teknolojisi kullanılmaktadır. Baskı anında ultraviyole ışıkla kürlenen özel pigment mürekkepler ve ardından uygulanan koruyucu mat vernik tabakası sayesinde tablolarımız güneş ışığına, neme ve çizilmelere karşı dayanıklıdır.",
+        answer: "CNC dijital arka dayamalı giyotin makas hatlarımızda 3.000 mm boya ve 0,15 - 3,00 mm kalınlığa kadar ±0,05 mm hassasiyetle çapaksız dik gönyede kesim yapıyoruz. Dairesel bıçaklı rulo sac dilme (slitting) hattımızda ise minimum 8 mm şerit genişliğinde ±0,08 mm toleransla seri fason üretim gerçekleştiriyoruz.",
     },
     {
         category: "Lojistik & Teslimat",
         question: "Kargo ve teslimat süreci nasıl işlemektedir?",
-        answer: "İzmir Alsancak 1471 Sokak'taki üretim merkezimizden çıkan ürünler, Türkiye'nin 81 iline anlaşmalı kargo firmaları veya toptan siparişler için ambar lojistiği ile gönderilir. Sevk tarihi sipariş miktarına ve üretim planına göre teklifle birlikte bildirilir.",
+        answer: "İzmir Alsancak 1471 Sokak No:12/A adresindeki üretim merkezimizden çıkan tüm toptan ve özel üretim ürünler, Türkiye'nin 81 iline anlaşmalı kargo firmaları veya paletli ambar lojistiği ile gönderilir. Sevk tarihi sipariş miktarına ve üretim planına göre yazılı teklifle birlikte bildirilir.",
     },
     {
         category: "Lojistik & Teslimat",
         question: "Hasarlı teslimatta ne yapmalıyım?",
-        answer: "Tüm kargolarımız özel sertleştirilmiş kraft ambalaj, çemberli palet ve köşe koruyucularla sevk edilir. Kargo kaynaklı hasar durumunda bizimle iletişime geçmeniz yeterlidir; değişim koşulları sipariş sözleşmesine göre birlikte değerlendirilir.",
+        answer: "Tüm sevkiyatlarımız güçlendirilmiş kraft ambalaj, çemberli palet ve köşe koruyucularla sevk edilir. Kargo kaynaklı hasar durumunda teslimat tutanağı ile bizimle iletişime geçmeniz yeterlidir; değişim koşulları sipariş sözleşmesine göre birlikte değerlendirilir.",
     },
 ];
 
@@ -89,7 +94,15 @@ export default function SSSPage() {
                         Sıkça Sorulan Sorular
                     </h1>
                     <p className="text-base md:text-lg text-atl-muted max-w-2xl font-normal leading-relaxed">
-                        Toptan dosya teli, takvim tenekesi, giyotin sac kesim, rulo dilimleme ve mıknatıslı UV metal poster imalat süreçlerimizle ilgili en çok merak edilen teknik ve ticari konular.
+                        1983&apos;ten beri İzmir Alsancak&apos;ta sürdürdüğümüz toptan seri ve özel üretim{" "}
+                        <Link href="/hizmetler/dosya-teli" className="text-atl-brass-light underline underline-offset-4 hover:text-atl-brass">
+                            dosya teli
+                        </Link>
+                        ,{" "}
+                        <Link href="/hizmetler/metal-poster" className="text-atl-brass-light underline underline-offset-4 hover:text-atl-brass">
+                            UV metal poster
+                        </Link>
+                        , takvim tenekesi, giyotin sac kesim ve rulo dilimleme süreçlerimizle ilgili en çok merak edilen teknik ve ticari konular.
                     </p>
                 </div>
 
@@ -101,13 +114,13 @@ export default function SSSPage() {
                 <div className="rounded-3xl border border-atl-line bg-atl-surface p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
                     <div className="space-y-2 text-center md:text-left">
                         <span className="block font-sans text-xs font-semibold tracking-normal text-atl-brass">
-                            Doğrudan usta desteği
+                            Doğrudan üretici desteği (1983)
                         </span>
                         <h2 className="text-xl md:text-2xl font-display text-atl-text flex items-center gap-2 justify-center md:justify-start">
                             <Sparkles className="w-5 h-5 text-atl-brass" /> Başka bir sorunuz veya özel şartnameniz mi var?
                         </h2>
                         <p className="text-sm text-atl-muted max-w-md">
-                            İzmir Alsancak atölyemizdeki imalat uzmanlarımızla doğrudan görüşebilir veya hızlı teklif formumuzu doldurabilirsiniz.
+                            Toptan seri ve özel üretim talepleriniz için İzmir Alsancak atölyemizdeki imalat uzmanlarımızla doğrudan görüşebilir veya hızlı teklif formumuzu doldurabilirsiniz.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -119,9 +132,10 @@ export default function SSSPage() {
                             <ArrowRight className="w-4 h-4" />
                         </Link>
                         <a
-                            href="https://wa.me/905071651315"
+                            href="https://wa.me/905071651315?text=Merhaba%2C%20toptan%20seri%20ve%20%C3%B6zel%20%C3%BCretim%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-service="sss-destek"
                             className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-atl-line px-5 font-sans text-sm font-semibold tracking-normal text-atl-text transition-colors hover:bg-atl-surface-2"
                         >
                             <Phone className="w-4 h-4 text-emerald-600" />

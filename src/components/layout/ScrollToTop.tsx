@@ -2,19 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { COOKIE_BANNER_EVENT } from "@/lib/gtag";
 
 export function ScrollToTop() {
     const [isVisible, setIsVisible] = useState(false);
+    const [bannerOpen, setBannerOpen] = useState(false);
 
     useEffect(() => {
         const toggleVisibility = () => setIsVisible(window.scrollY > 500);
         window.addEventListener("scroll", toggleVisibility, { passive: true });
-        return () => window.removeEventListener("scroll", toggleVisibility);
+        setBannerOpen(document.documentElement.dataset.cookieBanner === "open");
+
+        const onBannerToggle = (event: Event) => {
+            const visible = Boolean((event as CustomEvent<{ visible?: boolean }>).detail?.visible);
+            setBannerOpen(visible);
+        };
+        window.addEventListener(COOKIE_BANNER_EVENT, onBannerToggle);
+
+        return () => {
+            window.removeEventListener("scroll", toggleVisibility);
+            window.removeEventListener(COOKIE_BANNER_EVENT, onBannerToggle);
+        };
     }, []);
 
     return (
         <div
-            className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 z-[55] transition-all duration-300 md:right-6 lg:bottom-[5.5rem] ${
+            className={`fixed right-4 z-[55] transition-all duration-300 ${
+                bannerOpen
+                    ? "bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] lg:bottom-[10rem]"
+                    : "bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-[5.5rem]"
+            } ${
                 isVisible
                     ? "translate-y-0 opacity-100"
                     : "pointer-events-none translate-y-3 opacity-0"

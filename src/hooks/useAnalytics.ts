@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { CONSENT_KEY, CONSENT_UPDATED_EVENT } from "@/lib/gtag";
 
 function getSessionId(): string {
     if (typeof window === "undefined") return "";
@@ -15,7 +16,7 @@ function getSessionId(): string {
 
 function hasAnalyticsConsent(): boolean {
     if (typeof window === "undefined") return false;
-    return localStorage.getItem("veral_cookie_consent") === "accepted" || localStorage.getItem("cookie-consent") === "accepted";
+    return localStorage.getItem(CONSENT_KEY) === "accepted" || localStorage.getItem("cookie-consent") === "accepted";
 }
 
 export function useAnalytics() {
@@ -23,23 +24,38 @@ export function useAnalytics() {
     const lastPath = useRef("");
 
     useEffect(() => {
-        if (!hasAnalyticsConsent()) return;
-        if (pathname === lastPath.current) return;
-        lastPath.current = pathname;
+        let timer: ReturnType<typeof setTimeout> | undefined;
 
-        const timer = setTimeout(() => {
-            fetch("/api/visit", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    pagePath: pathname,
-                    pageTitle: document.title,
-                    referrer: document.referrer || null,
-                    sessionId: getSessionId(),
-                }),
-            }).catch(() => { });
-        }, 300);
+        const recordVisit = () => {
+            if (!hasAnalyticsConsent()) return;
+            if (pathname === lastPath.current) return;
+            lastPath.current = pathname;
 
-        return () => clearTimeout(timer);
+            timer = setTimeout(() => {
+                fetch("/api/visit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        pagePath: pathname,
+                        pageTitle: document.title,
+                        referrer: document.referrer || null,
+                        sessionId: getSessionId(),
+                    }),
+                }).catch(() => { });
+            }, 300);
+        };
+
+        recordVisit();
+
+        const onConsentUpdated = (event: Event) => {
+            const accepted = (event as CustomEvent<{ accepted?: boolean }>).detail?.accepted;
+            if (accepted) recordVisit();
+        };
+        window.addEventListener(CONSENT_UPDATED_EVENT, onConsentUpdated);
+
+        return () => {
+            if (timer) clearTimeout(timer);
+            window.removeEventListener(CONSENT_UPDATED_EVENT, onConsentUpdated);
+        };
     }, [pathname]);
 }

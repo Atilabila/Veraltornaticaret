@@ -14,10 +14,18 @@ import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import {
     COMPANY_LINKS,
     headerCtaLabel,
-    PRODUCTION_LINES,
     isNavHrefActive,
+    type ProductionLine,
 } from "@/lib/production-lines";
 import { publicWhatsappNumber } from "@/lib/contact";
+
+const NAV_PRODUCTION_LINES: ProductionLine[] = [
+    { label: "Dosya Teli", href: "/hizmetler/dosya-teli" },
+    { label: "Metal Poster", href: "/hizmetler/metal-poster" },
+    { label: "Takvim Tenekesi", href: "/hizmetler/takvim-tenekesi" },
+    { label: "Sac Kesim", href: "/hizmetler/giyotin-kesim" },
+    { label: "Üretim", href: "/hizmetler" },
+];
 
 export const Navigation = () => {
     const { content } = useContentStore();
@@ -85,9 +93,9 @@ export const Navigation = () => {
                 )}
                 style={{ backgroundColor: isScrolled ? "rgba(18,17,16,0.95)" : "rgba(18,17,16,0.7)", color: "#ece6da" }}
             >
-                <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-2.5 sm:gap-6 sm:px-6 sm:py-3 lg:px-12">
-                    <Link href="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
-                        <span className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full sm:h-14 sm:w-14">
+                <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:gap-3 lg:px-6 xl:gap-5 xl:px-10 2xl:px-12">
+                    <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5 xl:gap-3">
+                        <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-full sm:h-12 sm:w-12 xl:h-14 xl:w-14">
                             <Image
                                 src="/veral-logo-nav.png"
                                 alt={content.siteName || "VERAL"}
@@ -99,24 +107,24 @@ export const Navigation = () => {
                             />
                         </span>
                         <div className="flex flex-col leading-tight">
-                            <span className="font-display text-xl text-atl-text transition-colors group-hover:text-atl-brass-light sm:text-2xl">
+                            <span className="whitespace-nowrap font-display text-lg text-atl-text transition-colors group-hover:text-atl-brass-light sm:text-xl xl:text-2xl">
                                 {content.siteName || "VERAL"}
                             </span>
-                            <span className="mt-1 block whitespace-nowrap font-sans text-xs font-semibold tracking-normal text-[#ddd6c8]">
+                            <span className="mt-0.5 block whitespace-nowrap font-sans text-[11px] font-semibold tracking-normal text-[#ddd6c8] xl:text-xs">
                                 Torna & Teneke Ticaret
                             </span>
                         </div>
                     </Link>
 
-                    <nav aria-label="Ana menü" className="hidden items-center gap-1 xl:gap-2 2xl:gap-3 lg:flex">
-                        {PRODUCTION_LINES.map((link) => {
+                    <nav aria-label="Ana menü" className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1.5 2xl:gap-2.5">
+                        {NAV_PRODUCTION_LINES.map((link) => {
                             const active = isNavHrefActive(pathname, link.href);
                             return (
                                 <Link
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        "relative inline-flex min-h-11 items-center px-1.5 font-sans text-sm font-semibold tracking-tight transition-colors xl:px-2",
+                                        "relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-1.5 font-sans text-[13px] font-semibold tracking-tight transition-colors xl:px-2 xl:text-sm",
                                         active ? "text-atl-brass-light" : "text-atl-muted hover:text-atl-text"
                                     )}
                                 >
@@ -131,7 +139,7 @@ export const Navigation = () => {
                                 </Link>
                             );
                         })}
-                        <span aria-hidden className="mx-1 h-4 w-px bg-atl-line" />
+                        <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-atl-line xl:mx-1" />
                         {COMPANY_LINKS.map((link) => {
                             const active = isNavHrefActive(pathname, link.href);
                             return (
@@ -139,7 +147,7 @@ export const Navigation = () => {
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        "relative inline-flex min-h-11 items-center px-1.5 font-sans text-sm font-semibold tracking-tight transition-colors xl:px-2",
+                                        "relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-1.5 font-sans text-[13px] font-semibold tracking-tight transition-colors xl:px-2 xl:text-sm",
                                         active ? "text-atl-brass-light" : "text-atl-muted hover:text-atl-text"
                                     )}
                                 >
@@ -156,26 +164,27 @@ export const Navigation = () => {
                         })}
                     </nav>
 
-                    <div className="flex items-center gap-1.5 sm:gap-3">
+                    <div className="flex shrink-0 items-center gap-1.5 xl:gap-2.5">
                         <a
                             href={whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hidden h-11 items-center gap-2 border border-atl-line px-4 font-sans text-sm font-semibold tracking-normal text-atl-text transition-colors hover:border-atl-brass hover:text-atl-brass-light md:inline-flex"
+                            data-service="header"
+                            className="hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap border border-atl-line px-2.5 font-sans text-[13px] font-semibold tracking-normal text-atl-text transition-colors hover:border-atl-brass hover:text-atl-brass-light md:inline-flex xl:h-11 xl:gap-2 xl:px-4 xl:text-sm"
                         >
-                            <MessageCircle className="h-3.5 w-3.5" />
+                            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                             WhatsApp
                         </a>
                         <Link
                             href={ctaLink}
-                            className="hidden h-11 items-center bg-atl-brass px-5 font-sans text-sm font-semibold tracking-normal text-atl-bg transition-colors hover:bg-atl-brass-light lg:inline-flex"
+                            className="hidden h-10 shrink-0 items-center whitespace-nowrap bg-atl-brass px-3.5 font-sans text-[13px] font-semibold tracking-normal text-atl-bg transition-colors hover:bg-atl-brass-light lg:inline-flex xl:h-11 xl:px-5 xl:text-sm"
                         >
                             {ctaText}
                         </Link>
                         <button
                             ref={menuButtonRef}
                             type="button"
-                            className="inline-flex h-11 w-11 items-center justify-center text-atl-text lg:hidden"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-atl-text lg:hidden"
                             aria-label={isMobileMenuOpen ? "Menüyü kapat" : "Menüyü aç"}
                             aria-expanded={isMobileMenuOpen}
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -189,7 +198,7 @@ export const Navigation = () => {
             <MobileNavSheet
                 open={isMobileMenuOpen}
                 onOpenChange={setIsMobileMenuOpen}
-                productionLinks={PRODUCTION_LINES}
+                productionLinks={NAV_PRODUCTION_LINES}
                 companyLinks={COMPANY_LINKS}
                 whatsappHref={whatsappHref}
                 ctaText={ctaText}

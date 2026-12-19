@@ -19,6 +19,7 @@ import { submitQuote, uploadQuoteAttachment } from '@/lib/actions/quotes.actions
 import { cn } from '@/lib/utils';
 import { useSearchParams } from 'next/navigation';
 import { getServiceBySlug } from '@/lib/b2b/services';
+import { trackGenerateLead } from '@/lib/gtag';
 
 const inputClass =
     "bg-atl-bg border-atl-line pl-12 h-14 text-atl-text placeholder:text-atl-muted/60 focus:border-atl-brass focus:outline-none focus:ring-1 focus:ring-atl-brass aria-invalid:border-red-400 aria-invalid:ring-red-400 transition-all rounded-xl";
@@ -62,12 +63,20 @@ export const QuoteForm = () => {
         const slug = searchParams.get('hizmet');
         if (!slug) return;
 
-        const service = getServiceBySlug(slug);
-        if (!service) return;
+        const normalizedSlug = slug.toLowerCase();
+        const service = getServiceBySlug(normalizedSlug);
 
-        const match = config.serviceOptions.find(
-            (opt) => opt === service.title || opt.toLowerCase().includes(service.title.split(' ')[0].toLowerCase())
-        );
+        let match: string | undefined;
+        if (service) {
+            match = config.serviceOptions.find(
+                (opt) => opt === service.title || opt.toLowerCase().includes(service.title.split(' ')[0].toLowerCase())
+            );
+        } else if (normalizedSlug === 'metal-poster') {
+            match = config.serviceOptions.find((opt) => {
+                const lower = opt.toLowerCase();
+                return lower.includes('metal poster') || lower.includes('uv') || lower.includes('magnet');
+            });
+        }
 
         if (match) {
             setFormData((prev) => (prev.serviceType ? prev : { ...prev, serviceType: match }));
@@ -178,8 +187,14 @@ export const QuoteForm = () => {
             });
 
             if (result.success) {
-                setQuoteNumber(result.quoteNumber || "");
+                const refNo = result.quoteNumber || "";
+                setQuoteNumber(refNo);
                 setIsSuccess(true);
+                trackGenerateLead({
+                    service: formData.serviceType || searchParams.get('hizmet') || 'teklif-al',
+                    quoteNumber: refNo || undefined,
+                    source: 'quote_form',
+                });
             } else {
                 toast({ title: "Hata", description: result.error, variant: "destructive" });
             }

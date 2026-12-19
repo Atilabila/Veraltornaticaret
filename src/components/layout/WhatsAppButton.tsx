@@ -1,26 +1,42 @@
 ﻿"use client";
 
+import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { useContentStore } from "@/store/useContentStore";
 import { publicWhatsappNumber } from "@/lib/contact";
+import { COOKIE_BANNER_EVENT, trackContactClick } from "@/lib/gtag";
 
 /** Masaüstünde floating; mobilde sticky bar’da WhatsApp var */
 export const WhatsAppButton = () => {
     const { content } = useContentStore();
+    const [bannerOpen, setBannerOpen] = useState(false);
+
+    useEffect(() => {
+        setBannerOpen(document.documentElement.dataset.cookieBanner === "open");
+        const onBannerToggle = (event: Event) => {
+            const visible = Boolean((event as CustomEvent<{ visible?: boolean }>).detail?.visible);
+            setBannerOpen(visible);
+        };
+        window.addEventListener(COOKIE_BANNER_EVENT, onBannerToggle);
+        return () => window.removeEventListener(COOKIE_BANNER_EVENT, onBannerToggle);
+    }, []);
 
     const handleClick = () => {
         const phoneNumber = publicWhatsappNumber(content.whatsappNumber);
         const message = encodeURIComponent(
-            content.whatsappMessage || "Merhaba, hizmetleriniz hakkında detaylı bilgi almak istiyorum."
+            content.whatsappMessage || "Merhaba, toptan seri ve özel üretim hakkında bilgi almak istiyorum."
         );
-        window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+        trackContactClick("whatsapp_click");
+        window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank", "noopener,noreferrer");
     };
 
     return (
         <button
             type="button"
             onClick={handleClick}
-            className="whatsapp-button-perf group fixed bottom-6 right-6 z-[60] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#20BA5A] lg:flex"
+            className={`whatsapp-button-perf group fixed right-4 z-[60] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#20BA5A] lg:flex ${
+                bannerOpen ? "bottom-24 md:bottom-24" : "bottom-20 md:bottom-6"
+            }`}
             aria-label="WhatsApp ile iletişime geç"
             style={{ transform: "translateZ(0)" }}
         >
