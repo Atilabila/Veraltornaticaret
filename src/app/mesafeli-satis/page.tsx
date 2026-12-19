@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "Mesafeli Satış Sözleşmesi",
+  description:
+    "Veral Torna & Teneke Ticaret mesafeli satış sözleşmesi: taraflar, sipariş ve teslimat esasları, cayma hakkı ve İzmir yetkili mercileri.",
   alternates: { canonical: absUrl("/mesafeli-satis") },
 };
 

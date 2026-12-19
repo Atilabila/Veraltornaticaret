@@ -1,5 +1,17 @@
 import React from 'react';
-import { absUrl, SITE_ORIGIN } from '@/lib/site';
+import {
+    absUrl,
+    ORGANIZATION_ID,
+    SITE_CLOSES,
+    SITE_EMAIL,
+    SITE_FOUNDING_YEAR,
+    SITE_INSTAGRAM,
+    SITE_MAP,
+    SITE_NAME,
+    SITE_OPENS,
+    SITE_ORIGIN,
+    SITE_PHONE_E164,
+} from '@/lib/site';
 import {
     AREA_SERVED_ALSANCAK_ID,
     areaServedAlsancakPlace,
@@ -12,23 +24,30 @@ export const LocalBusinessSchema = () => {
             areaServedAlsancakPlace,
             {
                 "@type": ["LocalBusiness", "Manufacturer"],
-                "@id": `${SITE_ORIGIN}/#organization`,
-                "name": "Veral Torna & Teneke Ticaret",
-                "alternateName": ["Veral Teneke", "Veral Alsancak"],
+                "@id": ORGANIZATION_ID,
+                "name": SITE_NAME,
+                "legalName": SITE_NAME,
+                "alternateName": ["Veral Teneke Ticaret", "Veral Teneke", "Veral Alsancak"],
                 "image": [
                     absUrl("/veral-logo.png"),
                     absUrl("/images/services/giyotin-kesim.webp")
                 ],
-                "description": "İzmir Alsancak merkezli toptan dosya teli imalatı, takvim tenekesi üretimi, giyotin sac kesim, rulo dilimleme, tef zili ve UV baskılı metal poster imalatçısı.",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": absUrl("/veral-logo.png")
+                },
+                "description": "1983'ten beri İzmir Alsancak'ta toptan seri ve özel üretim dosya teli, UV baskılı metal poster, takvim tenekesi, CNC giyotin sac kesim, rulo dilimleme, tef zili ve torna imalatçısı.",
                 "url": SITE_ORIGIN,
-                "telephone": "+905071651315",
-                "email": "veraltornatic@hotmail.com",
-                "foundingDate": "1986",
+                "telephone": SITE_PHONE_E164,
+                "email": SITE_EMAIL,
+                "foundingDate": SITE_FOUNDING_YEAR,
                 "contactPoint": {
                     "@type": "ContactPoint",
                     "name": "Oğuzcan Veral",
-                    "telephone": "+905071651315",
+                    "telephone": SITE_PHONE_E164,
+                    "email": SITE_EMAIL,
                     "contactType": "customer service",
+                    "areaServed": "TR",
                     "availableLanguage": "Turkish"
                 },
                 "address": {
@@ -54,51 +73,96 @@ export const LocalBusinessSchema = () => {
                         "Friday",
                         "Saturday"
                     ],
-                    "opens": "08:30",
-                    "closes": "18:30"
+                    "opens": SITE_OPENS,
+                    "closes": SITE_CLOSES
                 },
-                "priceRange": "₺₺",
-                "currenciesAccepted": "TRY",
-                "paymentAccepted": "Bank Transfer, Cash",
                 "areaServed": [
                     { "@id": AREA_SERVED_ALSANCAK_ID },
                     { "@type": "City", "name": "İzmir" },
                     { "@type": "AdministrativeArea", "name": "Ege Bölgesi" },
                     { "@type": "Country", "name": "Türkiye" }
                 ],
-                "hasMap": "https://maps.app.goo.gl/QqWJ6pVDPwgcFDDb9",
+                "hasMap": SITE_MAP,
                 "sameAs": [
-                    "https://www.instagram.com/veralticaret"
+                    SITE_INSTAGRAM
                 ],
                 "knowsAbout": [
-                    "dosya teli imalatı",
+                    "toptan dosya teli imalatı",
+                    "UV baskılı metal poster toptan ve özel üretim",
                     "takvim tenekesi üretimi",
-                    "giyotin sac kesim",
-                    "UV metal poster",
-                    "İzmir Alsancak metal imalat"
+                    "CNC giyotin sac kesim",
+                    "rulo sac dilimleme",
+                    "tef zili imalatı",
+                    "İzmir Alsancak torna ve metal imalat"
                 ],
                 "makesOffer": [
                     {
                         "@type": "Offer",
+                        "url": absUrl("/hizmetler/dosya-teli"),
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Toptan dosya teli imalatı",
+                            "name": "Toptan Dosya Teli İmalatı (14–24 cm Plastik/Metal Takım & Akrep Tel)",
+                            "url": absUrl("/hizmetler/dosya-teli"),
                             "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
                         }
                     },
                     {
                         "@type": "Offer",
+                        "url": absUrl("/hizmetler/metal-poster"),
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Takvim tenekesi üretimi",
+                            "name": "Toptan ve Özel Üretim UV Baskılı Metal Poster İmalatı",
+                            "url": absUrl("/hizmetler/metal-poster"),
                             "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
                         }
                     },
                     {
                         "@type": "Offer",
+                        "url": absUrl("/hizmetler/takvim-tenekesi"),
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "UV baskılı metal poster imalatı",
+                            "name": "Takvim Tenekesi (Takvim Çıtası) Seri Üretimi",
+                            "url": absUrl("/hizmetler/takvim-tenekesi"),
+                            "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": absUrl("/hizmetler/giyotin-kesim"),
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "CNC Giyotin Sac Kesim",
+                            "url": absUrl("/hizmetler/giyotin-kesim"),
+                            "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": absUrl("/hizmetler/rulo-dilimleme"),
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Rulo Sac Dilimleme (Slitting)",
+                            "url": absUrl("/hizmetler/rulo-dilimleme"),
+                            "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": absUrl("/hizmetler/tef-zili"),
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Tef Zili Seri Pres İmalatı",
+                            "url": absUrl("/hizmetler/tef-zili"),
+                            "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": absUrl("/hizmetler/torna"),
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "İzmir Alsancak Torna Atölyesi",
+                            "url": absUrl("/hizmetler/torna"),
                             "areaServed": { "@id": AREA_SERVED_ALSANCAK_ID }
                         }
                     }

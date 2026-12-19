@@ -1,10 +1,33 @@
 ﻿import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isSupabaseUrlValid } from "@/lib/supabase/client";
 
-const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+let cachedClient: SupabaseClient | null | undefined;
+
+function getVisitSupabaseClient(): SupabaseClient | null {
+    if (cachedClient !== undefined) {
+        return cachedClient;
+    }
+
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+    const key =
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        "";
+
+    if (!isSupabaseUrlValid(url) || !key.trim()) {
+        cachedClient = null;
+        return null;
+    }
+
+    cachedClient = createClient(url, key, {
+        auth: {
+            autoRefreshToken: false,
+            persistSession: false,
+        },
+    });
+    return cachedClient;
+}
 
 function getDeviceType(ua: string): string {
     if (/mobile|android|iphone|ipad|ipod/i.test(ua)) return "mobile";
@@ -23,20 +46,36 @@ function getBrowser(ua: string): string {
 
 export async function POST(request: Request) {
     try {
-        const body = await request.json();
-        const { pagePath, pageTitle, referrer, sessionId } = body;
+        const supabase = getVisitSupabaseClient();
+        if (!supabase) {
+            return NextResponse.json({ ok: false, skipped: true }, { status: 200 });
+        }
+
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== "object") {
+            return NextResponse.json({ ok: false, skipped: true }, { status: 200 });
+        }
+
+        const { pagePath, pageTitle, referrer, sessionId } = body as {
+            pagePath?: string;
+            pageTitle?: string;
+            referrer?: string;
+            sessionId?: string;
+        };
 
         if (!pagePath) {
-            return NextResponse.json({ error: "pagePath required" }, { status: 400 });
+            return NextResponse.json({ ok: false, skipped: true }, { status: 200 });
         }
 
         const userAgent = request.headers.get("user-agent") || "";
         const forwarded = request.headers.get("x-forwarded-for");
-        const ip = forwarded ? forwarded.split(",")[0].trim() : request.headers.get("x-real-ip") || "0.0.0.0";
+        const ip = forwarded
+            ? forwarded.split(",")[0].trim()
+            : request.headers.get("x-real-ip") || "0.0.0.0";
 
         // Skip bots
         if (/bot|crawler|spider|googlebot|bingbot/i.test(userAgent)) {
-            return NextResponse.json({ ok: true, skipped: true });
+            return NextResponse.json({ ok: true, skipped: true }, { status: 200 });
         }
 
         const { error } = await supabase.from("page_views").insert({
@@ -51,13 +90,11 @@ export async function POST(request: Request) {
         });
 
         if (error) {
-            console.error("Analytics insert error:", error);
-            return NextResponse.json({ error: "Failed to record" }, { status: 500 });
+            return NextResponse.json({ ok: false, skipped: true }, { status: 200 });
         }
 
-        return NextResponse.json({ ok: true });
-    } catch (err) {
-        console.error("Analytics API error:", err);
-        return NextResponse.json({ error: "Internal error" }, { status: 500 });
+        return NextResponse.json({ ok: true }, { status: 200 });
+    } catch {
+        return NextResponse.json({ ok: false, skipped: true }, { status: 200 });
     }
 }

@@ -1,6 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
-import { absUrl, SITE_ORIGIN } from "@/lib/site";
+import {
+    absUrl,
+    ORGANIZATION_ID,
+    SITE_EMAIL,
+    SITE_FOUNDING_YEAR,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_PHONE_E164,
+} from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { Navigation } from "@/components/layout/Navigation";
@@ -25,20 +33,20 @@ import {
 
 export const metadata: Metadata = {
     title: "Hakkımızda",
-    description: "İzmir Alsancak 1471 Sokak'ta toptan dosya teli, takvim tenekesi, giyotin sac kesim ve 4K UV mıknatıslı metal poster imalatı.",
+    description: "1983'ten beri İzmir Alsancak 1471 Sokak'ta toptan seri ve özel üretim dosya teli, UV metal poster, takvim tenekesi, giyotin sac kesim ve rulo dilimleme imalatı.",
     alternates: {
         canonical: absUrl("/hakkimizda"),
     },
     openGraph: {
-        title: "Hakkımızda | Veral Teneke Ticaret İzmir",
-        description: "İzmir Alsancak'ta toptan dosya teli, takvim tenekesi ve mikron toleranslı metal imalatı.",
+        title: "Hakkımızda | Veral Torna & Teneke Ticaret İzmir",
+        description: "1983'ten beri İzmir Alsancak'ta toptan dosya teli, UV metal poster, takvim tenekesi ve mikron toleranslı metal imalatı.",
         url: absUrl("/hakkimizda"),
     },
 };
 
 const timelineEvents = [
     {
-        year: "1980",
+        year: "1983",
         title: "Alsancak Torna Atölyesinin Kuruluşu",
         description: "İzmir Alsancak 1471 Sokak No:12/A adresinde ilk mekanik torna tezgahları ve pres kalıplarıyla endüstriyel metal parçaların üretimine başlandı.",
     },
@@ -91,7 +99,11 @@ export default function AboutPage() {
     const organizationJsonLd = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Veral Teneke Ticaret",
+        "@id": ORGANIZATION_ID,
+        "name": SITE_NAME,
+        "legalName": SITE_NAME,
+        "foundingDate": SITE_FOUNDING_YEAR,
+        "email": SITE_EMAIL,
         "director": {
             "@type": "Person",
             "name": "Oğuzcan Veral",
@@ -110,7 +122,8 @@ export default function AboutPage() {
         "contactPoint": {
             "@type": "ContactPoint",
             "name": "Oğuzcan Veral",
-            "telephone": "+905071651315",
+            "telephone": SITE_PHONE_E164,
+            "email": SITE_EMAIL,
             "contactType": "customer service",
             "areaServed": "TR",
             "availableLanguage": "Turkish"
@@ -142,7 +155,7 @@ export default function AboutPage() {
                         </h1>
 
                         <p className="text-base md:text-lg text-atl-muted leading-relaxed font-normal">
-                            Veral Teneke Ticaret, İzmir&apos;in kalbi Alsancak&apos;ta faaliyet gösteren bir metal kırtasiye, sac işleme ve teneke kalıplama atölyesidir. 
+                            Veral Torna &amp; Teneke Ticaret, 1983&apos;ten beri İzmir&apos;in kalbi Alsancak&apos;ta faaliyet gösteren bir metal kırtasiye, sac işleme, teneke kalıplama ve UV metal baskı atölyesidir.
                             Geleneksel torna tezgahlarının mikron hassasiyetini, 21. yüzyılın 4K UV endüstriyel baskı teknolojisiyle birleştiriyoruz.
                         </p>
 
@@ -319,7 +332,7 @@ export default function AboutPage() {
                         <Award className="w-8 h-8 text-atl-brass" />
                         <h3 className="text-lg font-bold text-atl-text">Doğrudan Üretici Güvencesi</h3>
                         <p className="text-sm text-atl-muted leading-relaxed font-normal">
-                            Aracı veya komisyoncu olmadan, İzmir Alsancak atölyemizden tüm Türkiye&apos;ye doğrudan fabrika fiyatlarıyla sevkiyat yapılır.
+                            Aracı veya komisyoncu olmadan, İzmir Alsancak atölyemizden tüm Türkiye&apos;ye doğrudan üretici güvencesiyle toptan seri ve özel üretim sevkiyat yapılır.
                         </p>
                     </div>
                 </div>

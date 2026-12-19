@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "Ön Bilgilendirme Formu",
+  description:
+    "Veral Torna & Teneke Ticaret ön bilgilendirme formu: İzmir Alsancak satıcı bilgileri, toptan ve özel üretim teslimat koşulları ile cayma hakkı özeti.",
   alternates: { canonical: absUrl("/on-bilgilendirme") },
 };
 

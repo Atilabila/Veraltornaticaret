@@ -1,4 +1,5 @@
 import React from "react";
+import { ORGANIZATION_ID } from "@/lib/site";
 
 export interface FAQItem {
     question: string;
@@ -10,9 +11,14 @@ interface FAQSchemaProps {
 }
 
 export function FAQSchema({ items }: FAQSchemaProps) {
+    if (!items || items.length === 0) {
+        return null;
+    }
+
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        "publisher": { "@id": ORGANIZATION_ID },
         "mainEntity": items.map((item) => ({
             "@type": "Question",
             "name": item.question,

@@ -4,6 +4,8 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
   title: "İptal ve İade Koşulları",
+  description:
+    "Veral Torna & Teneke Ticaret iptal ve iade koşulları: 14 gün cayma hakkı, özel üretim ve toptan sipariş istisnaları ile iade başvuru süreci.",
   alternates: { canonical: absUrl("/iade-iptal") },
 };
 

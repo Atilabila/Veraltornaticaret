@@ -1,7 +1,9 @@
-/** Yayın adresi ve sitede görünen hat. Ticaret sicili unvanı burada yok. */
+/** Yayın adresi, marka kimliği ve sitede görünen kurumsal iletişim bilgileri. */
 
 export const SITE_ORIGIN = "https://www.veralteneketicaret.com";
-export const SITE_NAME = "Veral Teneke Ticaret";
+export const SITE_NAME = "Veral Torna & Teneke Ticaret";
+export const SITE_FOUNDING_YEAR = "1983";
+export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const SITE_PHONE_DISPLAY = "0507 165 13 15";
 export const SITE_PHONE_E164 = "+905071651315";
 export const SITE_WHATSAPP = "905071651315";
@@ -18,6 +20,7 @@ export const PRIVATE_PATHS = [
     "/admin-login",
     "/api/admin/",
     "/api/auth/",
+    "/api/indexnow",
     "/test",
     "/test-supabase",
     "/ui-playground",

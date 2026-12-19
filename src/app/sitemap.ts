@@ -1,16 +1,14 @@
-import { SITE_ORIGIN } from '@/lib/site'
+import { absUrl, SITE_ORIGIN } from '@/lib/site'
 import { MetadataRoute } from 'next'
 import { ContentService } from '@/lib/supabase/content.service'
 import type { SiteContent } from '@/store/useContentStore'
-import { getAllTornaSlugs } from '@/content/torna-pages'
+import { blogPosts } from '@/lib/blog-posts'
 
-// Blog gönderileri
-const blogSlugs = [
-    'takvim-tenekesi-imalati-izmir',
-    'dosya-teli-ve-arsiv-sistemleri',
-    'miknatisli-magnet-ve-metal-poster-estetigi',
-    'endustriyel-metal-baski-rehberi',
-]
+const PRIORITY_SERVICES: Record<string, number> = {
+    'dosya-teli': 0.95,
+    'metal-poster': 0.95,
+    'takvim-tenekesi': 0.9,
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = SITE_ORIGIN
@@ -43,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             url: `${baseUrl}/hizmetler`,
             lastModified: lastMod,
             changeFrequency: 'weekly',
-            priority: 0.85,
+            priority: 0.9,
         },
         {
             url: `${baseUrl}/blog`,
@@ -122,42 +120,51 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: lastMod,
             changeFrequency: 'yearly',
             priority: 0.4,
-        }
+        },
     ]
 
-    // 2. Hizmet Sayfaları
-    const servicePages: MetadataRoute.Sitemap = services
-        .filter(s => s.isActive !== false)
-        .map(service => ({
-            url: `${baseUrl}/hizmetler/${service.slug}`,
-            lastModified: lastMod,
-            changeFrequency: 'weekly' as const,
-            priority: 0.8,
-        }))
+    // 2. Hizmet Sayfaları (flagship metal-poster + dosya-teli 0.95 öncelikli; tek Torna hub)
+    const serviceSlugSet = new Set<string>(['dosya-teli', 'metal-poster'])
+    for (const service of services) {
+        if (service.isActive !== false && service.slug) {
+            serviceSlugSet.add(service.slug)
+        }
+    }
 
-    // 2b. Torna hub + alt sayfalar
+    const servicePages: MetadataRoute.Sitemap = Array.from(serviceSlugSet).map((slug) => ({
+        url: absUrl(`/hizmetler/${slug}`),
+        lastModified: lastMod,
+        changeFrequency: 'weekly' as const,
+        priority: PRIORITY_SERVICES[slug] ?? 0.8,
+    }))
+
+    // 2b. Torna tek hub (eski 8 alt sayfa 301 ile /hizmetler/torna'ya yönlendirilir)
     const tornaPages: MetadataRoute.Sitemap = [
         {
-            url: `${baseUrl}/hizmetler/torna`,
+            url: absUrl('/hizmetler/torna'),
             lastModified: lastMod,
             changeFrequency: 'weekly' as const,
             priority: 0.85,
         },
-        ...getAllTornaSlugs().map((slug) => ({
-            url: `${baseUrl}/hizmetler/torna/${slug}`,
-            lastModified: lastMod,
-            changeFrequency: 'weekly' as const,
-            priority: 0.8,
-        })),
     ]
 
-    // 3. Blog Yazıları (E-E-A-T içerikleri)
-    const blogPostPages: MetadataRoute.Sitemap = blogSlugs.map(slug => ({
-        url: `${baseUrl}/blog/${slug}`,
+    // 3. Blog Yazıları (dinamik olarak src/lib/blog-posts.ts kaynağından okunur)
+    const blogPostPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+        url: absUrl(`/blog/${post.id}`),
         lastModified: lastMod,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }))
 
-    return [...staticPages, ...servicePages, ...tornaPages, ...blogPostPages]
+    // Tekilleştirilmiş kanonik sitemap listesi
+    const uniqueByUrl = new Map<string, MetadataRoute.Sitemap[number]>()
+    for (const entry of [...staticPages, ...servicePages, ...tornaPages, ...blogPostPages]) {
+        const canonicalUrl = absUrl(entry.url)
+        const existing = uniqueByUrl.get(canonicalUrl)
+        if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
+            uniqueByUrl.set(canonicalUrl, { ...entry, url: canonicalUrl })
+        }
+    }
+
+    return Array.from(uniqueByUrl.values())
 }

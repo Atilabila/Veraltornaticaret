@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const CANONICAL_HOST = "www.veralteneketicaret.com";
+const APEX_HOST = "veralteneketicaret.com";
+
 /** Kök eski dilimleme URL'leri → rulo (tek adım; trailing slash ara 308'ini bypass). */
 const ROOT_SLIT_REDIRECTS = new Set([
   "/aluminyum-dilimleme",
@@ -9,20 +12,83 @@ const ROOT_SLIT_REDIRECTS = new Set([
   "/bakir-dilimleme/",
 ]);
 
+const STATIC_PATH_REDIRECTS: Record<string, string> = {
+  "/kosullar": "/sartlar",
+  "/kosullar/": "/sartlar",
+};
+
+function resolveRedirectPath(pathname: string): string | null {
+  if (ROOT_SLIT_REDIRECTS.has(pathname)) {
+    return "/hizmetler/rulo-dilimleme";
+  }
+
+  if (pathname in STATIC_PATH_REDIRECTS) {
+    return STATIC_PATH_REDIRECTS[pathname];
+  }
+
+  // Tüm /hizmetler/torna/<slug> (ve trailing slash) alt sayfalarını tek adımda hub'a yönlendir.
+  if (/^\/hizmetler\/torna\/.+/.test(pathname)) {
+    return "/hizmetler/torna";
+  }
+
+  return null;
+}
+
+function isLocalOrPreviewHost(host: string): boolean {
+  return (
+    !host ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host.endsWith(".local") ||
+    host.endsWith(".vercel.app")
+  );
+}
+
 export function middleware(request: NextRequest) {
-  if (!ROOT_SLIT_REDIRECTS.has(request.nextUrl.pathname)) {
+  const rawHost = request.headers.get("host") || request.nextUrl.hostname || "";
+  const host = rawHost.split(":")[0].toLowerCase();
+  const forwardedProto = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  const proto = forwardedProto || request.nextUrl.protocol.replace(":", "").toLowerCase();
+
+  const isProdDomain =
+    !isLocalOrPreviewHost(host) &&
+    (host === APEX_HOST || host === CANONICAL_HOST);
+
+  const needsCanonicalOrigin =
+    isProdDomain && (host === APEX_HOST || proto === "http");
+
+  const pathname = request.nextUrl.pathname;
+  const redirectPath = resolveRedirectPath(pathname);
+
+  if (!needsCanonicalOrigin && !redirectPath) {
     return NextResponse.next();
   }
+
+  const status =
+    request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+
+  if (needsCanonicalOrigin) {
+    const targetPath = redirectPath ?? pathname;
+    const destination = new URL(
+      `${targetPath}${request.nextUrl.search}`,
+      `https://${CANONICAL_HOST}`
+    );
+    return NextResponse.redirect(destination, status);
+  }
+
   const url = request.nextUrl.clone();
-  url.pathname = "/hizmetler/rulo-dilimleme";
-  return NextResponse.redirect(url, 308);
+  url.pathname = redirectPath!;
+  return NextResponse.redirect(url, status);
 }
 
 export const config = {
   matcher: [
-    "/aluminyum-dilimleme",
-    "/aluminyum-dilimleme/",
-    "/bakir-dilimleme",
-    "/bakir-dilimleme/",
+    "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2|ttf|eot|css|js|map)$).*)",
   ],
 };

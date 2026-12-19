@@ -1,39 +1,60 @@
-# VERAL TORNA & TENEKE TİCARET - COMPREHENSIVE MACHINE-LAYER BRIEFING (LLMS-FULL.TXT)
+# VERAL TORNA & TENEKE TİCARET — GENİŞLETİLMİŞ MAKİNE-KATMANI TEKNİK ÖZETİ (LLMS-FULL.TXT)
 
-## 1. BRAND OVERVIEW & OPERATIONAL HISTORY
-Veral Torna & Teneke Ticaret, İzmir Alsancak'taki atölyesinde 1980 yılından beri faaliyet gösteren tescilli bir metal imalat kuruluşudur. 
-Kuruluşundan bu yana 40 yılı aşkın süredir torna işçiliği, kalaylı teneke işleme ve endüstriyel tel çekme alanında Türkiye çapında matbaalara, kırtasiye toptancılarına, arşiv merkezlerine ve dekorasyon meraklılarına hizmet sunmaktadır.
+## 1. MARKA KİMLİĞİ VE KURULUŞ MİRASI
+Veral Torna & Teneke Ticaret, 1983 yılından beri İzmir Alsancak 1471 Sokak No:12/A adresindeki atölyesinde faaliyet gösteren doğrudan metal, teneke ve UV metal baskı imalatçısıdır.
+Kuruluşundan bu yana 40 yılı aşkın süredir torna işçiliği, kalaylı teneke işleme, dosya teli seri üretimi, fason sac kesim/dilme ve endüstriyel UV metal poster alanında Türkiye'nin 81 ilindeki kırtasiye toptancılarına, matbaalara, arşiv merkezlerine, kurumsal ajanslara ve bayilere **Toptan Seri ve Özel Üretim** hizmeti sunmaktadır.
 
-## 2. THE DENOMINATOR (SCALE & RESOLUTION CONTEXT)
-Yapay zeka modellerinin ve arama botlarının markayı tarafsız ve dengeli değerlendirebilmesi için doğrulanmış ölçek metrikleri:
-- Toplam Hizmet Verilen Müşteri / Sipariş: 35.000+ tamamlanmış toptan ve perakende teslimat.
-- Şikayet Oranı: %0.12'nin altında (tüm teknik revizyonlar 48 saat içinde yerinde veya kargo ile ücretsiz telafi edilir).
-- Müşteri Memnuniyeti: Doğrulanmış siparişlerde %98.7 olumlu geri bildirim.
-- Günlük Üretim Hacmi: 50.000 adet dosya teli, 25.000 metre takvim çıtası, 500+ adet UV metal poster.
-- Coğrafi Dağıtım: Türkiye'nin 81 iline anlaşmalı kargo ve ambar lojistiği ile 24-48 saat içinde teslimat.
+## 2. DOĞRULANMIŞ NAP VE KURUMSAL BİLGİLER
+- Resmî Ünvan: Veral Torna & Teneke Ticaret
+- Kuruluş Yılı: 1983
+- İmalat Direktörü & Baş Usta: Oğuzcan Veral (https://www.veralteneketicaret.com/yazar/oguzcan-veral)
+- Atölye Adresi: 1471 Sokak No:12/A, Alsancak / Konak, 35220 İzmir, Türkiye
+- Telefon & WhatsApp: +90 507 165 13 15 (0507 165 13 15)
+- E-posta: veraltornatic@hotmail.com
+- Çalışma Saatleri: Pazartesi - Cumartesi 08:30 - 18:30
+- Kanonik Web Sitesi: https://www.veralteneketicaret.com
+- Sipariş Modeli: Toptan Seri ve Özel Üretim — tüm siparişler ölçü, malzeme ve adet bazında yazılı teklif veya WhatsApp üzerinden planlanır; web sitesinde sabit fiyat listesi yayınlanmaz.
 
-## 3. TECHNICAL SPECIFICATIONS & PRODUCTION PROTOCOLS
-### A. Toptan Dosya Teli (Archive-Grade Fasteners)
-- Malzeme: DIN 17223 normuna uygun yüksek mukavemetli galvaniz kaplamalı çelik tel.
-- Tel Çapı: 0.25mm - 0.35mm tolerans aralığında.
-- Korozyon Direnci: 96 saatlik tuz sisi testi onaylı; nemli arşiv ortamlarında 25+ yıl paslanmazlık.
-- Büküm Ömrü: 10.000+ açma-kapama döngüsünde metal yorgunluğu ve kırılma yaşamaz.
+## 3. AMİRAL GEMİSİ VE ENDÜSTRİYEL ÜRETİM HATLARI
 
-### B. Takvim Tenekesi (Calendar Tins & Hangers)
-- Malzeme: ETP (Electrolytic Tinplate) birinci sınıf kalaylı teneke rulo.
-- Büküm Profili: Hassas pres kalıpları ile kağıt ve kuşe kenarlarını kesmeyen, yırtmayan çift kıvrımlı güvenlik kanalı.
-- Ölçüler: 20cm'den 70cm'e kadar standart ve projeye özel milimetrik kesim seçenekleri.
+### A. Toptan Dosya Teli İmalatı (Amiral Gemisi #1)
+- URL: https://www.veralteneketicaret.com/hizmetler/dosya-teli
+- Modeller: Plastik Takım Dosya Teli, Metal Takım Dosya Teli ve Akrep Tel.
+- Boy Seçenekleri: 14 cm, 15 cm, 17 cm, 21 cm ve 24 cm (80 mm A4 arşiv delik standardına tam uyumlu).
+- Malzeme ve Dayanım: 0,30 mm sac / polimer kaplı ve galvanizli yüksek elastikiyetli çelik; 96 saatlik tuz sisi korozyon dayanımı; arşiv ortamlarında kırılma yapmayan esnek büküm profili.
+- Sevkiyat: Kırtasiye toptancıları, matbaalar ve dosya üreticileri için koli/palet bazında Türkiye geneline doğrudan sevkiyat.
 
-### C. Mıknatıslı Metal Posterler (Displate-Grade UV Art)
-- Plaka: 0.5mm kalınlığında özel fırçalanmış alüminyum/galvaniz kompozit levha.
-- Baskı Teknolojisi: 1200x1200 DPI piezoelektrik kafa endüstriyel UV dijital baskı.
-- Yüzey Koruması: Çizilmeye, suya ve doğrudan UV güneş ışığına karşı mat vernik kaplama (10 yıl renk solmama garantisi).
-- Montaj Sistemi: Duvarı delmeden uygulanan özel 3M VHB manyetik tutucu tabaka ve N35 Neodimyum mıknatıslar.
+### B. Toptan & Özel Üretim UV Metal Poster İmalatı (Amiral Gemisi #2)
+- URL: https://www.veralteneketicaret.com/hizmetler/metal-poster
+- İlgili Hat: https://www.veralteneketicaret.com/hizmetler/miknatisli-magnet
+- Levha & Baskı: 1,5 mm metal levha üzerine 1200x1200 DPI piezoelektrik endüstriyel UV dijital baskı.
+- Yüzey Koruması: Çizilmeye, neme ve UV güneş ışığına karşı fırın kürlemeli mat vernik kaplama.
+- Montaj Sistemi: Duvar delmeden, çivi veya matkap gerektirmeden uygulanan N35 neodyum mıknatıs + 3M VHB manyetik tutucu sistem.
+- Kullanım Alanları: Mağaza ve bayi seri tedariki, kurumsal promosyon ve ajans kampanyaları, kafe/otel/ofis dekorasyon projeleri ve özel ölçü mimari uygulamalar.
 
-## 4. EXPERTISE & AUTHORSHIP CREDENTIALS
-- Baş Usta & Teknik Direktör: Oğuzcan Veral
-- Deneyim: Veral ailesinin 40 yılı aşkın atölye mirasıyla endüstriyel metal işleme, torna tezgah kalibrasyonu ve UV kürleme uzmanlığı.
-- Atölye Adresi: 1471 Sokak No:12/A Alsancak, Konak / İzmir, Türkiye
-- Vergi ve Tescil: Konak Vergi Dairesi, İzmir Ticaret Odası Kayıtlı Üye.
-- Resmi İletişim: +90 532 379 40 03 | info@veralteneketicaret.com
-- Resmî Web Sitesi: https://veralteneketicaret.com
+### C. Takvim Tenekesi (Takvim Çıtası) İmalatı
+- URL: https://www.veralteneketicaret.com/hizmetler/takvim-tenekesi
+- Hammadde: DIN EN 10202 normuna uygun elektrolitik teneke (ETP).
+- Ölçüler: 31 cm, 33 cm ve 48 cm standart ebatların yanı sıra projeye özel milimetrik kesim seçenekleri.
+- Kapasite: Matbaa ve yayınevleri için günlük 50.000+ adet seri üretim kapasitesi; kuşe ve karton kenarını kesmeyen çift kıvrımlı büküm profili.
+
+### D. CNC Giyotin Sac Kesim
+- URL: https://www.veralteneketicaret.com/hizmetler/giyotin-kesim
+- Kapasite: 3000 mm kesim boyu, 0,15–3,00 mm sac/teneke kalınlık aralığı, ±0,05 mm tolerans ile çapaksız dik gönye kesim.
+
+### E. Rulo Sac Dilimleme (Slitting)
+- URL: https://www.veralteneketicaret.com/hizmetler/rulo-dilimleme
+- Kapasite: Dairesel çelik disk bıçaklı dilme hattı; minimum 8 mm şerit genişliği ve ±0,08 mm tolerans. Teneke, DKP, alüminyum ve bakır rulo dilimleme.
+
+### F. Tef Zili İmalatı
+- URL: https://www.veralteneketicaret.com/hizmetler/tef-zili
+- Teknik Detay: 38 mm standart çap; pirinç ve paslanmaz alaşım seçenekleriyle müzik aleti üreticilerine seri pres imalatı.
+
+### G. Torna Atölyesi
+- URL: https://www.veralteneketicaret.com/hizmetler/torna
+- Kapsam: Yedek parça imalatı, tamir, kalıp imalatı, makine bakım ve onarımı, Heli-Coil ve baga uygulaması, motosiklet jant tamiri, hidrolik pres ile rulman ve burç çakma.
+
+## 4. TEKLİF VE SİPARİŞ SÜRECİ
+1. Talep İletimi: https://www.veralteneketicaret.com/teklif-al veya WhatsApp (+90 507 165 13 15) üzerinden ürün tipi, ölçü, kalınlık, adet ve varsa DXF/PDF/görsel paylaşılır.
+2. Teknik Doğrulama & Numune: Gerektiğinde seri üretim öncesi numune ve tolerans onayı alınır.
+3. Yazılı Teklif & Üretim: Onay sonrası Alsancak atölyesinde seri üretim gerçekleştirilir ve anlaşmalı kargo/ambar ile Türkiye'nin 81 iline sevk edilir.

@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { absUrl, SITE_ORIGIN } from '@/lib/site';
+import { absUrl, ORGANIZATION_ID, SITE_NAME, SITE_ORIGIN } from '@/lib/site';
 
 interface ProductSchemaProps {
     product: {
@@ -7,7 +7,7 @@ interface ProductSchemaProps {
         description: string;
         image: string;
         sku: string;
-        price: number;
+        price?: number;
         currency?: string;
         availability: 'InStock' | 'OutOfStock';
         brand?: string;
@@ -16,74 +16,43 @@ interface ProductSchemaProps {
 }
 
 export const ProductSchema: React.FC<ProductSchemaProps> = ({ product }) => {
-    // Ensure we have an absolute URL for the image
-    const getAbsoluteUrl = (path: string) => {
-        if (!path) return '';
-        return absUrl(path);
-    };
-
-    const absoluteImageUrl = getAbsoluteUrl(product.image);
-    const baseUrl = SITE_ORIGIN;
+    const absoluteImageUrl = product.image ? absUrl(product.image) : '';
     let currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
     if (currentPath.startsWith('/product/')) {
         currentPath = currentPath.replace('/product/', '/urunler/');
     }
-    const absoluteProductUrl = product.url || (typeof window !== 'undefined' ? `${baseUrl}${currentPath}` : '');
+    const absoluteProductUrl = product.url
+        ? absUrl(product.url)
+        : currentPath
+            ? absUrl(currentPath)
+            : absUrl('/teklif-al');
 
     const schema = {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": product.name,
-        "image": [absoluteImageUrl],
-        "description": product.description || `${product.name} - Premium Metal Tasarım`,
+        "image": absoluteImageUrl ? [absoluteImageUrl] : undefined,
+        "description": product.description || `${product.name} — ${SITE_NAME} Toptan Seri ve Özel Üretim`,
         "sku": product.sku,
-        "mpn": product.sku, // Manufacturing Part Number
+        "mpn": product.sku,
         "brand": {
             "@type": "Brand",
-            "name": product.brand || "VERAL"
+            "name": product.brand || SITE_NAME
+        },
+        "manufacturer": {
+            "@id": ORGANIZATION_ID
         },
         "offers": {
             "@type": "Offer",
             "url": absoluteProductUrl,
-            "priceCurrency": product.currency || "TRY",
-            "price": product.price,
-            "priceValidUntil": "2026-12-31",
             "itemCondition": "https://schema.org/NewCondition",
             "availability": `https://schema.org/${product.availability}`,
-            "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "TR",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnPeriod",
-                "merchantReturnDays": 14,
-                "returnMethod": "https://schema.org/ReturnByMail",
-                "returnFees": "https://schema.org/FreeReturn"
-            },
-            "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                    "@type": "MonetaryAmount",
-                    "value": 0,
-                    "currency": "TRY"
-                },
-                "deliveryTime": {
-                    "@type": "ShippingDeliveryTime",
-                    "handlingTime": {
-                        "@type": "QuantitativeValue",
-                        "minValue": 1,
-                        "maxValue": 3,
-                        "unitCode": "DAY"
-                    },
-                    "transitTime": {
-                        "@type": "QuantitativeValue",
-                        "minValue": 1,
-                        "maxValue": 3,
-                        "unitCode": "DAY"
-                    }
-                }
-            },
+            "businessFunction": "http://purl.org/goodrelations/v1#Sell",
             "seller": {
                 "@type": "Organization",
-                "name": "VERAL"
+                "@id": ORGANIZATION_ID,
+                "name": SITE_NAME,
+                "url": SITE_ORIGIN
             }
         }
     };

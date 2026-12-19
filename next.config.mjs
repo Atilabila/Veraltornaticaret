@@ -67,6 +67,19 @@ export default {
         minimumCacheTTL: 31536000,
         dangerouslyAllowSVG: true,
     },
+    async headers() {
+        return [
+            {
+                source: "/(.*)",
+                headers: [
+                    {
+                        key: "Strict-Transport-Security",
+                        value: "max-age=63072000; includeSubDomains; preload",
+                    },
+                ],
+            },
+        ];
+    },
     async redirects() {
         return [
             {
@@ -104,6 +117,28 @@ export default {
                 source: '/bakir-dilimleme/',
                 destination: '/hizmetler/rulo-dilimleme',
                 permanent: true,
+            },
+            // Torna alt sayfalarını tek hub'a kalıcı 301 ile birleştir
+            {
+                source: '/hizmetler/torna/:slug',
+                destination: '/hizmetler/torna',
+                statusCode: 301,
+            },
+            {
+                source: '/hizmetler/torna/:slug/',
+                destination: '/hizmetler/torna',
+                statusCode: 301,
+            },
+            // Eski koşullar URL'si → şartlar
+            {
+                source: '/kosullar',
+                destination: '/sartlar',
+                statusCode: 301,
+            },
+            {
+                source: '/kosullar/',
+                destination: '/sartlar',
+                statusCode: 301,
             },
         ]
     },
