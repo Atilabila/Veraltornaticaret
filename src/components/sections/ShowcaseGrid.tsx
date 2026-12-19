@@ -20,8 +20,8 @@ export const ShowcaseGrid = () => {
                 {/* Industrial Background Pattern - Optimized */}
                 <div className="absolute inset-0 opacity-[0.03] pointer-events-none select-none">
                     <Image
-                        src={content.metalShowcaseHeroImage || '/images/site-pattern.jpg'}
-                        alt="Background Pattern"
+                        src={content.metalShowcaseHeroImage || '/images/site-pattern.webp'}
+                        alt="Veral Torna & Teneke Ticaret endüstriyel üretim arka plan dokusu"
                         fill
                         sizes="100vw"
                         className="object-cover"
@@ -86,8 +86,8 @@ export const ShowcaseGrid = () => {
                                         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
                                         <Image
-                                            src={item.coverImage || "/images/placeholder-category.jpg"}
-                                            alt={item.title}
+                                            src={item.coverImage || "/images/services/metal-tabelalar.webp"}
+                                            alt={item.title || "Veral metal üretim hattı"}
                                             fill
                                             sizes="(max-width: 768px) 100vw, 33vw"
                                             quality={40}

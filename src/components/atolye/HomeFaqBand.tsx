@@ -12,22 +12,26 @@ import { Separator } from "@/components/ui/separator";
 import { SectionHeading } from "@/components/atolye/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 
-const FAQS = [
+export const HOME_FAQS = [
     {
-        q: "İzmir'de toptan dosya teli imalatı nerede yapılır?",
-        a: "Veral Torna & Teneke Ticaret, İzmir Alsancak 1471 Sokak No:12/A adresindeki atölyesinde toptan dosya teli imalatı yapar.",
+        question: "İzmir'de toptan dosya teli imalatı nerede yapılır?",
+        answer:
+            "Veral Torna & Teneke Ticaret, 1983'ten beri İzmir Alsancak 1471 Sokak No:12/A adresindeki atölyesinde plastik takım, metal takım (14–24 cm) ve akrep tel serilerinde toptan dosya teli imalatı yapar.",
     },
     {
-        q: "Takvim tenekesi siparişi nasıl verilir?",
-        a: "Ölçü, adet ve askılı/askısız tercihinizi teklif formundan veya WhatsApp üzerinden iletin; yazılı fiyat ve termin bildirilir.",
+        question: "Toptan ve özel üretim UV metal poster siparişi nasıl verilir?",
+        answer:
+            "Bayi seri üretimi, kurumsal promosyon veya mekan dekorasyonu için ölçü, adet ve görsel bilginizi teklif formundan ya da WhatsApp üzerinden iletin; 1,5 mm metal levha, 1200×1200 DPI UV baskı ve N35 neodyum + 3M VHB montajlı yazılı teklif paylaşılır.",
     },
     {
-        q: "İzmir dışına sevkiyat yapıyor musunuz?",
-        a: "Evet, Alsancak atölyesinden Türkiye geneline kargo veya ambar ile toptan sevkiyat yapılır.",
+        question: "Takvim tenekesi siparişi nasıl verilir?",
+        answer:
+            "31, 33, 48 cm veya özel ölçü, adet ve askılı/askısız tercihinizi teklif formundan veya WhatsApp üzerinden iletin; matbaa ve yayınevlerine aynı gün yazılı teklif ve termin bildirilir.",
     },
     {
-        q: "Mıknatıslı metal posterler nasıl monte edilir?",
-        a: "Duvara yapıştırılan manyetik tutucu ped ile çivi çakmadan asılır; kafe, ofis ve dekorasyon projelerine uygundur.",
+        question: "İzmir dışına toptan sevkiyat yapıyor musunuz?",
+        answer:
+            "Evet, Alsancak atölyesinden Türkiye'nin 81 iline korumalı koli veya palet ambalajıyla kargo ve ambar üzerinden toptan sevkiyat yapılır.",
     },
 ];
 
@@ -39,8 +43,8 @@ export function HomeFaqBand() {
                     <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-8 sm:gap-5 md:flex-row md:items-end">
                         <SectionHeading
                             eyebrow="Sık sorulanlar"
-                            title="İzmir metal imalat hakkında hızlı cevaplar"
-                            description="Dosya teli, takvim tenekesi ve sevkiyat süreçleriyle ilgili en çok sorulanlar."
+                            title="Dosya teli, UV metal poster ve seri imalat hakkında"
+                            description="Toptan seri ve özel üretim süreçleri, teknik ölçüler ve Türkiye geneli sevkiyatla ilgili hızlı cevaplar."
                         />
                         <Link
                             href="/sss"
@@ -54,17 +58,17 @@ export function HomeFaqBand() {
                 <Reveal delay={0.08}>
                     <Separator className="mb-2 bg-atl-line" />
                     <Accordion type="single" collapsible className="w-full">
-                        {FAQS.map((item, index) => (
+                        {HOME_FAQS.map((item, index) => (
                             <AccordionItem
-                                key={item.q}
+                                key={item.question}
                                 value={`faq-${index}`}
                                 className="border-atl-line"
                             >
                                 <AccordionTrigger className="py-5 text-left font-display text-lg text-atl-text hover:no-underline hover:text-atl-brass-light data-[state=open]:text-atl-brass-light sm:text-xl">
-                                    {item.q}
+                                    {item.question}
                                 </AccordionTrigger>
                                 <AccordionContent className="pb-5 text-sm leading-relaxed text-atl-muted sm:text-base">
-                                    {item.a}
+                                    {item.answer}
                                 </AccordionContent>
                             </AccordionItem>
                         ))}

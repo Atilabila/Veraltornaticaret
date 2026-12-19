@@ -446,91 +446,95 @@ export const defaultContent: SiteContent = {
     // Services Defaults
     services: [
         {
+            id: '2',
+            slug: 'dosya-teli',
+            title: 'Toptan Dosya Teli İmalatı',
+            shortDescription: 'Plastik takım, metal takım ve akrep tel serilerinde 14–24 cm standart ve özel ölçü toptan seri dosya teli imalatı.',
+            fullDescription: '1983’ten beri İzmir Alsancak atölyemizde kırtasiye toptancıları, klasör üreticileri ve resmi arşiv merkezleri için plastik takım, metal takım ve akrep tel serilerinde toptan dosya teli üretiyoruz. 80 mm A4 delik standardı, 0,30 mm sac mukavemeti ve 96 saat tuz sisi korozyon direnciyle Türkiye geneline seri sevkiyat sağlıyoruz.',
+            icon: 'FileText',
+            image: '/images/services/dosya-teli-plastik-takim.webp',
+            images: ['/images/showcase/dosya-teli.webp', '/images/services/dosya-teli.jpg'],
+            seoTitle: 'Toptan Dosya Teli İmalatı — Plastik & Metal Takım, Akrep Tel | Veral',
+            seoDescription: '1983’ten beri İzmir Alsancak’ta toptan dosya teli imalatı: plastik & metal takım (14, 15, 17, 21, 24 cm) ve akrep tel. Seri üretim ve yazılı teklif: 0507 165 13 15.',
+            features: [
+                { key: 'Seriler', value: 'Plastik Takım, Metal Takım, Akrep Tel' },
+                { key: 'Ölçüler', value: '14, 15, 17, 21, 24 cm (80 mm A4 uyumlu)' },
+                { key: 'Malzeme & Dayanım', value: '0,30 mm sac · 96 saat tuz sisi direnci' },
+                { key: 'Üretim Modeli', value: 'Toptan seri ve özel ölçü imalat' }
+            ],
+            applicationAreas: ['Kırtasiye Toptancıları', 'Dosya & Klasör İmalatçıları', 'Kamu & Kurumsal Arşivler', 'Matbaa Projeleri'],
+            slaText: 'Toptan Seri & Özel Üretim',
+            ctaTitle: 'Toptan Dosya Teli Teklifi Alın',
+            ctaLabel: 'Yazılı Teklif Al',
+            order: 1,
+            isActive: true
+        },
+        {
+            id: '7',
+            slug: 'metal-poster',
+            title: 'Toptan ve Özel Üretim UV Metal Poster İmalatı',
+            shortDescription: '1200×1200 DPI UV baskılı, 1,5 mm metal levha, çizilmez mat vernikli ve N35 neodyum mıknatıslı metal poster. Bayi ve kurumsal projeler için toptan seri ve özel üretim.',
+            fullDescription: '1983’ten beri İzmir Alsancak’ta üretim yapan Veral Torna & Teneke Ticaret; bayiler, reklam ajansları, kafe/otel/ofis projeleri ve sanatçılar için 1,5 mm metal levha üzerine 1200×1200 DPI UV baskılı, çizilmez çift kat mat vernikli ve N35 neodyum mıknatıs + 3M VHB deliksiz montaj sistemli toptan seri ve özel üretim metal poster imalatı yapar.',
+            icon: 'Sparkles',
+            image: '/images/services/metal-tabelalar.webp',
+            images: ['/images/services/magnet-poster.jpg', '/images/showcase/metal-etiket.webp'],
+            seoTitle: 'Toptan ve Özel Üretim UV Metal Poster İmalatı | Veral (1983)',
+            seoDescription: '1200×1200 DPI UV baskı, 1,5 mm metal levha, N35 neodyum mıknatıs + 3M VHB deliksiz montaj. Bayi, ajans ve kurumsal projeler için toptan seri & özel üretim teklifi alın.',
+            features: [
+                { key: 'Baskı Teknolojisi', value: '1200×1200 DPI 4K UV + Çift Kat Mat Vernik' },
+                { key: 'Levha Kalınlığı', value: '1,5 mm endüstriyel metal levha' },
+                { key: 'Montaj Sistemi', value: 'N35 neodyum mıknatıs + 3M VHB deliksiz' },
+                { key: 'Üretim Modeli', value: 'Toptan seri ve özel ölçü / tasarım üretimi' }
+            ],
+            applicationAreas: ['Bayiler & Mağazalar', 'Kurumsal Promosyon & Ajanslar', 'Kafe / Otel / Ofis Dekorasyonu', 'Koleksiyon & Sanatçı Baskıları'],
+            slaText: 'Toptan Seri & Özel Üretim',
+            ctaTitle: 'Metal Poster İçin Yazılı Teklif Alın',
+            ctaLabel: 'Teklif Al',
+            order: 2,
+            isActive: true
+        },
+        {
             id: '1',
             slug: 'takvim-tenekesi',
             title: 'Takvim Tenekesi İmalatı',
-            shortDescription: 'Duvar takvimlerinin (özellikle gemici ve yapraklı blok takvimlerin) karton veya sert zeminlerine, üst veya alt kısımlarına geçirilen, takvimin duvarda dik ve düzgün durmasını sağlayan, kenarlarını koruyan ve asma deliği barındıran metal çıta / profil parçasıdır. Toptan / seri üretim.',
-            fullDescription: '40 yılı aşkın tecrübemizle, takvim yayıncıları ve matbaalar için yüksek kaliteli takvim tenekesi üretimi yapıyoruz. Farklı renk ve ölçü seçenekleriyle seri imalat kapasitemizle hizmetinizdeyiz.',
+            shortDescription: 'Duvar ve gemici takvimleri için askılı ve askısız, DIN EN 10202 normlu 31, 33 ve 48 cm toptan seri takvim tenekesi imalatı.',
+            fullDescription: '1983’ten beri İzmir Alsancak atölyemizde takvim yayıncıları ve matbaalar için 0,22–0,30 mm elektrolitik tenekeden yüksek kapasiteli seri takvim tenekesi üretimi yapıyoruz. Askılı ve askısız seçeneklerle Türkiye geneline sevkiyat sağlıyoruz.',
             icon: 'Calendar',
             image: '/images/services/takvim-tenekeleri-detay.webp',
             images: ['/images/services/takvim-tenekeleri.webp'],
-            seoTitle: 'Takvim Tenekesi İmalatı İzmir – Alsancak | Veral',
-            seoDescription: 'Takvim tenekesi imalatı İzmir Alsancak: 31, 33, 48 cm; askılı/askısız; 0.22–0.30 mm teneke. Matbaaya toptan teklif. Tel: 0507 165 13 15 Alsancak/Konak.',
+            seoTitle: 'Takvim Tenekesi İmalatı İzmir — Seri Üretim | Veral (1983)',
+            seoDescription: 'Takvim tenekesi imalatı İzmir Alsancak: 31, 33, 48 cm; askılı/askısız; 0,22–0,30 mm DIN EN 10202 teneke. Matbaa ve yayınevlerine toptan teklif: 0507 165 13 15.',
             features: [
                 { key: 'Kapasite', value: 'Günlük 50.000+ Adet' },
-                { key: 'Malzeme', value: '0.22 - 0.30mm Teneke' },
-                { key: 'Boylar', value: '31 / 33 / 48 cm' }
+                { key: 'Malzeme', value: '0,22 - 0,30 mm DIN EN 10202 Teneke' },
+                { key: 'Boylar', value: '31 / 33 / 48 cm ve özel ölçü' }
             ],
             applicationAreas: ['Matbaalar', 'Ajanslar', 'Yayınevleri'],
             slaText: 'Hızlı Termin Süresi',
             ctaTitle: 'Toptan Sipariş İçin Teklif Alın',
             ctaLabel: 'Teklif Al',
-            order: 1,
-            isActive: true
-        },
-        {
-            id: '2',
-            slug: 'dosya-teli',
-            title: 'Dosya Teli Üretimi',
-            shortDescription: 'Endüstriyel sınıf dayanıklı dosya teli imalatı. Toptan ve perakende.',
-            fullDescription: 'Arşivleme sistemleri ve dosya üreticileri için standart ve özel boylarda dosya teli üretimi yapıyoruz. Paslanmaz yapı ve yüksek esneklik dayanımı.',
-            icon: 'FileText',
-            image: '/images/services/dosya-teli-plastik-takim.webp',
-            images: [],
-            seoTitle: 'Dosya Teli İmalatı İzmir – Alsancak | Veral',
-            seoDescription: 'Dosya teli imalatı İzmir Alsancak: 14–24 cm ve akrep tel. Kırtasiye ile arşiv için toptan üretim; yazılı teklif alın. Tel: 0507 165 13 15 Alsancak/Konak.',
-            features: [
-                { key: 'Dayanıklılık', value: 'Paslanmaz Kaplama' },
-                { key: 'Ölçü', value: '14–24 cm ve akrep tel' }
-            ],
-            applicationAreas: ['Kırtasiye Sektörü', 'Arşiv Merkezleri', 'Dosya İmalatçıları'],
-            slaText: 'Stoktan Teslimat',
-            ctaTitle: 'Toplu Alım İçin Bize Ulaşın',
-            ctaLabel: 'İletişime Geç',
-            order: 2,
-            isActive: true
-        },
-        {
-            id: '3',
-            slug: 'tef-zili',
-            title: 'Tef Zili Üretimi',
-            shortDescription: 'Profesyonel tef zili imalatı. Akustik kalibrasyon ve özel metal alaşım.',
-            fullDescription: 'Müzik aleti üreticileri için yüksek akustik performanslı tef zili üretimi. Pirinç ve metal alaşım seçenekleriyle, altı köşe ve yuvarlak formlarda seri imalat.',
-            icon: 'Music',
-            image: '/images/services/tef-zili-38mm.webp',
-            images: [],
-            seoTitle: 'Tef Zili İmalatı İzmir – Alsancak | Veral',
-            seoDescription: 'Tef zili imalatı İzmir Alsancak: görünen çap 38 mm. Pirinç/metal alaşım; enstrüman üreticilerine seri pres tedariki. Tel: 0507 165 13 15 Alsancak/Konak.',
-            features: [
-                { key: 'Malzeme', value: 'Pirinç / Paslanmaz Metal' },
-                { key: 'Çap', value: '38 mm (yayınlanan)' }
-            ],
-            applicationAreas: ['Enstrüman Üreticileri', 'Darbuka Atölyeleri', 'Müzik Marketler'],
-            slaText: 'Yüksek Parlaklık Garantisi',
-            ctaTitle: 'Özel Öretim Talebi Oluşturun',
-            ctaLabel: 'Detay Al',
             order: 3,
             isActive: true
         },
         {
             id: '4',
             slug: 'miknatisli-magnet',
-            title: 'Mıknatıslı Magnet & Metal Poster',
-            shortDescription: 'UV baskılı dekoratif metal posterler ve güçlü mıknatıslı magnetler.',
-            fullDescription: 'Kişiye özel veya seri üretim mıknatıslı magnetler. 4K UV baskı teknolojisi ile metal yüzeylere kalıcı, solmayan görseller aktarıyoruz. Hem dekoratif hem kurumsal çözümler.',
+            title: 'Mıknatıslı Magnet & Kurumsal Metal Tabela',
+            shortDescription: 'Promosyon mıknatıslı magnetler, yönlendirme levhaları ve UV baskılı kurumsal metal tabelalar için toptan seri ve özel üretim.',
+            fullDescription: 'Kurumsal promosyon, marka görünürlüğü ve mekan yönlendirme projeleri için 1200 DPI UV baskılı mıknatıslı magnet ve endüstriyel metal tabela üretimi yapıyoruz. Seri metal poster koleksiyonları için özel üretim hattımızla entegre çalışır.',
             icon: 'Zap',
-            image: '/images/services/metal-tabelalar.webp',
-            images: [],
-            seoTitle: 'Mıknatıslı Magnet ve Metal Poster İzmir – Alsancak | Veral',
-            seoDescription: 'UV metal poster ve mıknatıslı magnet İzmir Alsancak. 1200 DPI UV baskı, neodimyum montaj; ölçüye göre yazılı teklif. Tel: 0507 165 13 15 Alsancak/Konak.',
+            image: '/images/services/magnet-poster.jpg',
+            images: ['/images/services/metal-tabelalar.webp', '/images/showcase/metal-etiket.webp'],
+            seoTitle: 'Mıknatıslı Magnet ve Kurumsal Metal Tabela İmalatı | Veral (1983)',
+            seoDescription: 'İzmir Alsancak’ta toptan mıknatıslı magnet ve UV baskılı kurumsal metal tabela imalatı. 1200 DPI UV baskı, neodimyum montaj; ölçüye göre yazılı teklif: 0507 165 13 15.',
             features: [
-                { key: 'Baskı', value: '1200 DPI UV' },
-                { key: 'Sistem', value: 'Mıknatıslı montaj' }
+                { key: 'Baskı', value: '1200 DPI UV + Mat Vernik' },
+                { key: 'Sistem', value: 'N35 neodimyum mıknatıs / kurumsal montaj' }
             ],
-            applicationAreas: ['Ev Dekorasyonu', 'Promosyon', 'Hediyelik Eşya'],
-            slaText: 'Ömür Boyu Renk Garantisi',
-            ctaTitle: 'Kendi Tasarımını Bastır',
-            ctaLabel: 'Şimdi Oluştur',
+            applicationAreas: ['Kurumsal Promosyon', 'Mekan & Ofis Tabelaları', 'Bayi Hediyelik Seri Üretim'],
+            slaText: 'Toptan Seri & Özel Üretim',
+            ctaTitle: 'Magnet & Tabela Teklifi Alın',
+            ctaLabel: 'Teklif Al',
             order: 4,
             isActive: true
         },
@@ -538,19 +542,19 @@ export const defaultContent: SiteContent = {
             id: '5',
             slug: 'giyotin-kesim',
             title: 'Giyotin Sac Kesim',
-            shortDescription: 'Alsancak atölyesinde giyotin sac ve teneke ebatlama. Proje ölçüsüne göre fason kesim.',
-            fullDescription: 'Alsancak atölyesinde giyotin sac ve teneke ebatlama yapılır. Proje ölçülerinize göre fason kesim planlanır ve teslim süresi teklifle birlikte yazılır.',
+            shortDescription: 'Alsancak atölyesinde CNC arka dayamalı giyotin sac ve teneke ebatlama. Proje ölçüsüne göre fason seri kesim.',
+            fullDescription: 'Alsancak atölyesinde 3.000 mm boya ve 0,15–3,00 mm kalınlığa kadar ±0,05 mm toleransla çapaksız giyotin sac ve teneke ebatlama yapılır. Teslim süresi yazılı teklifle netleştirilir.',
             icon: 'Scissors',
             image: '/images/services/giyotin-kesim.webp',
             images: [],
-            seoTitle: 'Giyotin Sac Kesim İzmir – Alsancak | Veral',
-            seoDescription: 'Giyotin sac kesim İzmir Alsancak: fason ebatlama, 3.000 mm boya kadar. Ölçü listesi sonrası teklif ve termin planı. Tel: 0507 165 13 15 Alsancak/Konak.',
+            seoTitle: 'Giyotin Sac Kesim İzmir — Fason Ebatlama | Veral (1983)',
+            seoDescription: 'Giyotin sac kesim İzmir Alsancak: ±0,05 mm toleransla 3.000 mm boya kadar fason ebatlama. Ölçü listesi ile yazılı teklif ve termin planı: 0507 165 13 15.',
             features: [
-                { key: 'Hizmet', value: 'Fason ebatlama' },
+                { key: 'Hizmet', value: 'Fason ebatlama (±0,05 mm)' },
                 { key: 'Boy', value: '3.000 mm’ye kadar' }
             ],
             applicationAreas: ['Sac işleme', 'Teneke ebatlama', 'Fason kesim'],
-            slaText: 'Ölçüye göre teklif',
+            slaText: 'Ölçüye göre yazılı teklif',
             ctaTitle: 'Kesim ölçüsü için teklif alın',
             ctaLabel: 'Teklif Al',
             order: 5,
@@ -560,33 +564,55 @@ export const defaultContent: SiteContent = {
             id: '6',
             slug: 'rulo-dilimleme',
             title: 'Rulo Sac Dilimleme',
-            shortDescription: 'Rulo sac dilimleme ve şerit açma. Üretim hattına uygun en ve boy.',
-            fullDescription: 'Rulo sac dilimleme ve şerit açma hizmeti. Üretim hatlarınıza uygun en ve boy planlamasıyla teslim edilir.',
+            shortDescription: 'Rulo sac, alüminyum ve bakır şerit dilimleme (slitting). Üretim hattına uygun en ve sarım.',
+            fullDescription: 'Dairesel çelik bıçaklı slitting hattımızda minimum 8 mm şerit eni ve ±0,08 mm toleransla rulo sac, alüminyum ve bakır şerit dilimleme hizmeti veriyoruz.',
             icon: 'Disc',
             image: '/images/services/rulo-dilimleme.webp',
             images: [],
-            seoTitle: 'Rulo Sac Dilimleme İzmir – Alsancak | Veral',
-            seoDescription: 'Rulo sac dilimleme İzmir Alsancak: şerit açma, min. 8 mm en. Alüminyum/bakır dilme talepleri bu hat üzerinden alınır. Tel: 0507 165 13 15 Alsancak/Konak.',
+            seoTitle: 'Rulo Sac Dilimleme İzmir — Şerit Açma | Veral (1983)',
+            seoDescription: 'Rulo sac dilimleme İzmir Alsancak: min. 8 mm en, ±0,08 mm tolerans. Sac, alüminyum ve bakır şerit dilme için yazılı teklif: 0507 165 13 15.',
             features: [
-                { key: 'Hizmet', value: 'Dilme ve sarım' },
+                { key: 'Hizmet', value: 'Dilme ve sarım (±0,08 mm)' },
                 { key: 'Min. şerit', value: '8 mm' }
             ],
-            applicationAreas: ['Şerit sac', 'Rulo dilme', 'Fason üretim'],
+            applicationAreas: ['Şerit sac', 'Alüminyum & bakır dilme', 'Fason seri üretim'],
             slaText: 'Teklif usulü termin',
             ctaTitle: 'Dilim ölçüsü için teklif alın',
             ctaLabel: 'Teklif Al',
             order: 6,
+            isActive: true
+        },
+        {
+            id: '3',
+            slug: 'tef-zili',
+            title: 'Tef Zili Üretimi',
+            shortDescription: 'Enstrüman üreticileri için 38 mm çaplı, pirinç ve metal alaşımlı seri pres tef zili imalatı.',
+            fullDescription: 'Müzik aleti üreticileri için yüksek akustik performanslı tef zili üretimi. Pirinç ve metal alaşım seçenekleriyle eksantrik pres hattımızda toptan seri imalat.',
+            icon: 'Music',
+            image: '/images/services/tef-zili-38mm.webp',
+            images: [],
+            seoTitle: 'Tef Zili İmalatı İzmir — 38 mm Seri Pres | Veral (1983)',
+            seoDescription: 'Tef zili imalatı İzmir Alsancak: 38 mm çap, pirinç/metal alaşım; enstrüman üreticilerine toptan seri pres tedariki. Yazılı teklif: 0507 165 13 15.',
+            features: [
+                { key: 'Malzeme', value: 'Pirinç / Paslanmaz Metal' },
+                { key: 'Çap', value: '38 mm (seri pres)' }
+            ],
+            applicationAreas: ['Enstrüman Üreticileri', 'Darbuka Atölyeleri', 'Müzik Market Toptancıları'],
+            slaText: 'Seri Pres İmalatı',
+            ctaTitle: 'Özel Üretim Talebi Oluşturun',
+            ctaLabel: 'Teklif Al',
+            order: 7,
             isActive: true
         }
     ],
 
     servicesPageHeader: {
         title: 'Üretim Hizmetlerimiz',
-        subtitle: 'Dosya teli, takvim tenekesi, tef zili ve metal poster — ölçüye göre.',
-        badge: 'Üretim hizmetleri',
-        intro: 'Seri imalat hatlarımızda ölçü ve miktar netleşir, termin konuşulur.',
-        ctaTitle: 'Toptan sipariş için teklif alın',
-        ctaDescription: 'Ölçü ve miktar bilgileriniz incelenir; 24 saat içinde fiyatlandırma iletilir.',
+        subtitle: 'Toptan dosya teli, özel üretim UV metal poster, takvim tenekesi, sac kesim ve torna — 1983’ten beri İzmir Alsancak.',
+        badge: 'Toptan Seri & Özel Üretim',
+        intro: 'Seri imalat hatlarımızda ölçü, malzeme ve adet netleşir; aynı gün yazılı teklif ve termin planı paylaşılır.',
+        ctaTitle: 'Toptan seri veya özel üretim için teklif alın',
+        ctaDescription: 'Ölçü ve adet bilgilerinizi iletin; aynı gün içinde yazılı teklif ve üretim terminini paylaşalım.',
         ctaButtonText: 'TEKLİF İSTE',
         ctaButtonLink: '/teklif-al',
     },
@@ -606,88 +632,88 @@ export const defaultContent: SiteContent = {
 
 
     // Hero
-    heroTitle: "ÖZEL & SERİ\nDOSYA TELİ",
-    heroSubtitle: "İzmir — toptan dosya teli ve metal imalat",
-    heroTagline: "0.30MM TENEKE // YÜKSEK ÇÖZÜNÜRLÜK // UV AKTARIM",
-    heroPrice: "199 TL",
-    heroImage: "https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=2574&auto=format&fit=crop",
+    heroTitle: "TOPTAN DOSYA TELİ\n& UV METAL POSTER",
+    heroSubtitle: "1983'ten beri İzmir Alsancak — toptan seri ve özel üretim",
+    heroTagline: "0,30 MM DOSYA TELİ // 1,5 MM METAL LEVHA // 1200 DPI UV BASKI",
+    heroPrice: "Yazılı Teklif",
+    heroImage: "/images/services/dosya-teli-plastik-takim.webp",
     heroImages: [
-        "https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=2574&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1524169358666-79f22c79745d?q=80&w=2670&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=2680&auto=format&fit=crop"
+        "/images/services/dosya-teli-plastik-takim.webp",
+        "/images/services/metal-tabelalar.webp",
+        "/images/services/takvim-tenekeleri-detay.webp"
     ],
     heroButton1Text: "Teklif Al",
     heroButton1Url: "/teklif-al",
-    heroButton2Text: "KATALOĞA GİT",
-    heroButton2Url: "/urunler",
-    heroProductLine: "Ölçü netleşir, termin konuşulur, sevkiyat planlanır.",
+    heroButton2Text: "ÜRETİM HATLARI",
+    heroButton2Url: "/hizmetler",
+    heroProductLine: "Toptan seri ve özel üretim: ölçü netleşir, termin konuşulur, Türkiye geneline sevkiyat planlanır.",
     heroStats: [
-        { value: "24-48s", label: "TESLİMAT" },
-        { value: "1.5mm", label: "METAL" },
-        { value: "4K UV", label: "BASKI" }
+        { value: "1983", label: "KURULUŞ" },
+        { value: "1.5mm", label: "METAL LEVHA" },
+        { value: "1200 DPI", label: "UV BASKI" }
     ],
 
     // Features
     featuresTitle: "METAL PROTOKOLÜ",
-    featuresSubtitle: "SANATIN EN DAYANIKLI HALİ. ENDÜSTRİYEL KALİTE.",
-    featuresExploreText: "Tüm Özellikleri Keşfet",
-    featuresExploreUrl: "/ozellikler",
+    featuresSubtitle: "TOPTAN SERİ VE ÖZEL ÜRETİMDE ENDÜSTRİYEL KALİTE.",
+    featuresExploreText: "Tüm Üretim Hatlarını Keşfet",
+    featuresExploreUrl: "/hizmetler",
     featureItems: [
         {
             title: "ENDÜSTRİYEL DAYANIKLILIK",
-            description: "1.5MM ARŞİVSEL SINIF ALÜMİNYUM ALAŞIM. YÜKSEK MEKANİK YÜK ALTINDA SIFIR DEFORMASYON.",
+            description: "1,5 MM ENDÜSTRİYEL METAL LEVHA. YÜKSEK RİJİTLİK VE ÇAPAKSIZ GİYOTİN KESİM KENARLARI.",
             tag: "DONANIM",
-            stats: "AL 1.5MM",
-            image: "/mountains.png"
+            stats: "1,5 MM METAL",
+            image: "/images/services/metal-tabelalar.webp"
         },
         {
-            title: "UV KALİBRASYON",
-            description: "CMYK+W HASSAS MÜREKKEP FÜZYONU. TERMAL KÜRLEME SÜRECİ 100+ YIL BÜTÜNLÜĞÜ SAĞLAR.",
+            title: "1200 DPI UV KALİBRASYON",
+            description: "PİEZOELEKTRİK UV BASKI VE ÇİFT KAT ÇİZİLMEZ MAT VERNİK İLE UZUN ÖMÜRLÜ RENK CANLILIĞI.",
             tag: "OPTİK",
-            stats: "100 YIL ARŞİVSEL",
-            image: "/nebula.png"
+            stats: "1200×1200 DPI",
+            image: "/images/services/magnet-poster.jpg"
         },
         {
-            title: "ÇEVRESEL DİRENÇ",
-            description: "IP68 EŞDEĞERİ SIZDIRMAZLIK. NEM, SU VE ENDÜSTRİYEL KİMYASALLARA KARŞI DİRENÇLİ.",
-            tag: "KORUMA",
-            stats: "IP68 DERECELİ",
-            image: "/waves.png"
+            title: "DELİKSİZ MANYETİK MONTAJ",
+            description: "N35 NEODYUM MIKNATIS VE 3M VHB TUTUCU SİSTEMİ İLE DUVARI DELMEDEN HIZLI KURULUM.",
+            tag: "MONTAJ",
+            stats: "N35 + 3M VHB",
+            image: "/images/showcase/metal-etiket.webp"
         }
     ],
 
     // Configurator
     configuratorTitle: "ÜRÜN YAPILANDIRICI",
-    configuratorInfoText: "İSTEĞE BAĞLI ÖZEL ÖLÇÜLER MEVCUTTUR",
+    configuratorInfoText: "TOPTAN SERİ VE İSTEĞE BAĞLI ÖZEL ÖLÇÜLER MEVCUTTUR",
 
     // Services
     serviceDetailFooterTitle: "DİĞER HİZMETLER",
     serviceDetailFooterDesc: "İlginizi çekebilecek diğer endüstriyel çözümlerimiz.",
     serviceDetailFooterLinkText: "TÜMÜNÜ GÖR",
     servicesTitle: "DİĞER OPERASYONLAR",
-    servicesSubtitle: "GÖRSEL EKRAN BİRİMLERİNİN ÖTESİNDEKİ GENİŞLETİLMİŞ ÜRETİM KABİLİYETLERİ.",
+    servicesSubtitle: "İZMİR ALSANCAK ATÖLYEMİZDE TOPTAN SERİ VE ÖZEL ÜRETİM KABİLİYETLERİ.",
     servicesExploreText: "Tüm Hizmetleri Gör",
     servicesExploreUrl: "/hizmetler",
     serviceItems: [
         {
-            title: "TAKVİM TENEKESİ & DOSYA TELİ",
-            description: "SERİ TAKVİM TENEKESİ VE DOSYA TELİ İMALATI. İZMİR MERKEZLİ TÜRKİYE GENELİ SEVKİYAT.",
-            image: "/images/production/teneke.jpg",
-            features: ["HASSAS KESİM", "KOROZYON DİRENÇLİ", "TOPLU ÜRETİM"],
-            exploreUrl: "/hizmetler/takvim-tenekesi"
+            title: "DOSYA TELİ & TAKVİM TENEKESİ",
+            description: "PLASTİK/METAL TAKIM DOSYA TELİ (14–24 CM, AKREP TEL) VE SERİ TAKVİM TENEKESİ İMALATI. TÜRKİYE GENELİ SEVKİYAT.",
+            image: "/images/services/dosya-teli-plastik-takim.webp",
+            features: ["14–24 CM & AKREP TEL", "0,30 MM SAC", "TOPTAN SERİ ÜRETİM"],
+            exploreUrl: "/hizmetler/dosya-teli"
         },
         {
-            title: "METAL POSTER & MAGNET",
-            description: "4K UV BASKILI METAL POSTERLER VE MIKNATISLI MAGNET ÜRETİMİ. ÖMÜR BOYU DAYANIKLI RENKLER.",
-            image: "/images/production/poster.jpg",
-            features: ["UV BASKI", "MIKNATISLI SİSTEM", "KİŞİYE ÖZEL"],
-            exploreUrl: "/urunler"
+            title: "UV METAL POSTER & MAGNET",
+            description: "1200×1200 DPI UV BASKILI 1,5 MM METAL POSTER VE MIKNATISLI MAGNET. BAYİ VE KURUMSAL TOPTAN SERİ & ÖZEL ÜRETİM.",
+            image: "/images/services/metal-tabelalar.webp",
+            features: ["1200 DPI UV BASKI", "N35 + 3M VHB", "ÖZEL & SERİ ÜRETİM"],
+            exploreUrl: "/hizmetler/metal-poster"
         },
         {
-            title: "TEF ZİLİ & METAL AKSESUAR",
-            description: "PROFESYONEL TEF ZİLİ İMALATI VE ÖZEL METAL AKSESUAR ÇÖZÜMLERİ. AKUSTİK KALİTE.",
-            image: "/images/production/tef.jpg",
-            features: ["ALTI KÖŞE ZİL", "PİRİNÇ / METAL", "ÖZEL KAPLAMA"],
+            title: "TEF ZİLİ & SAC İŞLEME",
+            description: "38 MM TEF ZİLİ PRES İMALATI, GİYOTİN SAC KESİM VE RULO DİLİMLEME ÇÖZÜMLERİ.",
+            image: "/images/services/tef-zili-38mm.webp",
+            features: ["38 MM TEF ZİLİ", "±0,05 MM KESİM", "TOPTAN TEDARİK"],
             exploreUrl: "/hizmetler/tef-zili"
         }
     ],
@@ -695,13 +721,13 @@ export const defaultContent: SiteContent = {
     // FAQ
     faqTitle: "SİSTEM KILAVUZU",
     faqItems: [
-        { question: "MALZEME ÖZELLİKLERİ?", answer: "1.5MM ENDÜSTRİYEL SINIF ALÜMİNYUM PLAKALAR KULLANIYORUZ. RİJİT YAPIDAN ÖDÜN VERMİYORUZ." },
-        { question: "BASKI ÖMRÜ?", answer: "İÇ MEKAN İÇİN 100+ YIL ÖMÜRLÜ ARŞİVSEL UV MÜREKKEPLER. SU GEÇİRMEZ. ÇİZİLMEYE DAYANIKLI." },
-        { question: "ÖZEL TASARIMLAR?", answer: "EVET. KİŞİSEL ÜRETİM İÇİN WHATSAPP TERMİNALİ ÜZERİNDEN ÖZEL VERİ GÖNDEREBİLİRSİNİZ." },
+        { question: "MALZEME ÖZELLİKLERİ?", answer: "METAL POSTERLERDE 1,5 MM ENDÜSTRİYEL METAL LEVHA; DOSYA TELLERİNDE 0,30 MM KOROZYON DİRENÇLİ SAC KULLANIYORUZ." },
+        { question: "BASKI ÖMRÜ?", answer: "1200×1200 DPI UV BASKI VE ÇİFT KAT ÇİZİLMEZ MAT VERNİK İLE İÇ VE DIŞ MEKAN KULLANIMINA UYGUN YÜKSEK DAYANIM." },
+        { question: "TOPTAN SERİ VE ÖZEL ÜRETİM?", answer: "EVET. ÖLÇÜ, ADET VE TASARIM DOSYANIZI WHATSAPP VEYA TEKLİF FORMUNDAN İLETEREK YAZILI TEKLİF ALABİLİRSİNİZ." },
     ],
 
     // Footer
-    footerCompanyName: "VERAL TORNA & TENEKE // TİCARET",
+    footerCompanyName: "Veral Torna & Teneke Ticaret",
     footerAddress: "1471 Sokak No:12/A\nAlsancak / İzmir\nTÜRKİYE",
     footerPhone: "0507 165 13 15",
     footerEmail: "veraltornatic@hotmail.com",
@@ -713,25 +739,25 @@ export const defaultContent: SiteContent = {
 
     // WhatsApp
     whatsappNumber: "905071651315",
-    whatsappMessage: "Merhaba, ürünleriniz hakkında bilgi almak istiyorum.",
+    whatsappMessage: "Merhaba, toptan seri veya özel üretim için teklif almak istiyorum.",
 
     // About Page
     aboutTitle: "1983'ten Beri Darağaç'tayız",
     aboutSubtitle: "Baba Yadigârı Atölyemizde, Esnaf Kültürüyle Üretiyoruz.",
-    aboutContent: "Hikâyemiz 1983 yılında, İzmir Alsancak’ın o meşhur Darağaç sokaklarında başladı. Aile büyüklerimizden devraldığımız atölyemizde, o günkü esnaf kültürü ve dürüstlük neyse bugün de aynı heyecanla çalışmaya devam ediyoruz.\n\nGeçen 40 yılda çok şey değişti ama bizim işimize olan bakışımız hiç değişmedi. Eskinin o titiz el işçiliğini, bugünün modern imkanlarıyla birleştirerek metal ve teneke üzerine çözümler üretiyoruz. Bizim için asıl mesele, söz verdiğimiz kaliteyi bozmamak ve kapımızdan çıkan her işin arkasında durabilmektir.\n\nİster özel bir tasarım olsun, ister kurumsal bir üretim; atölyemize giren her talebi kendi işimiz gibi görüyor, Alsancak’ın o köklü dükkan ruhunu yaşatıyoruz.",
-    aboutImage: "/about-image.png",
+    aboutContent: "Hikâyemiz 1983 yılında, İzmir Alsancak’ın o meşhur Darağaç sokaklarında başladı. Aile büyüklerimizden devraldığımız atölyemizde, o günkü esnaf kültürü ve dürüstlük neyse bugün de aynı heyecanla çalışmaya devam ediyoruz.\n\nGeçen 40 yılda çok şey değişti ama bizim işimize olan bakışımız hiç değişmedi. Eskinin o titiz el işçiliğini, bugünün modern imkanlarıyla birleştirerek metal ve teneke üzerine çözümler üretiyoruz. Bizim için asıl mesele, söz verdiğimiz kaliteyi bozmamak ve kapımızdan çıkan her işin arkasında durabilmektir.\n\nİster özel bir tasarım olsun, ister kurumsal bir seri üretim; atölyemize giren her talebi kendi işimiz gibi görüyor, Alsancak’ın o köklü dükkan ruhunu yaşatıyoruz.",
+    aboutImage: "/images/veral-atolye-kepenk.webp",
     aboutStats: [
-        { label: "Yıllık Deneyim", value: "5+" },
-        { label: "Mutlu Müşteri", value: "1000+" },
-        { label: "Ürün Çeşidi", value: "500+" }
+        { label: "Yıllık Deneyim", value: "40+ Yıl" },
+        { label: "Kuruluş Yılı", value: "1983" },
+        { label: "Sevkiyat Ağı", value: "81 İl" }
     ],
     aboutExploreText: "Hikayemizi Keşfet",
     aboutExploreUrl: "/hakkimizda",
     milestones: [
         {
-            year: "1980",
+            year: "1983",
             title: "Temeller",
-            desc: "İzmir Alsancak’ta torna ve metal işleme atölyesinin kuruluşu.",
+            desc: "İzmir Alsancak’ta Veral Torna & Teneke Ticaret atölyesinin kuruluşu.",
             icon: "Factory"
         },
         {
@@ -749,49 +775,49 @@ export const defaultContent: SiteContent = {
         {
             year: "2024",
             title: "3. Nesil & Dijitalleşme",
-            desc: "UV baskı teknolojisi ve küresel pazarlar için endüstriyel arşiv sisteminin lansmanı.",
+            desc: "1200 DPI UV metal poster baskı hattı ve Türkiye geneli B2B seri üretim altyapısı.",
             icon: "Award"
         }
     ],
 
     // Products Page
     productsPageTitle: "ÜRÜN KATALOĞU",
-    productsPageSubtitle: "TÜM METAL POSTER KOLEKSİYONUMUZU KEŞFEDİN",
+    productsPageSubtitle: "TOPTAN SERİ VE ÖZEL ÜRETİM METAL POSTER & ENDÜSTRİYEL ÜRÜNLER",
     productsPageIntroLabel: "Sistem: Katalog Çıktısı",
-    productsPageBackgroundImage: "", // Default empty to use CSS gradient/fallback
+    productsPageBackgroundImage: "/images/site-pattern.webp",
     productsExploreText: "Tüm Ürünleri Gör",
     productsExploreUrl: "/urunler",
 
     // Blog Page
-    blogPageTitle: "BLOG & HABERLER",
-    blogPageSubtitle: "EN SON GELİŞMELER VE MAKALELER",
+    blogPageTitle: "BLOG & TEKNİK RAPORLAR",
+    blogPageSubtitle: "DOSYA TELİ, UV METAL POSTER VE TENEKE İMALATI REHBERLERİ",
 
     // Metal Showcase
-    metalShowcaseTitle: "Metal Art Atelier",
-    metalShowcaseSubtitle: "Endüstriyel kalite. Sanatsal tasarım. Tel, etiket ve mıknatıs çözümlerinde güvenilir partneriniz.",
-    metalShowcaseHeroImage: "",
+    metalShowcaseTitle: "Veral Torna & Teneke",
+    metalShowcaseSubtitle: "1983'ten beri İzmir Alsancak'ta dosya teli, UV metal poster, takvim tenekesi ve özel metal imalat.",
+    metalShowcaseHeroImage: "/images/site-pattern.webp",
     metalShowcaseTrustBadges: [
-        { icon: "Factory", text: "Seri İmalat" },
-        { icon: "Clock", text: "24s Teklif" },
-        { icon: "PackageCheck", text: "Toptan MOQ" },
+        { icon: "Factory", text: "1983'ten Beri Seri İmalat" },
+        { icon: "Clock", text: "Aynı Gün Yazılı Teklif" },
+        { icon: "PackageCheck", text: "Toptan Seri & Özel Üretim" },
     ],
     metalShowcaseItems: [
         {
             title: "DOSYA TELİ",
-            desc: "ENDÜSTRİYEL SINIF SAC TEL. YÜKSEK GERİLİM DİRENCİ VE HASSAS BÜKÜM.",
-            image: "/images/showcase/dosya-teli.jpg",
+            desc: "PLASTİK & METAL TAKIM (14–24 CM) VE AKREP TEL. 0,30 MM SAC, 80 MM A4 STANDART UYUM.",
+            image: "/images/showcase/dosya-teli.webp",
             category: "ÜRETİM // 001"
         },
         {
-            title: "TEF ZİLİ",
-            desc: "PASLANMAZ METAL ALAŞIM. KUSURSUZ AKUSTİK VE FORM KORUMA.",
-            image: "/images/showcase/tef-zili.jpg",
+            title: "UV METAL POSTER",
+            desc: "1200×1200 DPI UV BASKI, 1,5 MM METAL LEVHA, N35 NEODYUM + 3M VHB DELİKSİZ MONTAJ.",
+            image: "/images/services/metal-tabelalar.webp",
             category: "ÜRETİM // 002"
         },
         {
-            title: "METAL ETİKET",
-            desc: "LAZER KESİM ŞERİTLER. KOROZYON DİRENCİ VE YÜKSEK OKUNABİLİRLİK.",
-            image: "/images/showcase/metal-etiket.jpg",
+            title: "TEF ZİLİ & METAL ETİKET",
+            desc: "38 MM SERİ PRES TEF ZİLİ VE KURUMSAL UV BASKILI METAL PLAKA ÇÖZÜMLERİ.",
+            image: "/images/showcase/metal-etiket.webp",
             category: "ÜRETİM // 003"
         }
     ],
@@ -869,18 +895,18 @@ export const defaultContent: SiteContent = {
     contactSubtitle: "ERİŞİN",
     contactDescription: "TEKNİK DESTEK VE ÖZEL PROJELER İÇİN OPERASYON MERKEZİ.",
     contactItems: [
-        { icon: "PackageCheck", title: "İADE", desc: "14 GÜN KOŞULSUZ İADE POLİTİKASI" },
+        { icon: "PackageCheck", title: "NUMUNE & KALİTE", desc: "SERİ ÜRETİM ÖNCESİ NUMUNE ONAYI" },
         { icon: "Phone", title: "TELEFON", desc: "0507 165 13 15" },
-        { icon: "Mail", title: "E-POSTA", desc: "support@metalposter.co" },
-        { icon: "MessageCircle", title: "WHATSAPP", desc: "ANLIK OPERASYON HATTI", color: "text-[#D4AF37]" }
+        { icon: "Mail", title: "E-POSTA", desc: "veraltornatic@hotmail.com" },
+        { icon: "MessageCircle", title: "WHATSAPP", desc: "ANLIK TEKLİF & OPERASYON HATTI", color: "text-[#D4AF37]" }
     ],
     inquiryTitle: "Özel Sipariş Sorgulama",
     inquiryDescription: "Mevcut siparişlerinizle ilgili durum takibi yapabilir veya kurumsal projeleriniz için özel teklif isteyebilirsiniz.",
 
     serviceStats: [
-        { value: "±0.01mm", label: "Hassasiyet Toleransı" },
-        { value: "24 Saat", label: "Teklif Dönüş Süresi" },
-        { value: "15+ Yıl", label: "Sektör Deneyimi" }
+        { value: "±0.05mm", label: "Kesim Hassasiyeti" },
+        { value: "Aynı Gün", label: "Yazılı Teklif Dönüşü" },
+        { value: "1983", label: "İzmir Alsancak Kuruluş" }
     ],
 
     // Legal
@@ -902,13 +928,13 @@ export const defaultContent: SiteContent = {
     productCategories: [
         {
             id: "cat_4",
-            title: "Dosya Teli",
+            title: "Toptan Dosya Teli",
             slug: "dosya-teli",
-            description: "Endüstriyel sınıf, yüksek dayanımlı metal dosya telleri ve mekanizmaları.",
+            description: "Plastik takım, metal takım (14–24 cm) ve akrep tel serilerinde toptan seri dosya teli imalatı.",
             coverImage: "/images/showcase/dosya-teli.webp",
             icon: "FileText",
-            seoTitle: "Dosya Teli Üretimi ve Toptan Satış | VERAL",
-            seoDescription: "Kırtasiye ve arşiv sistemleri için yüksek kaliteli, dayanıklı metal dosya telleri.",
+            seoTitle: "Toptan Dosya Teli İmalatı — Plastik & Metal Takım, Akrep Tel | Veral",
+            seoDescription: "1983’ten beri İzmir Alsancak’ta kırtasiye ve arşiv sistemleri için plastik takım, metal takım (14–24 cm) ve akrep tel toptan dosya teli imalatı.",
             ctaLabel: "Detayları Gör",
             ctaLink: "/hizmetler/dosya-teli",
             isFeatured: true,
@@ -916,15 +942,15 @@ export const defaultContent: SiteContent = {
         },
         {
             id: "cat_1",
-            title: "Metal Tablolar",
-            slug: "metal-tablolar",
-            description: "Yüksek çözünürlüklü UV baskı ile üretilen dekoratif metal tablolar.",
-            coverImage: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?q=80&w=1000",
+            title: "UV Metal Poster",
+            slug: "metal-poster",
+            description: "1200×1200 DPI UV baskılı, 1,5 mm metal levha ve N35 neodyum + 3M VHB deliksiz montajlı toptan seri ve özel üretim metal poster.",
+            coverImage: "/images/services/metal-tabelalar.webp",
             icon: "Frame",
-            seoTitle: "Metal Tablo Modelleri - VERAL",
-            seoDescription: "En şık metal tablo modellerini keşfedin.",
-            ctaLabel: "Tabloları İncele",
-            ctaLink: "/urunler?cat=metal-tablolar",
+            seoTitle: "Toptan ve Özel Üretim UV Metal Poster İmalatı | Veral (1983)",
+            seoDescription: "Bayiler, reklam ajansları, kafe/otel/ofis projeleri ve sanatçılar için 1200×1200 DPI UV metal poster toptan seri ve özel üretim.",
+            ctaLabel: "Detayları Gör",
+            ctaLink: "/hizmetler/metal-poster",
             isFeatured: true,
             order: 2
         },
@@ -932,11 +958,11 @@ export const defaultContent: SiteContent = {
             id: "cat_5",
             title: "Takvim Tenekesi",
             slug: "takvim-tenekesi",
-            description: "Matbaalar ve ajanslar için seri üretim, özel ölçü ve renklerde takvim tenekeleri.",
+            description: "Matbaalar ve yayınevleri için 31, 33, 48 cm askılı/askısız seri takvim tenekesi imalatı.",
             coverImage: "/images/showcase/takvim-tenekesi.webp",
             icon: "Calendar",
-            seoTitle: "Takvim Tenekesi İmalatı | VERAL",
-            seoDescription: "Toptan takvim tenekesi üretimi. Yüksek kapasiteli seri imalat ve Türkiye geneli sevkiyat.",
+            seoTitle: "Takvim Tenekesi İmalatı | Veral (1983)",
+            seoDescription: "Toptan takvim tenekesi üretimi. Günlük 50.000+ adet kapasite ve Türkiye geneli sevkiyat.",
             ctaLabel: "Detayları Gör",
             ctaLink: "/hizmetler/takvim-tenekesi",
             isFeatured: true,
@@ -944,27 +970,27 @@ export const defaultContent: SiteContent = {
         },
         {
             id: "cat_2",
-            title: "Teneke Ürünler",
-            slug: "teneke-urunler",
-            description: "Retro ve endüstriyel tarzda teneke kutu ve levha çözümleri.",
-            coverImage: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=1000",
+            title: "Sac Kesim & Dilimleme",
+            slug: "giyotin-kesim",
+            description: "±0,05 mm toleranslı CNC giyotin sac kesim ve minimum 8 mm rulo şerit dilimleme.",
+            coverImage: "/images/services/giyotin-kesim.webp",
             icon: "Box",
-            seoTitle: "Teneke Kutu ve Levha - VERAL",
-            seoDescription: "Özel üretim teneke kutu ve levha modelleri.",
-            ctaLabel: "Tenekeleri Gör",
-            ctaLink: "/urunler?cat=teneke-urunler",
+            seoTitle: "Giyotin Sac Kesim ve Rulo Dilimleme | Veral (1983)",
+            seoDescription: "İzmir Alsancak atölyesinde fason giyotin sac kesim ve rulo şerit dilimleme hizmetleri.",
+            ctaLabel: "Detayları Gör",
+            ctaLink: "/hizmetler/giyotin-kesim",
             isFeatured: true,
             order: 4
         },
         {
             id: "cat_3",
-            title: "Özel Üretim",
+            title: "Özel Üretim & Torna",
             slug: "ozel-uretim",
-            description: "Kurumsal ve kişisel projeleriniz için özel metal çözümleri.",
-            coverImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000",
+            description: "Kurumsal ve endüstriyel projeleriniz için fason torna, pres ve özel metal çözümleri.",
+            coverImage: "/images/services/rulo-dilimleme.webp",
             icon: "Settings",
-            seoTitle: "Özel Metal Üretim - VERAL",
-            seoDescription: "Projenize özel metal üretim hizmetleri.",
+            seoTitle: "Özel Metal Üretim & Torna | Veral (1983)",
+            seoDescription: "Projenize özel metal üretim, yedek parça ve seri imalat hizmetleri.",
             ctaLabel: "Teklif İste",
             ctaLink: "/teklif-al",
             isFeatured: false,

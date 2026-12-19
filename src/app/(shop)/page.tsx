@@ -5,7 +5,7 @@ import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSchema } from "@/components/seo/FAQSchema";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
-import { absUrl, SITE_HOURS_LABEL, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import { absUrl, SITE_HOURS_LABEL, SITE_ORIGIN } from "@/lib/site";
 import { AtolyeHero } from "@/components/atolye/AtolyeHero";
 import { ProductGroupsSection } from "@/components/atolye/ProductGroupsSection";
 import { AboutTrustBand } from "@/components/atolye/AboutTrustBand";
@@ -13,29 +13,32 @@ import { ProcessSteps } from "@/components/atolye/ProcessSteps";
 import { ProductionModelBand } from "@/components/atolye/ProductionModelBand";
 import { SectionHeading } from "@/components/atolye/SectionHeading";
 import { CtaBand } from "@/components/atolye/CtaBand";
-import { HomeFaqBand } from "@/components/atolye/HomeFaqBand";
+import { HomeFaqBand, HOME_FAQS } from "@/components/atolye/HomeFaqBand";
+
+const ORG_ID = `${SITE_ORIGIN}/#organization`;
 
 export const metadata: Metadata = {
     title: {
-        absolute: "İzmir Dosya Teli ve Takvim Tenekesi İmalatı | Veral Alsancak",
+        absolute: "Toptan Dosya Teli & UV Metal Poster İmalatı | Veral (1983)",
     },
     description:
-        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, sac kesim ve UV metal levha. Teklif için yazın.",
+        "1983'ten beri İzmir Alsancak'ta toptan dosya teli (14–24 cm, akrep tel), özel üretim UV metal poster ve takvim tenekesi imalatı. Yazılı teklif & WhatsApp.",
     keywords: [
-        "izmir dosya teli",
         "toptan dosya teli imalatı",
+        "dosya teli metal",
+        "toptan metal poster",
+        "özel üretim UV metal poster",
         "takvim tenekesi üreticisi",
-        "alsancak metal imalat",
-        "veral teneke ticaret",
-        "uv metal poster izmir",
+        "izmir alsancak metal imalat",
+        "veral torna teneke ticaret",
     ],
     alternates: {
         canonical: absUrl("/"),
     },
     openGraph: {
-        title: "İzmir Alsancak Dosya Teli ve Teneke İmalatı | Veral",
+        title: "Toptan Dosya Teli & UV Metal Poster İmalatı | Veral (1983)",
         description:
-            "Toptan dosya teli, takvim tenekesi ve metal imalat — İzmir Alsancak atölyesinden Türkiye geneline sevkiyat.",
+            "1983'ten beri İzmir Alsancak'ta toptan seri ve özel üretim dosya teli, 1200 DPI UV metal poster, takvim tenekesi ve sac işleme. Türkiye geneline sevkiyat.",
         url: absUrl("/"),
         siteName: "Veral Torna & Teneke Ticaret",
         locale: "tr_TR",
@@ -45,67 +48,60 @@ export const metadata: Metadata = {
                 url: "/images/services/dosya-teli-plastik-takim.webp",
                 width: 1200,
                 height: 900,
-                alt: "Veral dosya telleri, Alsancak atölyesi",
+                alt: "Veral Torna & Teneke Ticaret toptan dosya teli imalatı — plastik takım 14, 15, 17, 21, 24 cm ve akrep tel serisi",
             },
         ],
     },
 };
 
-const homeFaqs = [
-    {
-        question: "İzmir'de toptan dosya teli imalatı nerede yapılır?",
-        answer: "Veral Torna & Teneke Ticaret, İzmir Alsancak 1471 Sokak No:12/A adresindeki atölyesinde toptan dosya teli imalatı yapar.",
-    },
-    {
-        question: "Takvim tenekesi siparişi nasıl verilir?",
-        answer: "Ölçü, adet ve askılı/askısız tercihinizi teklif formundan veya WhatsApp üzerinden iletin; yazılı fiyat ve termin bildirilir.",
-    },
-    {
-        question: "Mıknatıslı metal posterler nasıl monte edilir?",
-        answer: "Duvara yapıştırılan manyetik tutucu ped ile çivi çakmadan asılır; kafe, ofis ve dekorasyon projelerine uygundur.",
-    },
-    {
-        question: "İzmir dışına sevkiyat yapıyor musunuz?",
-        answer: "Evet, Alsancak atölyesinden Türkiye geneline kargo veya ambar ile toptan sevkiyat yapılır.",
-    },
-];
-
 const homeProductionRows = [
     {
-        area: "Dosya Teli İmalatı",
+        area: "Toptan Dosya Teli İmalatı",
         href: "/hizmetler/dosya-teli",
-        scope: "Kırtasiye, arşiv ve dosya üreticileri için toptan dosya teli üretimi",
-        orderModel: "Toptan / seri — Türkiye geneline sevkiyat",
+        scope: "Plastik takım, metal takım (14–24 cm) ve akrep tel; kırtasiye, klasör ve arşiv tedariki",
+        orderModel: "Toptan seri & özel ölçü — Türkiye geneline sevkiyat",
+    },
+    {
+        area: "UV Metal Poster İmalatı",
+        href: "/hizmetler/metal-poster",
+        scope: "1200×1200 DPI UV baskı, 1,5 mm metal levha, çizilmez mat vernik, N35 neodyum + 3M VHB montaj",
+        orderModel: "Bayi, ajans ve kurumsal projelere toptan seri & özel üretim",
     },
     {
         area: "Takvim Tenekesi",
         href: "/hizmetler/takvim-tenekesi",
-        scope: "Duvar ve gemici takvimleri için askılı ve askısız teneke çıta imalatı",
+        scope: "Duvar ve gemici takvimleri için 31, 33, 48 cm askılı/askısız DIN EN 10202 teneke çıta",
         orderModel: "Matbaa ve yayınevlerine teklif usulü seri üretim",
+    },
+    {
+        area: "Mıknatıslı Magnet & Metal Tabela",
+        href: "/hizmetler/miknatisli-magnet",
+        scope: "Promosyon magnetler, kurumsal yönlendirme ve endüstriyel UV metal tabelalar",
+        orderModel: "Seri veya projeye özel — yazılı teklif usulü",
     },
     {
         area: "Giyotin Sac Kesim",
         href: "/hizmetler/giyotin-kesim",
-        scope: "Proje ölçülerine göre fason sac ve teneke ebatlama",
-        orderModel: "Ölçüye özel fason kesim — Alsancak / İzmir",
+        scope: "3.000 mm boya kadar ±0,05 mm toleranslı çapaksız fason sac ve teneke ebatlama",
+        orderModel: "Ölçü listesine göre fason kesim — Alsancak / İzmir",
     },
     {
         area: "Rulo, Alüminyum ve Bakır Dilimleme",
         href: "/hizmetler/rulo-dilimleme",
-        scope: "Rulo sac dilimleme, şerit açma; alüminyum ve bakır şerit ebatlama",
-        orderModel: "Ölçü ve en bilgisi teklifte netleşir",
+        scope: "Minimum 8 mm şerit genişliğinde ±0,08 mm toleranslı rulo sac, alüminyum ve bakır dilme",
+        orderModel: "Ölçü ve en bilgisi yazılı teklifte netleşir",
     },
     {
         area: "Tef Zili İmalatı",
         href: "/hizmetler/tef-zili",
-        scope: "Müzik aleti üreticileri için tef zili ve metal pul seri pres imalatı",
-        orderModel: "Toptan tedarik — teklif usulü",
+        scope: "Müzik aleti üreticileri için 38 mm çaplı pirinç ve metal alaşımlı seri pres tef zili",
+        orderModel: "Toptan seri tedarik — yazılı teklif usulü",
     },
     {
-        area: "UV Baskılı Metal Levha",
-        href: "/hizmetler/miknatisli-magnet",
-        scope: "Mıknatıslı metal poster ve kurumsal tabela üretimi",
-        orderModel: "Seri veya özel proje — teklif usulü",
+        area: "Torna & Yedek Parça İmalatı",
+        href: "/hizmetler/torna",
+        scope: "Yedek parça, kalıp, tamir, Heli-Coil ve hidrolik pres işleme (1983'ten beri)",
+        orderModel: "Numune veya teknik resme göre özel üretim",
     },
 ];
 
@@ -114,11 +110,11 @@ const websiteSchema = {
     "@type": "WebSite",
     "@id": `${SITE_ORIGIN}/#website`,
     url: SITE_ORIGIN,
-    name: SITE_NAME,
-    alternateName: "Veral Torna & Teneke Ticaret",
+    name: "Veral Torna & Teneke Ticaret",
+    alternateName: ["Veral Teneke Ticaret", "Veral Alsancak"],
     inLanguage: "tr-TR",
     publisher: {
-        "@id": `${SITE_ORIGIN}/#atolye`,
+        "@id": ORG_ID,
     },
 };
 
@@ -141,28 +137,29 @@ const webPageSchema = {
     "@type": "WebPage",
     "@id": `${SITE_ORIGIN}/#webpage`,
     url: SITE_ORIGIN,
-    name: "İzmir Dosya Teli ve Takvim Tenekesi İmalatı | Veral Alsancak",
+    name: "Toptan Dosya Teli & UV Metal Poster İmalatı | Veral (1983)",
     description:
-        "İzmir Alsancak atölyesinde dosya teli, takvim tenekesi, tef zili, sac kesim ve UV metal levha. Teklif için yazın.",
+        "1983'ten beri İzmir Alsancak'ta toptan dosya teli (14–24 cm, akrep tel), özel üretim UV metal poster ve takvim tenekesi imalatı. Yazılı teklif & WhatsApp.",
     inLanguage: "tr-TR",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-19",
     isPartOf: {
         "@id": `${SITE_ORIGIN}/#website`,
     },
     about: {
-        "@id": `${SITE_ORIGIN}/#atolye`,
+        "@id": ORG_ID,
     },
     author: {
         "@type": "Person",
         "@id": `${absUrl("/yazar/oguzcan-veral")}#person`,
         name: "Oğuzcan Veral",
-        jobTitle: "Atölye sahibi",
+        jobTitle: "İmalat Direktörü ve Atölye Sahibi",
         url: absUrl("/yazar/oguzcan-veral"),
     },
     publisher: {
         "@type": "Organization",
-        "@id": `${SITE_ORIGIN}/#atolye`,
+        "@id": ORG_ID,
         name: "Veral Torna & Teneke Ticaret",
+        foundingDate: "1983",
         url: SITE_ORIGIN,
         logo: {
             "@type": "ImageObject",
@@ -176,9 +173,13 @@ const webPageSchema = {
 
 export default function ShopHomePage() {
     return (
-        <main id="icerik" className="home-page min-h-screen bg-atl-bg pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-atl-text lg:pb-0" style={{ backgroundColor: "#121110", color: "#ece6da" }}>
+        <main
+            id="icerik"
+            className="home-page min-h-screen bg-atl-bg pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-atl-text lg:pb-0"
+            style={{ backgroundColor: "#121110", color: "#ece6da" }}
+        >
             <LocalBusinessSchema />
-            <FAQSchema items={homeFaqs} />
+            <FAQSchema items={HOME_FAQS} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -204,14 +205,14 @@ export default function ShopHomePage() {
                 <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-12">
                     <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 md:flex-row md:items-end">
                         <SectionHeading
-                            eyebrow="Üretim özeti"
+                            eyebrow="1983'ten beri üretim özeti"
                             title="İzmir Alsancak atölye üretim alanları"
-                            description="Mevcut hatlarımızda yürütülen toptan, seri ve fason metal işleme alanları."
+                            description="Dosya teli ve UV metal poster başta olmak üzere mevcut hatlarımızda yürütülen toptan seri, özel üretim ve fason metal işleme alanları."
                         />
                         <p className="font-mono text-xs text-atl-muted">
                             Güncelleme:{" "}
-                            <time dateTime="2026-11-25" className="text-atl-brass-light">
-                                25 Kasım 2026
+                            <time dateTime="2026-12-19" className="text-atl-brass-light">
+                                19 Aralık 2026
                             </time>
                         </p>
                     </div>
@@ -236,7 +237,10 @@ export default function ShopHomePage() {
                             <tbody className="divide-y divide-atl-line">
                                 {homeProductionRows.map((row) => (
                                     <tr key={row.href} className="transition-colors hover:bg-atl-lift/60">
-                                        <th scope="row" className="whitespace-nowrap px-4 py-4 font-sans font-semibold text-atl-text sm:px-6">
+                                        <th
+                                            scope="row"
+                                            className="whitespace-nowrap px-4 py-4 font-sans font-semibold text-atl-text sm:px-6"
+                                        >
                                             <Link
                                                 href={row.href}
                                                 className="text-atl-brass-light underline-offset-4 transition-colors hover:text-atl-text hover:underline"
@@ -252,15 +256,15 @@ export default function ShopHomePage() {
                         </table>
                     </div>
                     <p className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-atl-muted">
-                        <span>Atölye: 1471 Sokak No:12/A, Alsancak / İzmir · {SITE_HOURS_LABEL}</span>
-                        <span>Ölçü, adet ve termin yazılı teklifte netleşir.</span>
+                        <span>Atölye: 1471 Sokak No:12/A, Alsancak / İzmir (1983) · {SITE_HOURS_LABEL}</span>
+                        <span>Toptan seri ve özel üretim için ölçü, adet ve termin yazılı teklifte netleşir.</span>
                     </p>
                 </div>
             </section>
             <HomeFaqBand />
             <CtaBand
-                title="Ölçü veya numune gönderin"
-                description="Dosya teli, takvim tenekesi, sac kesim veya UV baskı için fiyat teklifte yazılır."
+                title="Toptan seri veya özel üretim için teklif alın"
+                description="Dosya teli, UV metal poster, takvim tenekesi veya fason sac kesim için ölçü ve adedinizi gönderin; aynı gün yazılı teklif iletelim."
             />
             <Footer />
         </main>
