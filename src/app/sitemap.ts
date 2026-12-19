@@ -3,6 +3,7 @@ import { MetadataRoute } from 'next'
 import { ContentService } from '@/lib/supabase/content.service'
 import type { SiteContent } from '@/store/useContentStore'
 import { blogPosts } from '@/lib/blog-posts'
+import { DOSYA_TELI_VARIANTS, dosyaTeliSizePath, dosyaTeliVariantPath } from '@/content/dosya-teli'
 
 const PRIORITY_SERVICES: Record<string, number> = {
     'dosya-teli': 0.95,
@@ -148,6 +149,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
     ]
 
+    // 2c. Dosya teli takım ve boy sayfaları (ana hub /hizmetler/dosya-teli 0.95 öncelikli)
+    const dosyaTeliVariantPages: MetadataRoute.Sitemap = [
+        ...DOSYA_TELI_VARIANTS.map((variant) => ({
+            url: absUrl(dosyaTeliVariantPath(variant.id)),
+            lastModified: lastMod,
+            changeFrequency: 'weekly' as const,
+            priority: 0.85,
+        })),
+        ...DOSYA_TELI_VARIANTS.flatMap((variant) =>
+            variant.sizes.map((size) => ({
+                url: absUrl(dosyaTeliSizePath(variant.id, size.slug)),
+                lastModified: lastMod,
+                changeFrequency: 'weekly' as const,
+                priority: 0.8,
+            }))
+        ),
+    ]
+
     // 3. Blog Yazıları (dinamik olarak src/lib/blog-posts.ts kaynağından okunur)
     const blogPostPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
         url: absUrl(`/blog/${post.id}`),
@@ -158,7 +177,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Tekilleştirilmiş kanonik sitemap listesi
     const uniqueByUrl = new Map<string, MetadataRoute.Sitemap[number]>()
-    for (const entry of [...staticPages, ...servicePages, ...tornaPages, ...blogPostPages]) {
+    for (const entry of [...staticPages, ...servicePages, ...dosyaTeliVariantPages, ...tornaPages, ...blogPostPages]) {
         const canonicalUrl = absUrl(entry.url)
         const existing = uniqueByUrl.get(canonicalUrl)
         if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {

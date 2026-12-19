@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle } from "lucide-react";
+import { ChevronDown, MessageCircle } from "lucide-react";
 import {
     Sheet,
     SheetContent,
@@ -36,6 +37,13 @@ export function MobileNavSheet({
 }: MobileNavSheetProps) {
     const pathname = usePathname();
     const close = () => onOpenChange(false);
+    const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+        const initial: Record<string, boolean> = {};
+        for (const link of productionLinks) {
+            if (link.children?.some((child) => pathname?.startsWith(child.href))) initial[link.href] = true;
+        }
+        return initial;
+    });
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
@@ -68,21 +76,71 @@ export function MobileNavSheet({
                         <p className="mt-3 px-3 font-sans text-xs font-semibold uppercase tracking-[0.05em] text-atl-brass">
                             Üretim
                         </p>
-                        {productionLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={close}
-                                className={cn(
-                                    "flex min-h-12 items-center px-3 font-display text-xl transition-colors",
-                                    isNavHrefActive(pathname, link.href)
-                                        ? "text-atl-brass-light"
-                                        : "text-atl-text active:text-atl-brass-light"
-                                )}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
+                        {productionLinks.map((link) => {
+                            const active = isNavHrefActive(pathname, link.href);
+                            if (!link.children?.length) {
+                                return (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={close}
+                                        className={cn(
+                                            "flex min-h-12 items-center px-3 font-display text-xl transition-colors",
+                                            active ? "text-atl-brass-light" : "text-atl-text active:text-atl-brass-light"
+                                        )}
+                                    >
+                                        {link.label}
+                                    </Link>
+                                );
+                            }
+                            const expanded = openGroups[link.href] ?? false;
+                            const panelId = `mobil-menu-${link.href.replace(/\//g, "-")}`;
+                            return (
+                                <div key={link.href}>
+                                    <div className="flex items-center">
+                                        <Link
+                                            href={link.href}
+                                            onClick={close}
+                                            className={cn(
+                                                "flex min-h-12 flex-1 items-center px-3 font-display text-xl transition-colors",
+                                                active ? "text-atl-brass-light" : "text-atl-text active:text-atl-brass-light"
+                                            )}
+                                        >
+                                            {link.label}
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            className="flex h-12 w-12 items-center justify-center text-atl-muted"
+                                            aria-expanded={expanded}
+                                            aria-controls={panelId}
+                                            onClick={() =>
+                                                setOpenGroups((current) => ({ ...current, [link.href]: !expanded }))
+                                            }
+                                        >
+                                            <ChevronDown className={cn("h-5 w-5 transition-transform", expanded && "rotate-180")} />
+                                            <span className="sr-only">{expanded ? `${link.label} takımlarını gizle` : `${link.label} takımlarını göster`}</span>
+                                        </button>
+                                    </div>
+                                    {expanded && (
+                                        <div id={panelId} className="flex flex-col pb-1">
+                                            {link.children.map((child) => (
+                                                <Link
+                                                    key={child.href}
+                                                    href={child.href}
+                                                    onClick={close}
+                                                    className={cn(
+                                                        "flex min-h-12 items-center pl-8 pr-3 font-sans text-base font-semibold",
+                                                        pathname === child.href ? "text-atl-brass-light" : "text-atl-muted"
+                                                    )}
+                                                >
+                                                    {child.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
 
                         <Separator className="my-3 bg-atl-line" />
 

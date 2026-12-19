@@ -53,9 +53,9 @@ const serviceCards = [
         capacity: "14–24 cm & Akrep Tel",
         image: "/images/services/dosya-teli-plastik-takim.webp",
         description:
-            "Kırtasiye toptancıları, dosya üreticileri ve arşiv merkezleri için plastik takım, metal takım ve akrep tel seri imalatı. Koli bazlı Türkiye geneli sevkiyat.",
+            "Kırtasiye toptancıları, dosya üreticileri ve arşiv merkezleri için plastik takım, metal takım (0,30 mm) ve akrep tel seri imalatı. 14–24 cm tüm boylar koli bazlı sevk edilir.",
         specs: [
-            { label: "Ölçüler", val: "14, 15, 17, 21, 24 cm & Akrep" },
+            { label: "Takım & Boy", val: "Plastik / Metal · 14–24 cm" },
             { label: "Üretim", val: "Toptan seri & özel ölçü" },
         ],
         iconName: "file-text",

@@ -17,6 +17,9 @@
 
 ### 1. Toptan Dosya Teli İmalatı (Amiral Gemisi #1)
 - Kanonik URL: https://www.veralteneketicaret.com/hizmetler/dosya-teli
+- Takım Sayfaları:
+  - Plastik Takım (beyaz plastik şerit, 14/15/17/21/24 cm): https://www.veralteneketicaret.com/hizmetler/dosya-teli/plastik-takim
+  - Metal Takım (fırçalanmış metal şerit, 0,30 mm, 14/15/17/21/24 cm): https://www.veralteneketicaret.com/hizmetler/dosya-teli/metal-takim
 - Ürün Çeşitleri: Plastik Takım Dosya Teli, Metal Takım Dosya Teli, Akrep Tel
 - Standart Boylar: 14 cm, 15 cm, 17 cm, 21 cm, 24 cm (80 mm A4 delik standardı uyumlu)
 - Teknik Özellikler: Polimer kaplı ve galvanizli yüksek elastikiyetli çelik tel/sac (0,30 mm sac; 96 saat tuz sisi korozyon dayanımı; arşivlerde uzun ömürlü kullanım)

@@ -58,7 +58,7 @@ const homeProductionRows = [
     {
         area: "Toptan Dosya Teli İmalatı",
         href: "/hizmetler/dosya-teli",
-        scope: "Plastik takım, metal takım (14–24 cm) ve akrep tel; kırtasiye, klasör ve arşiv tedariki",
+        scope: "Plastik takım, metal takım (0,30 mm; 14, 15, 17, 21, 24 cm) ve akrep tel; kırtasiye, klasör ve arşiv tedariki",
         orderModel: "Toptan seri & özel ölçü — Türkiye geneline sevkiyat",
     },
     {

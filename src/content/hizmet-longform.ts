@@ -80,7 +80,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "Plastik takım, metal takım ve akrep tel üretimi",
                 paragraphs: [
                     "Dosya teli, telli dosya, klasör ve kurumsal arşiv klasörlerinin evrak sabitleme mekanizmasını oluşturan temel bağlantı parçasıdır. Veral Torna & Teneke Ticaret, 1983’ten beri İzmir Alsancak’taki üretim hattında kırtasiye toptancıları, dosya üreticileri ve kamu/özel arşiv tedarikçileri için toptan seri ve özel üretim dosya teli imal eder.",
-                    "Standart ürün gamımızda 14 cm, 15 cm, 17 cm, 21 cm ve 24 cm boylar ile akrep tel çeşitleri bulunur. Kullanım amacına ve dosya kapasitesine göre plastik takım veya yüksek mukavemetli metal takım olarak seri üretim yapılır; 80 mm standart A4 delik eksenine tam uyum sağlanır.",
+                    "Standart ürün gamımızda 14 cm, 15 cm, 17 cm, 21 cm ve 24 cm boylar ile akrep tel çeşitleri bulunur. Plastik takımda beyaz plastik şerit, metal takımda ise 0,30 mm fırçalanmış metal şerit kullanılır; 80 mm standart A4 delik eksenine tam uyum sağlanır.",
                 ],
             },
             {
@@ -93,7 +93,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
             {
                 heading: "Toptan koli tedariki ve özel ölçü imalatı",
                 paragraphs: [
-                    "Standart 14–24 cm ve akrep tel siparişleri koli bazlı toptan üretim programıyla hızlıca karşılanır. Özel klasör veya teknik dosya projeleri için standart dışı boy ve kaplama talepleri, teknik özellikler netleştirilerek özel üretim kapsamında planlanır.",
+                    "Standart 14–24 cm plastik takım, metal takım (0,30 mm) ve akrep tel siparişleri koli bazlı toptan üretim programıyla hızlıca karşılanır. Özel klasör veya teknik dosya projeleri için standart dışı boy ve kaplama talepleri özel üretim kapsamında planlanır.",
                     "Aynı gün yazılı teklif almak için istenen tip (plastik takım, metal takım veya akrep tel), boy, toplam koli/adet ve sevkiyat ilini teklif formumuzdan veya +90 507 165 13 15 WhatsApp hattımızdan paylaşabilirsiniz. Referans numune varsa karşılaştırmalı kontrol yapılarak üretim onayına geçilir.",
                 ],
             },

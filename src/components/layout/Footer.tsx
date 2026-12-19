@@ -25,6 +25,8 @@ const KURUMSAL = [
 const URUN_GRUPLARI = [
     { label: 'Dosya Teli', href: '/hizmetler/dosya-teli' },
     { label: 'Metal Poster (UV Baskı)', href: '/hizmetler/metal-poster' },
+    { label: 'Plastik Takım Dosya Teli', href: '/hizmetler/dosya-teli/plastik-takim' },
+    { label: 'Metal Takım Dosya Teli', href: '/hizmetler/dosya-teli/metal-takim' },
     { label: 'Takvim Tenekesi', href: '/hizmetler/takvim-tenekesi' },
     { label: 'Sac Kesim & Dilimleme', href: '/hizmetler/giyotin-kesim' },
     { label: 'Torna Atölyesi', href: '/hizmetler/torna' },
