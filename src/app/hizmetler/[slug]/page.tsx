@@ -5,14 +5,14 @@ import { notFound } from 'next/navigation';
 import { ContentService } from '@/lib/supabase/content.service';
 import { normalizeImagePath } from '@/lib/utils';
 import { resolveServiceStockImage, serviceImageAlt, serviceImageFit } from '@/lib/service-stock-images';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { PageShell } from '@/components/layout/PageShell';
 import { Breadcrumb } from '@/components/seo/Breadcrumb';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { DynamicLucideIcon } from '@/components/ui/DynamicLucideIcon';
 import { WorkshopZoomFrame } from '@/components/media/WorkshopZoomFrame';
 import { defaultContent } from '@/store/useContentStore';
-import { absUrl } from '@/lib/site';
+import { SITE_ORIGIN, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_WHATSAPP, absUrl } from '@/lib/site';
 import { getHizmetLongform } from '@/content/hizmet-longform';
 import {
     areaServedAlsancakPlace,
@@ -23,6 +23,21 @@ import { FAQSchema } from '@/components/seo/FAQSchema';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
+}
+
+const RESERVED_TEMPLATE_HEADINGS = new Set([
+    'sipariş akışı',
+    'kullanım alanları',
+    'sık sorulanlar',
+]);
+
+function normalizeHeading(value: string): string {
+    return value.trim().toLocaleLowerCase('tr-TR');
+}
+
+function sanitizeText(value?: string | null): string {
+    if (!value) return '';
+    return value.replace(/\u00d6retim/g, 'Üretim');
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -77,6 +92,23 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     const imageSrc = normalizeImagePath(resolveServiceStockImage(service));
     const imageAlt = serviceImageAlt(imageSrc, service.title);
     const longform = getHizmetLongform(slug);
+    const safeCtaTitle = sanitizeText(service.ctaTitle) || 'Toptan Seri ve Özel Üretim Teklifi Alın';
+
+    // Guard against any duplicate H2 headings between longform sections and page template blocks
+    const filteredSections = (longform?.sections ?? []).filter(
+        (section) => !RESERVED_TEMPLATE_HEADINGS.has(normalizeHeading(section.heading))
+    );
+
+    const whatsappHref = `https://wa.me/${SITE_WHATSAPP}?text=${encodeURIComponent(
+        `Merhaba Veral Torna & Teneke Ticaret, ${service.title} için toptan seri / özel üretim teklifi almak istiyorum.`
+    )}`;
+
+    const providerNode = {
+        ...veralProvider,
+        "@id": `${SITE_ORIGIN}/#organization`,
+        name: "Veral Torna & Teneke Ticaret",
+        foundingDate: "1983",
+    };
 
     const serviceSchema = {
         "@context": "https://schema.org",
@@ -85,10 +117,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             {
                 "@type": "Service",
                 name: service.title,
-                description: service.seoDescription || service.shortDescription,
+                description: longform?.geoSummary || service.seoDescription || service.shortDescription,
                 url: absUrl(`/hizmetler/${service.slug}`),
                 areaServed: areaServedAlsancakRef,
-                provider: veralProvider,
+                provider: providerNode,
             },
         ],
     };
@@ -133,7 +165,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                     />
                                 </div>
                                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-brand-accent)]">
-                                    Endüstriyel hizmet
+                                    1983’ten Beri · Toptan Seri &amp; Özel Üretim
                                 </span>
                             </div>
                             <h1 className="font-display text-4xl md:text-5xl text-atl-text leading-tight mb-4">
@@ -143,12 +175,23 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                 {service.shortDescription}
                             </p>
                         </div>
-                        <Link
-                            href={`/teklif-al?hizmet=${service.slug}`}
-                            className="inline-flex items-center gap-2 h-12 px-6 bg-[var(--color-brand-accent)] text-atl-bg text-sm font-semibold hover:bg-atl-brass-light transition-colors shrink-0"
-                        >
-                            Teklif al <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <div className="flex flex-wrap gap-3 shrink-0">
+                            <Link
+                                href={`/teklif-al?hizmet=${service.slug}`}
+                                className="inline-flex items-center gap-2 h-12 px-6 bg-[var(--color-brand-accent)] text-atl-bg text-sm font-semibold hover:bg-atl-brass-light transition-colors"
+                            >
+                                Yazılı teklif al <ArrowRight className="w-4 h-4" />
+                            </Link>
+                            <a
+                                href={whatsappHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 h-12 px-5 border border-atl-line bg-atl-surface text-atl-text text-sm font-semibold hover:bg-atl-surface-2 transition-colors"
+                            >
+                                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                                WhatsApp
+                            </a>
+                        </div>
                     </div>
                 </PageContainer>
             </section>
@@ -158,13 +201,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <PageContainer>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                         <div className="lg:col-span-8 space-y-12">
+                            {longform?.geoSummary && (
+                                <div className="border-l-4 border-[var(--color-brand-accent)] bg-atl-bg p-6">
+                                    <span className="mb-2 block text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-brand-accent)]">
+                                        Üretici Özeti · İzmir Alsancak (1983)
+                                    </span>
+                                    <p className="text-base leading-relaxed text-atl-text">
+                                        {longform.geoSummary}
+                                    </p>
+                                </div>
+                            )}
+
                             <p className="text-xl text-atl-text leading-relaxed font-medium">
                                 {service.fullDescription}
                             </p>
 
                             {longform && (
                                 <div className="space-y-10">
-                                    {longform.sections.map((section) => (
+                                    {filteredSections.map((section) => (
                                         <div key={section.heading} className="space-y-4">
                                             <h2 className="font-display text-2xl text-atl-text">
                                                 {section.heading}
@@ -223,21 +277,50 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                 </div>
                             )}
 
+                            {/* B2B Toptan Seri & Özel Üretim CTA Block */}
                             <div className="bg-atl-bg border border-atl-line p-8 md:p-10">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                                     <div className="space-y-4">
+                                        <span className="block text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-brand-accent)]">
+                                            Toptan Seri &amp; Özel Üretim
+                                        </span>
                                         <h3 className="text-2xl font-display text-atl-text">
-                                            {service.title} ile seri üretim
+                                            {service.title} için aynı gün yazılı teklif alın
                                         </h3>
-                                        <p className="text-atl-muted leading-relaxed">
-                                            Endüstriyel standartlarda üretim kapasitemiz ve uzman ekibimizle projenizi hayata geçirelim.
+                                        <p className="text-sm text-atl-muted leading-relaxed">
+                                            1983’ten beri İzmir Alsancak’taki tesisimizde doğrudan üretici olarak çalışıyoruz. Hızlı fiyatlandırma ve termin planı için aşağıdaki bilgileri iletmeniz yeterlidir:
                                         </p>
-                                        <Link
-                                            href={`/teklif-al?hizmet=${service.slug}`}
-                                            className="inline-flex items-center gap-2 h-11 px-5 border border-[var(--color-brand-accent)] text-[var(--color-brand-accent)] text-sm font-semibold hover:bg-[var(--color-brand-accent)] hover:text-atl-bg transition-colors"
-                                        >
-                                            Hemen teklif al <ArrowRight className="w-4 h-4" />
-                                        </Link>
+                                        <ul className="space-y-1.5 text-sm text-atl-muted">
+                                            <li className="flex items-center gap-2">
+                                                <CheckCircle2 className="w-4 h-4 text-[var(--color-brand-accent)] shrink-0" />
+                                                <span>Ölçü, malzeme ve sac/levha kalınlığı</span>
+                                            </li>
+                                            <li className="flex items-center gap-2">
+                                                <CheckCircle2 className="w-4 h-4 text-[var(--color-brand-accent)] shrink-0" />
+                                                <span>Toplam adet veya koli miktarı</span>
+                                            </li>
+                                            <li className="flex items-center gap-2">
+                                                <CheckCircle2 className="w-4 h-4 text-[var(--color-brand-accent)] shrink-0" />
+                                                <span>Varsa DXF/PDF teknik çizim, görsel veya numune</span>
+                                            </li>
+                                        </ul>
+                                        <div className="flex flex-wrap gap-3 pt-2">
+                                            <Link
+                                                href={`/teklif-al?hizmet=${service.slug}`}
+                                                className="inline-flex items-center gap-2 h-11 px-5 bg-[var(--color-brand-accent)] text-atl-bg text-sm font-semibold hover:bg-atl-brass-light transition-colors"
+                                            >
+                                                Teklif formu <ArrowRight className="w-4 h-4" />
+                                            </Link>
+                                            <a
+                                                href={whatsappHref}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 h-11 px-5 border border-emerald-600/40 bg-emerald-600/10 text-atl-text text-sm font-semibold hover:bg-emerald-600/20 transition-colors"
+                                            >
+                                                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                                                WhatsApp teklif
+                                            </a>
+                                        </div>
                                     </div>
                                     <WorkshopZoomFrame
                                         src={imageSrc}
@@ -289,18 +372,40 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                 <ShieldCheck className="w-10 h-10 text-[var(--color-brand-accent)] mb-3" />
                                 <div className="text-xl font-bold text-atl-text mb-1">{service.slaText}</div>
                                 <div className="text-xs font-mono font-semibold text-atl-muted uppercase tracking-wider">
-                                    Kurumsal seri üretim
+                                    1983’ten Beri Toptan Seri Üretim
                                 </div>
                             </div>
 
-                            <div className="bg-[var(--color-brand-accent)] p-8 text-atl-bg">
-                                <h3 className="text-2xl font-bold leading-tight mb-4">{service.ctaTitle}</h3>
-                                <Link
-                                    href={`/teklif-al?hizmet=${service.slug}`}
-                                    className="bg-atl-surface text-[var(--color-brand-accent)] w-full py-4 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-atl-bg transition-colors focus-visible:outline-atl-bg"
-                                >
-                                    {service.ctaLabel} <ArrowRight className="w-4 h-4" />
-                                </Link>
+                            <div className="bg-[var(--color-brand-accent)] p-8 text-atl-bg space-y-3">
+                                <span className="block text-xs font-mono uppercase tracking-wider opacity-90">
+                                    Toptan Seri &amp; Özel Üretim
+                                </span>
+                                <h3 className="text-2xl font-bold leading-tight">{safeCtaTitle}</h3>
+                                <p className="text-xs leading-relaxed opacity-90">
+                                    Ölçü, kalınlık ve adet bilgisini iletin; aynı gün yazılı teklif ve termin dönelim.
+                                </p>
+                                <div className="pt-2 space-y-2.5">
+                                    <Link
+                                        href={`/teklif-al?hizmet=${service.slug}`}
+                                        className="bg-atl-surface text-[var(--color-brand-accent)] w-full py-3.5 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-atl-bg transition-colors focus-visible:outline-atl-bg"
+                                    >
+                                        {service.ctaLabel} <ArrowRight className="w-4 h-4" />
+                                    </Link>
+                                    <a
+                                        href={whatsappHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="border border-atl-bg/40 text-atl-bg w-full py-3 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-atl-bg/10 transition-colors"
+                                    >
+                                        <MessageCircle className="w-4 h-4" /> WhatsApp ile teklif iste
+                                    </a>
+                                    <a
+                                        href={`tel:${SITE_PHONE_E164}`}
+                                        className="text-atl-bg/95 w-full py-2 font-medium text-xs flex items-center justify-center gap-1.5 hover:underline"
+                                    >
+                                        <Phone className="w-3.5 h-3.5" /> {SITE_PHONE_DISPLAY}
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
