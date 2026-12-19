@@ -347,7 +347,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                 <Award className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-xs font-bold text-zinc-900">Alsancak Zanaati</h4>
-                  <p className="text-[10px] text-zinc-500">1980&apos;den beri kesintisiz üretim</p>
+                  <p className="text-[10px] text-zinc-500">1983&apos;ten beri kesintisiz üretim</p>
                 </div>
               </div>
             </div>
