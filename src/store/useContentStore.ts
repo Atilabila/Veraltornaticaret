@@ -547,8 +547,8 @@ export const defaultContent: SiteContent = {
             icon: 'Scissors',
             image: '/images/services/giyotin-kesim.webp',
             images: [],
-            seoTitle: 'Giyotin Sac Kesim İzmir — Fason Ebatlama | Veral (1983)',
-            seoDescription: 'Giyotin sac kesim İzmir Alsancak: ±0,05 mm toleransla 3.000 mm boya kadar fason ebatlama. Ölçü listesi ile yazılı teklif ve termin planı: 0507 165 13 15.',
+            seoTitle: 'Giyotin Sac Kesim İzmir — Paslanmaz Fason | Veral (1983)',
+            seoDescription: 'Giyotin sac kesim İzmir Alsancak: DKP, galvaniz, paslanmaz ve teneke levhalarda ±0,05 mm toleransla 3.000 mm boya kadar fason ebatlama. Yazılı teklif: 0507 165 13 15.',
             features: [
                 { key: 'Hizmet', value: 'Fason ebatlama (±0,05 mm)' },
                 { key: 'Boy', value: '3.000 mm’ye kadar' }
@@ -731,7 +731,7 @@ export const defaultContent: SiteContent = {
     footerAddress: "1471 Sokak No:12/A\nAlsancak / İzmir\nTÜRKİYE",
     footerPhone: "0507 165 13 15",
     footerEmail: "veraltornatic@hotmail.com",
-    footerInstagram: "@VERALTICARET",
+    footerInstagram: "@veralteneketicaret",
     footerMapLat: "38.4357",
     footerMapLng: "27.1495",
     footerMapZoom: 15,

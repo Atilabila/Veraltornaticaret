@@ -12,7 +12,7 @@ import { PageContainer } from '@/components/layout/PageContainer';
 import { DynamicLucideIcon } from '@/components/ui/DynamicLucideIcon';
 import { WorkshopZoomFrame } from '@/components/media/WorkshopZoomFrame';
 import { defaultContent } from '@/store/useContentStore';
-import { SITE_ORIGIN, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_WHATSAPP, absUrl } from '@/lib/site';
+import { ORGANIZATION_ID, SITE_ORIGIN, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_WHATSAPP, absUrl } from '@/lib/site';
 import { getHizmetLongform } from '@/content/hizmet-longform';
 import {
     areaServedAlsancakPlace,
@@ -22,6 +22,12 @@ import {
 import { FAQSchema } from '@/components/seo/FAQSchema';
 import { DosyaTeliCatalog } from '@/components/dosya-teli/DosyaTeliCatalog';
 import { DOSYA_TELI_HUB } from '@/content/dosya-teli';
+import { GiyotinKesimEvidence } from '@/components/hizmetler/GiyotinKesimEvidence';
+import { ServiceRelatedLinks } from '@/components/hizmetler/ServiceRelatedLinks';
+
+const GIYOTIN_SEO_TITLE = 'Giyotin Sac Kesim İzmir — Paslanmaz Fason | Veral (1983)';
+const GIYOTIN_SEO_DESCRIPTION =
+    'Giyotin sac kesim İzmir Alsancak: DKP, galvaniz, paslanmaz ve teneke levhalarda ±0,05 mm toleransla 3.000 mm boya kadar fason ebatlama. Yazılı teklif: 0507 165 13 15.';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -56,9 +62,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
 
     const title =
-        service.seoTitle ||
-        `${service.title} İzmir – Alsancak | Veral`;
-    const description = service.seoDescription || service.shortDescription;
+        slug === 'giyotin-kesim'
+            ? GIYOTIN_SEO_TITLE
+            : service.seoTitle || `${service.title} İzmir – Alsancak | Veral`;
+    const description =
+        slug === 'giyotin-kesim'
+            ? GIYOTIN_SEO_DESCRIPTION
+            : service.seoDescription || service.shortDescription;
     const isDosyaTeli = slug === 'dosya-teli';
 
     return {
@@ -137,10 +147,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         foundingDate: "1983",
     };
 
+    const personId = `${absUrl("/yazar/oguzcan-veral")}#person`;
+    const isGiyotin = slug === "giyotin-kesim";
+
     const serviceSchema = {
         "@context": "https://schema.org",
         "@graph": [
             areaServedAlsancakPlace,
+            ...(isGiyotin
+                ? [
+                    {
+                        "@type": "Person",
+                        "@id": personId,
+                        name: "Oğuzcan Veral",
+                        jobTitle: "İmalat Direktörü ve Teknik Editör",
+                        url: absUrl("/yazar/oguzcan-veral"),
+                        worksFor: { "@id": ORGANIZATION_ID },
+                    },
+                ]
+                : []),
             {
                 "@type": "Service",
                 name: service.title,
@@ -148,6 +173,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 url: absUrl(`/hizmetler/${service.slug}`),
                 areaServed: areaServedAlsancakRef,
                 provider: providerNode,
+                ...(isGiyotin
+                    ? {
+                        brand: { "@id": ORGANIZATION_ID },
+                        provider: {
+                            ...providerNode,
+                            employee: { "@id": personId },
+                        },
+                    }
+                    : {}),
             },
         ],
     };
@@ -235,6 +269,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <PageContainer>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                         <div className="lg:col-span-8 space-y-12">
+                            {isGiyotin && <GiyotinKesimEvidence />}
+
+                            <ServiceRelatedLinks slug={slug} />
+
                             {longform?.geoSummary && (
                                 <div className="border-l-4 border-[var(--color-brand-accent)] bg-atl-bg p-6">
                                     <span className="mb-2 block text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-brand-accent)]">

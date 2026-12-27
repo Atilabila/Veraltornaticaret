@@ -26,14 +26,14 @@ export const InstagramFeed = () => {
                     <h2 className="text-5xl lg:text-7xl font-black text-[#0A0A0A] tracking-tighter uppercase leading-none italic">
                         #VERAL<span className="font-normal text-[var(--color-brand-accent)] normal-case tracking-normal">T?CARET</span>
                     </h2>
-                    <p className="text-[#0A0A0A]/50 text-lg font-medium tracking-tight mt-2">@veralticaret // #imalat</p>
+                    <p className="text-[#0A0A0A]/50 text-lg font-medium tracking-tight mt-2">@veralteneketicaret // #imalat</p>
                 </div>
 
                 <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
                     {instagramPosts.map((post, index) => (
                         <m.a
                             key={post.id}
-                            href="https://instagram.com/veralticaret"
+                            href="https://www.instagram.com/veralteneketicaret/"
                             target="_blank"
                             rel="noopener noreferrer"
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -58,7 +58,7 @@ export const InstagramFeed = () => {
 
                 <div className="text-center mt-20">
                     <a
-                        href="https://instagram.com/veralticaret"
+                        href="https://www.instagram.com/veralteneketicaret/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-8 px-12 h-20 border border-[#0A0A0A] text-[#0A0A0A] font-black tracking-[0.4em] text-[10px] hover:bg-[#0A0A0A] hover:text-[var(--color-brand-accent)] transition-all duration-500"

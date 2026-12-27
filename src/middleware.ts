@@ -17,6 +17,13 @@ const STATIC_PATH_REDIRECTS: Record<string, string> = {
   "/kosullar/": "/sartlar",
 };
 
+function stripTrailingSlash(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.replace(/\/+$/, "") || "/";
+  }
+  return pathname;
+}
+
 function resolveRedirectPath(pathname: string): string | null {
   if (ROOT_SLIT_REDIRECTS.has(pathname)) {
     return "/hizmetler/rulo-dilimleme";
@@ -29,6 +36,12 @@ function resolveRedirectPath(pathname: string): string | null {
   // Tüm /hizmetler/torna/<slug> (ve trailing slash) alt sayfalarını tek adımda hub'a yönlendir.
   if (/^\/hizmetler\/torna\/.+/.test(pathname)) {
     return "/hizmetler/torna";
+  }
+
+  // skipTrailingSlashRedirect açık: alt sayfa sondaki / isteklerini canonical (slash'sız) URL'ye al.
+  const withoutTrailingSlash = stripTrailingSlash(pathname);
+  if (withoutTrailingSlash !== pathname) {
+    return withoutTrailingSlash;
   }
 
   return null;
@@ -70,11 +83,21 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const status =
-    request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+  const isTrailingSlashOnly =
+    !needsCanonicalOrigin &&
+    Boolean(redirectPath) &&
+    stripTrailingSlash(pathname) === redirectPath &&
+    pathname !== redirectPath;
+
+  // Trailing-slash canonical: kalıcı 308. Host/eski URL yönlendirmeleri mevcut 301/308 kuralını korur.
+  const status = isTrailingSlashOnly
+    ? 308
+    : request.method === "GET" || request.method === "HEAD"
+      ? 301
+      : 308;
 
   if (needsCanonicalOrigin) {
-    const targetPath = redirectPath ?? pathname;
+    const targetPath = stripTrailingSlash(redirectPath ?? pathname);
     const destination = new URL(
       `${targetPath}${request.nextUrl.search}`,
       `https://${CANONICAL_HOST}`

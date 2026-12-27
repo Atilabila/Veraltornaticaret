@@ -356,6 +356,8 @@ Alsancak atölyemizdeki CNC dijital arka dayamalı makas hatlarımız şu teknik
 ## Fason Kesim Sipariş Hazırlığı
 
 Müşteri teknik resmine veya Excel ölçü tablosuna göre aynı gün yazılı teklif ve termin planı oluşturuyoruz. Ölçü listenizi [Teklif Formu](/teklif-al?hizmet=giyotin-kesim) üzerinden iletebilirsiniz.
+
+Paslanmaz, DKP, galvaniz ve teneke ebatlama kapsamı ile atölye hattı için [Giyotin Sac Kesim İzmir](/hizmetler/giyotin-kesim) sayfasını; rulo gelen malzemede ön şerit açma için [Rulo Sac Dilimleme](/hizmetler/rulo-dilimleme) hizmetini inceleyebilirsiniz.
         `,
     },
     {

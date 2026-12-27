@@ -9,6 +9,7 @@ export default {
     outputFileTracingRoot: projectRoot,
     // Kök /bakir-dilimleme/ gibi URL'lerde otomatik slash-strip ara 308 yapmasın;
     // redirects() kuralları tek adımda /hizmetler/rulo-dilimleme'ye gitsin.
+    // Diğer alt sayfa trailing-slash istekleri middleware'de canonical URL'ye 308 alır.
     skipTrailingSlashRedirect: true,
     typescript: {
         ignoreBuildErrors: true,

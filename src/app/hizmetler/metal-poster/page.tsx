@@ -633,7 +633,7 @@ export default function MetalPosterPage() {
                     </ol>
 
                     {/* RELATED SERVICES & GUIDES */}
-                    <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
                         <Link
                             href="/blog/toptan-ve-ozel-uretim-uv-metal-poster-rehberi"
                             className="group flex flex-col justify-between border border-atl-line bg-atl-surface p-5 transition-colors hover:border-atl-brass"
@@ -673,6 +673,26 @@ export default function MetalPosterPage() {
                             </div>
                             <span className="mt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-atl-brass-light">
                                 Hizmeti incele <ArrowRight className="h-3.5 w-3.5" />
+                            </span>
+                        </Link>
+
+                        <Link
+                            href="/hizmetler/giyotin-kesim"
+                            className="group flex flex-col justify-between border border-atl-line bg-atl-surface p-5 transition-colors hover:border-atl-brass"
+                        >
+                            <div>
+                                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-atl-brass">
+                                    Levha ön hazırlık
+                                </span>
+                                <h3 className="mt-2 font-display text-lg text-atl-text group-hover:text-atl-brass-light">
+                                    Giyotin Sac Kesim
+                                </h3>
+                                <p className="mt-2 text-sm text-atl-muted">
+                                    Metal poster levhalarının Alsancak atölyesinde özel ölçüde çapaksız ebatlanması.
+                                </p>
+                            </div>
+                            <span className="mt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-atl-brass-light">
+                                Kesim hattını incele <ArrowRight className="h-3.5 w-3.5" />
                             </span>
                         </Link>
 

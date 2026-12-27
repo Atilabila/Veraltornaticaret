@@ -7,6 +7,7 @@ import { Instagram, Facebook, Twitter, ArrowUpRight } from 'lucide-react';
 import { useContentStore } from '@/store/useContentStore';
 import { publicAddress } from '@/lib/public-facts';
 import { publicPhone, toTelHref } from '@/lib/contact';
+import { SITE_INSTAGRAM, canonicalInstagramHandle } from '@/lib/site';
 import { DirectEdit } from "@/components/admin/DirectEdit";
 import { PageContainer } from '@/components/layout/PageContainer';
 import { BrassRule } from '@/components/atolye/BrassRule';
@@ -45,9 +46,9 @@ export const Footer = () => {
     const siteName = content.siteName || "VERAL";
     const companyName = (content.footerCompanyName || "Veral Torna & Teneke Ticaret").replace(/1980|1986/g, "1983");
     const footerEmail = content.footerEmail || "veraltornatic@hotmail.com";
-    const instagramHandle = (content.footerInstagram || "").replace('@', '').trim();
+    const instagramHandle = canonicalInstagramHandle(content.footerInstagram);
     const socialLinks = [
-        instagramHandle ? { icon: Instagram, href: `https://instagram.com/${instagramHandle}`, label: "Instagram" } : null,
+        instagramHandle ? { icon: Instagram, href: SITE_INSTAGRAM, label: "Instagram" } : null,
         { icon: Facebook, href: '#', label: "Facebook" },
         { icon: Twitter, href: '#', label: "Twitter" }
     ].filter(Boolean) as { icon: typeof Instagram; href: string; label: string }[];

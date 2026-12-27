@@ -387,6 +387,13 @@ export default function TornaHubPage() {
                                 <p className="text-xs text-atl-muted">
                                     Adres: 1471 Sokak No:12/A, Alsancak/Konak 35220 İzmir · Kuruluş 1983
                                 </p>
+                                <p className="text-sm text-atl-muted">
+                                    Sac ve teneke plaka ebatlama için{" "}
+                                    <Link href="/hizmetler/giyotin-kesim" className="font-semibold text-atl-text underline-offset-2 hover:underline">
+                                        giyotin sac kesim
+                                    </Link>{" "}
+                                    hattımızı inceleyebilirsiniz.
+                                </p>
                             </div>
                             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
                                 <Link
