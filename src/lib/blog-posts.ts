@@ -141,7 +141,7 @@ Kurumsal mekanlarda ve bayi raflarında metal posterin hızla standart haline ge
 
 ## Toptan Seri ve Özel Üretim Kullanım Senaryoları
 
-Her sektörün adet, ebat ve termin beklentisi farklıdır. Kendi CNC giyotin sac kesim ve UV baskı hatlarımız sayesinde tek çatı altında dört ana B2B senaryoya yanıt veriyoruz:
+Her sektörün adet, ebat ve termin beklentisi farklıdır. Kendi [CNC giyotin sac kesim](/hizmetler/giyotin-kesim) ve UV baskı hatlarımız sayesinde tek çatı altında dört ana B2B senaryoya yanıt veriyoruz:
 
 | Müşteri Grubu | Öne Çıkan İhtiyaç | Veral Üretim Çözümü |
 | --- | --- | --- |

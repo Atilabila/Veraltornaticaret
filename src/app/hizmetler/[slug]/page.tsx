@@ -14,6 +14,8 @@ import { WorkshopZoomFrame } from '@/components/media/WorkshopZoomFrame';
 import { defaultContent } from '@/store/useContentStore';
 import { ORGANIZATION_ID, SITE_ORIGIN, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_WHATSAPP, absUrl } from '@/lib/site';
 import { getHizmetLongform } from '@/content/hizmet-longform';
+import { InlineLinkedText } from '@/components/ui/InlineLinkedText';
+import { stripInlineLinks } from '@/lib/inline-links';
 import {
     areaServedAlsancakPlace,
     areaServedAlsancakRef,
@@ -192,7 +194,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
             />
-            {longform && <FAQSchema items={longform.faqs} />}
+            {longform && (
+                <FAQSchema
+                    items={longform.faqs.map((faq) => ({
+                        ...faq,
+                        answer: stripInlineLinks(faq.answer),
+                    }))}
+                />
+            )}
             {/* Hero */}
             <section className="relative bg-atl-bg border-b border-atl-line pt-28 lg:pt-32 pb-12 lg:pb-16 overflow-hidden">
                 <div className="absolute inset-0 z-0">
@@ -300,7 +309,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                                                     key={i}
                                                     className="text-base leading-relaxed text-atl-muted"
                                                 >
-                                                    {para}
+                                                    <InlineLinkedText text={para} />
                                                 </p>
                                             ))}
                                         </div>

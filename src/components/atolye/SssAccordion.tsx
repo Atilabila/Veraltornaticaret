@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { InlineLinkedText } from "@/components/ui/InlineLinkedText";
 
 export type SssItem = {
     category: string;
@@ -79,7 +80,9 @@ export function SssAccordion({ items }: { items: SssItem[] }) {
                                 />
                             </summary>
                             <div className="border-t border-atl-line/60 px-5 pb-5 pt-4 text-sm leading-relaxed text-atl-muted sm:px-6 sm:text-base">
-                                <p>{item.answer}</p>
+                                <p>
+                                    <InlineLinkedText text={item.answer} />
+                                </p>
                             </div>
                         </details>
                     );

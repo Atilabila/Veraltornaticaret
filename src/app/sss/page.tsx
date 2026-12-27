@@ -8,6 +8,7 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FAQSchema } from "@/components/seo/FAQSchema";
 import { ArrowRight, HelpCircle, Phone, Sparkles } from "lucide-react";
 import { SssAccordion } from "@/components/atolye/SssAccordion";
+import { stripInlineLinks } from "@/lib/inline-links";
 
 export const metadata: Metadata = {
     title: "Sıkça Sorulan Sorular",
@@ -56,7 +57,7 @@ const faqData = [
     {
         category: "Teknik Normlar & Malzeme",
         question: "Fason giyotin kesim ve rulo dilimlemede tolerans aralığınız nedir?",
-        answer: "CNC dijital arka dayamalı giyotin makas hatlarımızda 3.000 mm boya ve 0,15 - 3,00 mm kalınlığa kadar ±0,05 mm hassasiyetle çapaksız dik gönyede kesim yapıyoruz. Dairesel bıçaklı rulo sac dilme (slitting) hattımızda ise minimum 8 mm şerit genişliğinde ±0,08 mm toleransla seri fason üretim gerçekleştiriyoruz.",
+        answer: "CNC dijital arka dayamalı [giyotin makas](/hizmetler/giyotin-kesim) hatlarımızda 3.000 mm boya ve 0,15 - 3,00 mm kalınlığa kadar ±0,05 mm hassasiyetle çapaksız dik gönyede kesim yapıyoruz. Dairesel bıçaklı [rulo sac dilme](/hizmetler/rulo-dilimleme) (slitting) hattımızda ise minimum 8 mm şerit genişliğinde ±0,08 mm toleransla seri fason üretim gerçekleştiriyoruz.",
     },
     {
         category: "Lojistik & Teslimat",
@@ -78,7 +79,12 @@ export default function SSSPage() {
 
     return (
         <main id="icerik" className="min-h-screen bg-atl-bg text-atl-text">
-            <FAQSchema items={faqData} />
+            <FAQSchema
+                items={faqData.map((item) => ({
+                    ...item,
+                    answer: stripInlineLinks(item.answer),
+                }))}
+            />
             <Navigation />
 
             <div className="pt-28 pb-4 px-4 md:px-8 max-w-5xl mx-auto">

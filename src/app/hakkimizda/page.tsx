@@ -16,6 +16,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AuthorCard } from "@/components/blog/AuthorCard";
 import { WorkshopZoomFrame } from "@/components/media/WorkshopZoomFrame";
+import { InlineLinkedText } from "@/components/ui/InlineLinkedText";
 import {
     MapPin,
     Hammer,
@@ -58,7 +59,7 @@ const timelineEvents = [
     {
         year: "2012",
         title: "CNC Giyotin & Rulo Dilimleme Hatları",
-        description: "Müşteri özel ölçülerine göre mikron toleranslı rulo sac dilme (slitting) ve 3000 mm dijital arka dayamalı giyotin ebatlama tezgahları devreye alındı.",
+        description: "Müşteri özel ölçülerine göre mikron toleranslı [rulo sac dilme](/hizmetler/rulo-dilimleme) (slitting) ve 3000 mm dijital arka dayamalı [giyotin ebatlama](/hizmetler/giyotin-kesim) tezgahları devreye alındı.",
     },
     {
         year: "2024+",
@@ -235,7 +236,7 @@ export default function AboutPage() {
                                     {item.title}
                                 </h3>
                                 <p className="text-sm text-atl-muted leading-relaxed font-normal">
-                                    {item.description}
+                                    <InlineLinkedText text={item.description} />
                                 </p>
                             </div>
                         </div>

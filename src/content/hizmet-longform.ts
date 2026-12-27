@@ -258,7 +258,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
                 heading: "±0,05 mm hassasiyet ve malzeme seçenekleri",
                 paragraphs: [
                     "Elektrolitik teneke, DKP, galvaniz, paslanmaz ve alüminyum levhalar malzeme kalınlığına uygun bıçak boşluğu ayarıyla ezilmeden kesilir. İster müşterinin kendi temin ettiği plakalarla fason ebatlama, ister atölyemiz üzerinden malzeme dahil tedarik şeklinde çalışılabilir.",
-                    "Çok satırlı kesim listelerinde her satırın en × boy ölçüsü, kalınlığı, adedi ve tolerans beklentisi iş emrine ayrı ayrı işlenir. Rulo halindeki malzemelerde ön şerit açma gerekiyorsa rulo sac dilimleme hattımızla entegre biçimde planlama yapılır.",
+                    "Çok satırlı kesim listelerinde her satırın en × boy ölçüsü, kalınlığı, adedi ve tolerans beklentisi iş emrine ayrı ayrı işlenir. Rulo halindeki malzemelerde ön şerit açma gerekiyorsa [rulo sac dilimleme](/hizmetler/rulo-dilimleme) hattımızla entegre biçimde planlama yapılır.",
                 ],
             },
             {
@@ -321,7 +321,7 @@ export const HIZMET_LONGFORM: Record<string, HizmetLongform> = {
             {
                 heading: "Çelik, alüminyum ve bakır bobin dilme süreci",
                 paragraphs: [
-                    "Elektrik-elektronik şerit üreticileri, otomotiv yan sanayi pres atölyeleri, teneke aksesuar ve profil imalatçıları rulo dilimleme hattımızın başlıca iş ortaklarıdır. Dilimleme sonrasında şeritlerin belirli boylarda plaka haline getirilmesi gerekiyorsa giyotin kesim hattımızla birleşik proses planlanabilir.",
+                    "Elektrik-elektronik şerit üreticileri, otomotiv yan sanayi pres atölyeleri, teneke aksesuar ve profil imalatçıları rulo dilimleme hattımızın başlıca iş ortaklarıdır. Dilimleme sonrasında şeritlerin belirli boylarda plaka haline getirilmesi gerekiyorsa [giyotin kesim](/hizmetler/giyotin-kesim) hattımızla birleşik proses planlanabilir.",
                     "Aynı gün yazılı teklif almak için malzeme cinsi (çelik, teneke, alüminyum veya bakır), kalınlık, giriş bobin eni, çıkış şerit enleri ve toplam kg/metre miktarını teklif formumuzdan veya +90 507 165 13 15 WhatsApp hattımızdan paylaşabilirsiniz.",
                 ],
             },
