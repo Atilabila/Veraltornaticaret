@@ -76,7 +76,8 @@ export function middleware(request: NextRequest) {
   const needsCanonicalOrigin =
     isProdDomain && (host === APEX_HOST || proto === "http");
 
-  const pathname = request.nextUrl.pathname;
+  // NextURL trailing slash'ı normalize edebilir; ham istek path'ini kullan.
+  const pathname = new URL(request.url).pathname;
   const redirectPath = resolveRedirectPath(pathname);
 
   if (!needsCanonicalOrigin && !redirectPath) {
@@ -105,9 +106,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(destination, status);
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = redirectPath!;
-  return NextResponse.redirect(url, status);
+  // NextURL Location'ı trailing slash ile yeniden yazabiliyor; düz URL kullan.
+  const destination = new URL(request.url);
+  destination.pathname = redirectPath!;
+  destination.search = request.nextUrl.search;
+  return NextResponse.redirect(destination, status);
 }
 
 export const config = {

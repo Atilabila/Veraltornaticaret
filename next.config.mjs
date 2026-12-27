@@ -11,6 +11,7 @@ export default {
     // redirects() kuralları tek adımda /hizmetler/rulo-dilimleme'ye gitsin.
     // Diğer alt sayfa trailing-slash istekleri middleware'de canonical URL'ye 308 alır.
     skipTrailingSlashRedirect: true,
+    skipProxyUrlNormalize: true,
     typescript: {
         ignoreBuildErrors: true,
     },
