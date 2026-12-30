@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { absUrl } from "@/lib/site";
+import { ORGANIZATION_ID, SITE_ORIGIN, absUrl } from "@/lib/site";
 import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 
 export const metadata: Metadata = {
@@ -9,9 +9,32 @@ export const metadata: Metadata = {
     alternates: { canonical: absUrl("/sartlar") },
 };
 
+const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absUrl("/sartlar")}#webpage`,
+    name: "Kullanım Şartları — Veral Teneke Ticaret",
+    url: absUrl("/sartlar"),
+    inLanguage: "tr-TR",
+    isPartOf: {
+        "@id": `${SITE_ORIGIN}/#website`,
+    },
+    about: {
+        "@id": ORGANIZATION_ID,
+    },
+    publisher: {
+        "@id": ORGANIZATION_ID,
+    },
+};
+
 export default function SartlarPage() {
     return (
-        <LegalPageLayout title="Kullanım Şartları" eyebrow="Hukuki metin" updatedAt="3 Şubat 2026">
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+            />
+            <LegalPageLayout title="Kullanım Şartları" eyebrow="Hukuki metin" updatedAt="3 Şubat 2026">
             <section className="space-y-3">
                 <h2 className="text-lg font-bold text-atl-text">1. Taraflar ve kabul</h2>
                 <p>
@@ -61,5 +84,6 @@ export default function SartlarPage() {
                 Özel üretim ürünlerde kusur olmadıkça cayma hakkı kullanılamayabilir.
             </div>
         </LegalPageLayout>
+        </>
     );
 }
