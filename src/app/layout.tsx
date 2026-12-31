@@ -87,8 +87,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 10;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr">

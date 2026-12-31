@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ContentService } from '@/lib/supabase/content.service';
+import { getSiteContent } from '@/lib/supabase/content.server';
 import { normalizeImagePath } from '@/lib/utils';
 import { resolveServiceStockImage, serviceImageAlt, serviceImageFit } from '@/lib/service-stock-images';
 import { ArrowRight, CheckCircle2, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
@@ -35,6 +35,23 @@ interface PageProps {
     params: Promise<{ slug: string }>;
 }
 
+const DEDICATED_SERVICE_SLUGS = new Set(['metal-poster', 'torna']);
+
+export const dynamicParams = false;
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+    const content = await getSiteContent();
+    const dbServices = content?.services || [];
+    const dbSlugs = new Set(dbServices.map((s: { slug: string }) => s.slug));
+    const defaultsNotInDb = defaultContent.services.filter((s) => !dbSlugs.has(s.slug));
+    const allServices = [...dbServices, ...defaultsNotInDb];
+
+    return allServices
+        .filter((s: { slug?: string; isActive?: boolean }) => s.slug && s.isActive !== false && !DEDICATED_SERVICE_SLUGS.has(s.slug))
+        .map((s: { slug: string }) => ({ slug: s.slug }));
+}
+
 const RESERVED_TEMPLATE_HEADINGS = new Set([
     'sipariş akışı',
     'kullanım alanları',
@@ -52,7 +69,7 @@ function sanitizeText(value?: string | null): string {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
-    const content = await ContentService.getContent();
+    const content = await getSiteContent();
     let service = content?.services?.find((s: { slug: string }) => s.slug === slug);
 
     if (!service) {
@@ -110,7 +127,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ServiceDetailPage({ params }: PageProps) {
     const { slug } = await params;
-    const dbData = await ContentService.getContent();
+    const dbData = await getSiteContent();
     const data = dbData as typeof defaultContent | null;
     const dbServices = data?.services || [];
     const dbSlugs = new Set(dbServices.map((s: { slug: string }) => s.slug));

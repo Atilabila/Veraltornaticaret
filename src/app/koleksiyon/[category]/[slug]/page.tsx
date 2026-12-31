@@ -1,14 +1,23 @@
 import { notFound } from "next/navigation";
-import { ProductService } from "@/lib/supabase/products.service";
+import { getCachedProductBySlug } from "@/lib/supabase/products.server";
 import ProductDetailClient from "@/components/product/ProductDetailClient";
-import { Product } from "@/lib/products";
+import { Product, PRODUCTS } from "@/lib/products";
 import { PageShell } from "@/components/layout/PageShell";
 import { absUrl } from "@/lib/site";
+
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+    return PRODUCTS.map((product) => ({
+        category: product.category,
+        slug: product.slug,
+    }));
+}
 
 // SEO için dinamik Metadata üretimi (Server Side)
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }) {
     const { category, slug } = await params;
-    const dbProduct = await ProductService.getProductBySlug(slug);
+    const dbProduct = await getCachedProductBySlug(slug);
 
     if (!dbProduct) return { title: "Ürün Bulunamadı | Veral Torna & Teneke" };
 
@@ -32,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
     const { slug } = await params;
-    const dbProduct = await ProductService.getProductBySlug(slug);
+    const dbProduct = await getCachedProductBySlug(slug);
 
     if (!dbProduct) {
         return notFound();
