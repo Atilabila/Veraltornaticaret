@@ -2,6 +2,7 @@
 
 import { requireAdmin } from "@/lib/auth/requireAdmin";
 import { logAdminAction } from "@/lib/audit/logAdminAction";
+import { revalidateProducts, revalidateSiteContent } from "@/lib/cache/revalidate-public";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -222,12 +223,19 @@ export async function upsertAdminProduct(product: any) {
         payload: dbProduct,
     });
 
+    revalidateProducts(data?.slug);
     return { success: true, data };
 }
 
 export async function deleteAdminProduct(productId: string) {
     const { userId } = await requireAdmin();
     const admin = createAdminSupabaseClient();
+
+    const { data: existing } = await admin
+        .from("products")
+        .select("slug")
+        .eq("id", productId)
+        .maybeSingle();
 
     const { error } = await admin.from("products").delete().eq("id", productId);
 
@@ -240,6 +248,7 @@ export async function deleteAdminProduct(productId: string) {
         entityId: productId,
     });
 
+    revalidateProducts(existing?.slug);
     return { success: true };
 }
 
@@ -383,6 +392,7 @@ export async function upsertAdminContent(content: any) {
         entityId: "main_config",
     });
 
+    revalidateSiteContent();
     return { success: true, data };
 }
 

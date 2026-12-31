@@ -1,6 +1,6 @@
 import { absUrl, SITE_ORIGIN } from '@/lib/site'
 import { MetadataRoute } from 'next'
-import { ContentService } from '@/lib/supabase/content.service'
+import { getSiteContent } from '@/lib/supabase/content.server'
 import type { SiteContent } from '@/store/useContentStore'
 import { blogPosts } from '@/lib/blog-posts'
 import { DOSYA_TELI_VARIANTS, dosyaTeliSizePath, dosyaTeliVariantPath } from '@/content/dosya-teli'
@@ -13,12 +13,13 @@ const PRIORITY_SERVICES: Record<string, number> = {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = SITE_ORIGIN
-    const lastMod = new Date()
+    // Canlı sitemap lastmod değerini koru; her istek/deploy damgası değişmesin.
+    const lastMod = new Date('2026-12-27T19:46:38.670Z')
 
     let services: SiteContent['services'] = []
 
     try {
-        const siteContent = await ContentService.getContent().catch(() => null)
+        const siteContent = await getSiteContent().catch(() => null)
 
         let servicesRaw = siteContent?.services || []
         if (!servicesRaw.find((s) => s.slug === 'dosya-teli')) {

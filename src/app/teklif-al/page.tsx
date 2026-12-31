@@ -6,7 +6,7 @@ import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/seo/Breadcrumb';
 import { ContentProvider } from '@/components/layout/ContentProvider';
-import { ContentService } from '@/lib/supabase/content.service';
+import { getSiteContent } from '@/lib/supabase/content.server';
 import { ShieldCheck, Clock, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -22,8 +22,10 @@ export const metadata: Metadata = {
     },
 };
 
+export const revalidate = 86400;
+
 export default async function QuotePage() {
-    const dbContent = await ContentService.getContent();
+    const dbContent = await getSiteContent();
 
     const breadcrumbs = [
         { name: "Ana Sayfa", url: "/" },
@@ -78,5 +80,3 @@ export default async function QuotePage() {
         </ContentProvider>
     );
 }
-
-export const revalidate = 0;
