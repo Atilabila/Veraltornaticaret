@@ -115,12 +115,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/bakir-dilimleme",
-    "/bakir-dilimleme/",
-    "/aluminyum-dilimleme",
-    "/aluminyum-dilimleme/",
-    "/kosullar",
-    "/kosullar/",
-    "/hizmetler/torna/:slug+",
+    "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|woff|woff2|ttf|eot|css|js|map)$).*)",
   ],
 };
