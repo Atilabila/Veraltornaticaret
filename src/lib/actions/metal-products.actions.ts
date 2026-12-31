@@ -10,6 +10,7 @@ import { createAdminSupabaseClient } from '@/lib/supabase/admin'
 
 const supabaseAdmin = createAdminSupabaseClient()
 import { slugify } from '@/lib/utils'
+import { revalidateProducts } from '@/lib/cache/revalidate-public'
 import type {
     MetalProduct,
     Category,
@@ -358,6 +359,7 @@ export async function createProduct(formData: ProductFormData): Promise<ApiRespo
             throw fetchError;
         }
 
+        revalidateProducts((fullProduct as MetalProduct | null)?.slug)
         return { data: fullProduct as MetalProduct, error: null, success: true }
     } catch (err: any) {
         console.error('[CRITICAL ACTION ERROR] createProduct failed:', err)
@@ -523,6 +525,7 @@ export async function updateProduct(id: string, formData: Partial<ProductFormDat
             throw fetchError;
         }
 
+        revalidateProducts((updatedProduct as MetalProduct | null)?.slug)
         return { data: updatedProduct as MetalProduct, error: null, success: true }
     } catch (err: any) {
         console.error('[CRITICAL ACTION ERROR] updateProduct failed:', err);
@@ -532,6 +535,12 @@ export async function updateProduct(id: string, formData: Partial<ProductFormDat
 
 export async function deleteProduct(id: string): Promise<ApiResponse<null>> {
     try {
+        const { data: existing } = await (supabaseAdmin as any)
+            .from('metal_products')
+            .select('slug')
+            .eq('id', id)
+            .maybeSingle()
+
         // Features will be deleted automatically via CASCADE
         const { error } = await (supabaseAdmin as any)
             .from('metal_products')
@@ -540,6 +549,7 @@ export async function deleteProduct(id: string): Promise<ApiResponse<null>> {
 
         if (error) throw error
 
+        revalidateProducts(existing?.slug)
         return { data: null, error: null, success: true }
     } catch (err) {
         console.error('Error deleting product:', err)
@@ -693,6 +703,7 @@ export async function createBulkProducts(products: ProductFormData[]): Promise<A
             throw error
         }
 
+        revalidateProducts()
         return { data: data?.length || 0, error: null, success: true }
     } catch (err: any) {
         console.error('[CRITICAL ACTION ERROR] createBulkProducts failed:', err)

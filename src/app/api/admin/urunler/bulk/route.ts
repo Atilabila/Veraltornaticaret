@@ -1,6 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 
 import { requireAdmin } from "@/lib/auth/requireAdmin";
+import { revalidateProducts } from "@/lib/cache/revalidate-public";
 import {
     insertBulkAdminUrunler,
     validateBulkRequestPayload,
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
 
     try {
         const result = await insertBulkAdminUrunler(validation.payload);
+        revalidateProducts();
         return NextResponse.json<AdminUrunlerBulkResponse>(result, { status: 200 });
     } catch (error) {
         const message =

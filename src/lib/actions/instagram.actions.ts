@@ -2,7 +2,7 @@
 
 import { createAdminSupabaseClient } from "@/lib/supabase/admin"
 import { requireAdmin } from "@/lib/auth/requireAdmin"
-import { revalidatePath } from "next/cache"
+import { revalidateSiteContent } from "@/lib/cache/revalidate-public"
 import crypto from "crypto"
 
 export type InstagramPost = {
@@ -90,7 +90,7 @@ export async function addInstagramPost(post: Partial<InstagramPost>) {
         const error = await saveFullSiteContent({ ...content, instagramPosts: updatedPosts })
         if (error) throw new Error(error.message)
 
-        revalidatePath("/")
+        revalidateSiteContent()
         return { success: true }
     } catch (e: any) {
         console.error("Error in addInstagramPost:", e)
@@ -111,7 +111,7 @@ export async function updateInstagramPost(id: string, updates: Partial<Instagram
         const error = await saveFullSiteContent({ ...content, instagramPosts: updatedPosts })
         if (error) throw new Error(error.message)
 
-        revalidatePath("/")
+        revalidateSiteContent()
         return { success: true }
     } catch (e: any) {
         console.error("Error in updateInstagramPost:", e)
@@ -130,7 +130,7 @@ export async function deleteInstagramPost(id: string) {
         const error = await saveFullSiteContent({ ...content, instagramPosts: updatedPosts })
         if (error) throw new Error(error.message)
 
-        revalidatePath("/")
+        revalidateSiteContent()
         return { success: true }
     } catch (e: any) {
         console.error("Error in deleteInstagramPost:", e)
